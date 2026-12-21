@@ -36,10 +36,10 @@ const table = (rows) => (rows ? `<table><thead><tr><th>Field</th><th>Value</th><
 // Pictures come from the API with their licence and credit; every page that shows one lists the credits.
 const picUrl = (p) => new URL(p.src, API);
 const thumb = (t, label) => (t ? `<div class="pic drawn"><img loading="lazy" src="${new URL(t, API)}" alt="${esc(label)} drawing"></div>` : null);
-const pic = (p, label) => (p ? `<div class="pic"><img loading="lazy" src="${picUrl(p)}" alt="${esc(p.alt)}" title="${esc(p.caption)}. Photo: ${esc(p.credit || 'unknown')}, ${esc(p.licence)}"></div>` : `<div class="pic none" aria-hidden="true">${esc(label || '')}</div>`);
+const pic = (p, label) => (p ? `<div class="pic"><img loading="lazy" src="${picUrl(p)}" alt="${esc(p.alt)}" title="${esc(p.caption)}${p.licence ? `. Photo: ${esc(p.credit || 'unknown')}, ${esc(p.licence)}` : ''}"></div>` : `<div class="pic none" aria-hidden="true">${esc(label || '')}</div>`);
 const credits = (pics) => {
   const seen = new Map();
-  for (const p of pics) if (p && !seen.has(p.src)) seen.set(p.src, p);
+  for (const p of pics) if (p && p.licence && !seen.has(p.src)) seen.set(p.src, p);
   return seen.size ? `<details class="credits"><summary>Photo credits (${seen.size})</summary><ul>${[...seen.values()].map((p) => `<li>${esc(p.caption)}: ${esc(p.credit || 'unknown')}, ${p.licence_url ? `<a href="${esc(p.licence_url)}">${esc(p.licence)}</a>` : esc(p.licence)}${p.origin_url ? `, <a href="${esc(p.origin_url)}">source</a>` : ''}</li>`).join('')}</ul></details>` : '';
 };
 const initials = (n) => n.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).map((w) => w[0]).join('').slice(0, 3);
@@ -99,7 +99,7 @@ async function machine(key) {
   <h1>${esc(m.full_name)}</h1>
   <div><span class="badge">Shown as stock</span>${flags.maker_closed ? `<span class="badge dead">${esc(flags.maker_closed)}</span>` : ''}${flags.cloud_dead ? '<span class="badge">Cloud service offline</span>' : ''}${flags.open_hardware_note ? `<span class="badge">Open hardware: ${esc(flags.open_hardware_note)}</span>` : ''}</div>
   <p>${esc(m.summary)}</p>
-  ${m.photos.filter((p) => p.stock).length ? `<div class="photos">${m.photos.filter((p) => p.stock).map((p) => `<figure>${pic({ ...p, alt: p.alt || p.caption })}<figcaption>${esc(p.caption)}. Photo: ${esc(p.credit || 'unknown')}, ${p.licence_url ? `<a href="${esc(p.licence_url)}">${esc(p.licence)}</a>` : esc(p.licence)}${p.origin_url ? `, <a href="${esc(p.origin_url)}">source</a>` : ''}</figcaption></figure>`).join('')}</div>` : ''}
+  ${m.photos.filter((p) => p.stock).length ? `<div class="photos">${m.photos.filter((p) => p.stock).map((p) => `<figure>${pic({ ...p, alt: p.alt || p.caption })}<figcaption>${esc(p.caption)}${p.licence ? `. Photo: ${esc(p.credit || 'unknown')}, ${p.licence_url ? `<a href="${esc(p.licence_url)}">${esc(p.licence)}</a>` : esc(p.licence)}${p.origin_url ? `, <a href="${esc(p.origin_url)}">source</a>` : ''}` : ''}</figcaption></figure>`).join('')}</div>` : ''}
   <div class="drawing">${drawing}</div>
   ${m.model.open_url ? `<p><a class="btn" href="${esc(m.model.open_url)}">Open in SolidCraft</a></p>` : `<p class="note">3D model: ${esc(m.model.status)}. ${esc(m.model.note || '')}</p>`}
   <h2>Stock specs</h2>${table(factRows(identity, F.identity, m.sources, F.confidence) + factRows(m.specs, F.specs, m.sources, F.confidence))}

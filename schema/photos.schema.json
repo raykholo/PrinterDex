@@ -60,6 +60,10 @@
           "edit": {
             "type": "string",
             "description": "What was changed from the original (e.g. background removed). CC BY and CC BY-SA require saying so."
+          },
+          "manufacturer": {
+            "type": "boolean",
+            "description": "A maker's own catalog photo, used without a free licence (Ray, 2026-12-21). No credit or source is shown on the site or in the API; origin_url stays in this file so a takedown can find it."
           }
         }
       }

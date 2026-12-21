@@ -1,6 +1,7 @@
 # Takedown requests
 
-PrinterDex only re-hosts files that are openly licensed or that their maker offered publicly. If you hold the
+PrinterDex only re-hosts files that are openly licensed or that their maker offered publicly. Some product
+photos are the maker's own catalog images (marked `manufacturer: true` in `photos.yaml`, with the page they came from). If you hold the
 rights to a file we archive and want it removed:
 
 1. Open an issue titled `[takedown] <file>` (or email the maintainers listed in `.github/CODEOWNERS` via their
@@ -13,3 +14,6 @@ rights to a file we archive and want it removed:
 
 Git history still contains a removed repo-stored file. For a request that needs it gone from history too, the
 maintainers rewrite history and force-push; say so in the request.
+
+**Photos.** For a maker's catalog photo, say which page or machine. The photo is deleted and its `photos.yaml`
+entry removed within the same 72 hours; the page falls back to another photo or a drawing.

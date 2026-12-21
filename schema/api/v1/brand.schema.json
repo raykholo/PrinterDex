@@ -329,7 +329,6 @@
         "required": [
           "file",
           "caption",
-          "licence",
           "src",
           "stock",
           "background"

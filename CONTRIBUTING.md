@@ -57,7 +57,9 @@ Data: CC BY-SA 4.0 (`LICENSE-DATA.md`). Code: MIT (`LICENSE`). Each archived fil
 
 ## Photos
 
-Photos must be free to reuse: CC0, public domain, CC BY or CC BY-SA (never NC or ND), and show the stock machine.
+Photos show the stock machine. Prefer free ones: CC0, public domain, CC BY or CC BY-SA (never NC or ND). Where no
+free catalog shot exists, a maker's own catalog photo may be used (`add-photo.mjs --manufacturer`); the site shows
+no credit or source for those, and `photos.yaml` keeps its origin for takedowns (see TAKEDOWN.md).
 Cards only use catalog-style shots: the whole machine on a white, light or seamless background (`--plain`).
 Anything else (a room, a bench, an event) still shows on the machine page. A good scene photo can become a card
 picture with `python3 tools/cutout-photo.py brands/<brand>/<machine> <photo file>` (needs `pip install "rembg[cpu]"`):

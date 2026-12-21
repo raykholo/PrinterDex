@@ -4,6 +4,7 @@
 //
 //   node tools/add-photo.mjs <machine or brand dir> <url or file> --caption "…" --licence "CC BY-SA 4.0"
 //        --credit "…" [--origin-url <page or file URL>] [--licence-url <url>] [--alt "…"] [--plain] [--not-stock] [--first]
+//        [--manufacturer]   a maker's catalog photo: no free licence needed; no credit or source is published
 //
 // The copy is resized to at most 1200 px wide, re-encoded as JPEG and stripped of metadata (EXIF, GPS), so it
 // stays small and carries nothing personal. --plain marks a catalog-style shot (only those become card pictures). Needs ImageMagick (`magick`).
@@ -23,6 +24,7 @@ function args(argv) {
     const a = argv[i];
     if (a === '--not-stock') out.stock = false;
     else if (a === '--plain') out.plain = true;
+    else if (a === '--manufacturer') out.manufacturer = true;
     else if (a === '--first') out.first = true;
     else if (a.startsWith('--')) out[a.slice(2)] = argv[++i];
     else out._.push(a);
@@ -35,11 +37,15 @@ const slugify = (s) => s.toLowerCase().replace(/\.[a-z0-9]+$/i, '').replace(/[^a
 async function main() {
   const a = args(process.argv.slice(2));
   const [dir, src] = a._;
+  if (a.manufacturer) {
+    a.licence ||= 'Manufacturer photo';
+    a.credit ||= 'manufacturer';
+  }
   if (!dir || !src || !a.caption || !a.licence || !a.credit) {
     console.error('usage: node tools/add-photo.mjs <dir> <url or file> --caption "…" --licence "…" --credit "…" [--origin-url …] [--licence-url …] [--alt "…"] [--plain] [--not-stock] [--first]');
     process.exit(2);
   }
-  if (NOT_FREE.test(a.licence)) throw new Error(`licence "${a.licence}" is not free enough (need CC0, public domain, CC BY or CC BY-SA)`);
+  if (!a.manufacturer && NOT_FREE.test(a.licence)) throw new Error(`licence "${a.licence}" is not free enough (need CC0, public domain, CC BY or CC BY-SA)`);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pdx-photo-'));
   try {
     let input = src;
@@ -70,6 +76,7 @@ async function main() {
       credit: a.credit,
       ...(a['origin-url'] || /^https?:/.test(src) ? { origin_url: a['origin-url'] || src } : {}),
       ...(a.stock === false ? { stock: false } : {}),
+      ...(a.manufacturer ? { manufacturer: true } : {}),
     };
     if (a.first) doc.photos.unshift(entry);
     else doc.photos.push(entry);

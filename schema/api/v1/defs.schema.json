@@ -365,7 +365,10 @@
               "type": "string"
             },
             "licence": {
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             },
             "licence_url": {
               "type": [

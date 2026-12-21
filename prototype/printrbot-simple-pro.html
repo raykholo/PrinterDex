@@ -1,0 +1,299 @@
+<title>PrinterDex prototype</title>
+<meta name="claude:search" content="A prototype machine page for an open 3D printer archive website, showing the Printrbot Simple Pro as it shipped from the factory. It has a drawn picture of the printer, a sourced spec sheet with confidence marks, archived files with checksums, a separate mods section and a contribution flow. Like a museum catalogue or a wiki page for vintage printers, but structured.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0d10);--ink:light-dark(#0b0b10,#eceff3);--mut:light-dark(#5a6270,#9aa3ae);
+--line:light-dark(#e3e6ea,#232830);--soft:light-dark(#f3f5f7,#141820);
+--red:light-dark(#d7261e,#ff5a4e);--redsoft:light-dark(#fdecea,#2a1412);
+--alu1:light-dark(#dfe4e9,#3a424c);--alu2:light-dark(#aeb7c1,#252b33);--alu3:light-dark(#7d8894,#1a1f26);
+--hero:light-dark(#eef1f4,#11151b);--ok:light-dark(#0a7d45,#3fcf8e);--warn:light-dark(#a35a00,#ffb547)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}h3{font-size:18px;margin-bottom:6px}
+a{color:inherit}p{margin:0 0 12px;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+header .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.logo{font-size:22px;text-decoration:none}.logo b{color:var(--red)}
+nav{display:flex;gap:18px;font-size:15px;color:var(--mut);flex-wrap:wrap}nav a{text-decoration:none}nav a:hover{color:var(--ink)}
+.search{margin-left:auto;flex:1 1 200px;max-width:320px}
+.search input{width:100%;font:16px Inter,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink)}
+.hero{background:var(--hero);padding-top:20px}
+.crumbs{font-size:14px;color:var(--mut);margin-bottom:14px}.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.b{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
+.b.dead{background:var(--redsoft);border-color:transparent;color:var(--red)}
+.b.stock{background:var(--ink);color:var(--bg);border-color:transparent}
+.lede{font-size:18px;color:var(--ink)}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.keys div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.keys b{display:block;font:700 22px "Space Grotesk",sans-serif}.keys span{font-size:13px;color:var(--mut)}
+.stage{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:12px;position:relative}
+.stage svg{display:block;width:100%;height:auto}
+.stagebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:6px 4px 2px}
+.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,.search input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.note{font-size:13px;color:var(--mut)}
+.toc{display:flex;gap:6px;overflow-x:auto;padding-block:12px;border-bottom:1px solid var(--line)}
+.toc a{flex:none;font-size:14px;font-weight:500;text-decoration:none;padding:8px 12px;border-radius:99px;background:var(--soft)}
+.toc a:hover{background:var(--redsoft);color:var(--red)}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+.src{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:6px;background:var(--soft);border:1px solid var(--line);text-decoration:none;margin:2px 2px 0 0;white-space:nowrap}
+.c{font-size:12px;font-weight:700;white-space:nowrap}.c.m{color:var(--ok)}.c.d{color:var(--warn)}.c.u{color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.side{display:grid;gap:14px;align-content:start}
+.files{display:grid;gap:10px}
+.file{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.file b{font-weight:600}.file .meta{grid-column:1/-1;font-size:13px;color:var(--mut)}
+.file code{font-size:12px;overflow-wrap:anywhere}
+.kind{font-size:12px;font-weight:700;color:var(--red);align-self:start}
+.alt{background:var(--soft)}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.mod{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.mod .t{font-size:12px;font-weight:700;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}
+@media(max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.step{border-top:4px solid var(--red);padding-top:10px}.step b{display:block;margin-bottom:4px}
+.step span{font-size:14px;color:var(--mut)}
+.line{display:flex;gap:6px;align-items:flex-end;height:120px;margin-top:8px}
+.yr{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:12px;color:var(--mut)}
+.yr i{display:block;width:100%;border-radius:6px 6px 0 0;background:var(--alu2)}
+.yr.on i{background:var(--red)}.yr.on{color:var(--ink);font-weight:700}
+.fam{display:flex;gap:8px;flex-wrap:wrap}.fam a{font-size:14px;text-decoration:none;padding:7px 12px;border:1px solid var(--line);border-radius:10px}
+.fam a.on{border-color:var(--red);color:var(--red);font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+.proto{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:6px 16px}
+@media(max-width:600px){table{font-size:13px}.keys b{font-size:18px}}
+</style>
+
+<div class="proto">Prototype of one machine page. The layout and data model are real, and so are the facts from our own unit and its archive.</div>
+
+<header class="band" style="padding-block:10px"><div class="wrap">
+  <a class="logo" href="#top">Printer<b>Dex</b></a>
+  <nav><a href="#brands">Brands</a><a href="#timeline">Timeline</a><a href="#files">Files</a><a href="#contribute">Contribute</a></nav>
+  <form class="search" role="search" onsubmit="event.preventDefault()"><input id="q" type="search" placeholder="Search 1 brand, 6 machines…" aria-label="Search the archive"></form>
+</div></header>
+
+<section class="hero band" id="top"><div class="wrap">
+  <div class="crumbs"><a href="#brands">Brands</a> / <a href="#brand">Printrbot</a> / Simple Pro</div>
+  <div class="hgrid">
+    <div>
+      <h1>Printrbot Simple Pro</h1>
+      <div class="badges"><span class="b stock">Shown as stock</span><span class="b dead">Maker closed July 2018</span><span class="b">Cloud service offline</span><span class="b">Open hardware: board files published</span></div>
+      <p class="lede">An aluminium bed-slinger from Printrbot's last generation. It paired the 32-bit Printrboard G2 (g2core) with the Printrhub colour touchscreen and Printrbot's own cloud. The cloud is gone, so a stock unit today can't receive a job until you host a replacement. See <a href="#mods">Mods</a>.</p>
+      <div class="keys">
+        <div><b>200 × 150 × 200</b><span>build volume, mm</span></div>
+        <div><b>32-bit G2</b><span>soldered drivers</span></div>
+        <div><b>Heated</b><span>bed, auto-probe</span></div>
+      </div>
+    </div>
+    <div class="stage">
+      <svg viewBox="0 0 640 460" role="img" aria-label="Drawing of the Printrbot Simple Pro: aluminium base with the touchscreen on the front, a heated bed on top, the Z tower at the back and the print head on the X arm">
+        <defs>
+          <linearGradient id="alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--alu1)"/><stop offset="1" stop-color="var(--alu2)"/></linearGradient>
+          <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d3b6e"/><stop offset="1" stop-color="#0d1a33"/></linearGradient>
+        </defs>
+        <ellipse cx="330" cy="420" rx="270" ry="22" fill="var(--alu2)" opacity=".45"/>
+        <!-- Z tower -->
+        <rect x="150" y="60" width="54" height="300" rx="4" fill="url(#alu)"/>
+        <rect x="190" y="60" width="14" height="300" fill="var(--alu3)" opacity=".55"/>
+        <rect x="140" y="50" width="74" height="18" rx="4" fill="var(--alu2)"/>
+        <!-- X arm -->
+        <rect x="204" y="150" width="320" height="26" rx="4" fill="url(#alu)"/>
+        <rect x="204" y="170" width="320" height="6" fill="var(--alu3)" opacity=".5"/>
+        <rect x="128" y="138" width="98" height="50" rx="6" fill="var(--alu2)"/>
+        <!-- print head -->
+        <rect x="372" y="128" width="62" height="88" rx="8" fill="var(--ink)"/>
+        <rect x="380" y="136" width="46" height="36" rx="5" fill="var(--alu3)"/>
+        <circle cx="403" cy="154" r="12" fill="var(--alu1)" opacity=".7"/>
+        <path d="M396 216h14l-4 22h-6z" fill="var(--red)"/>
+        <rect x="440" y="196" width="16" height="22" rx="3" fill="var(--alu3)"/>
+        <!-- base -->
+        <path d="M70 300h500l30 70H40z" fill="url(#alu)"/>
+        <path d="M40 370h560v26H40z" fill="var(--alu2)"/>
+        <path d="M40 392h560v4H40z" fill="var(--alu3)"/>
+        <!-- bed -->
+        <path d="M200 262h330l26 32H178z" fill="var(--ink)" opacity=".88"/>
+        <path d="M206 266h318l20 24H190z" fill="#2a2f36"/>
+        <path d="M290 274h120l10 12H282z" fill="var(--red)" opacity=".35"/>
+        <!-- touchscreen -->
+        <path d="M430 318h120l16 44H446z" fill="var(--ink)"/>
+        <path d="M440 324h102l12 32H452z" fill="url(#scr)"/>
+        <path d="M456 330h30l4 10h-30z" fill="#7fb3ff" opacity=".8"/>
+        <!-- labels -->
+        <g font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="var(--ink)">
+          <text x="226" y="96">Z tower</text>
+          <text x="458" y="110">Print head + probe</text>
+          <text x="236" y="250">Heated bed</text>
+          <text x="470" y="300">Printrhub touchscreen</text>
+          <text x="64" y="292">Aluminium base</text>
+        </g>
+        <g stroke="var(--mut)" stroke-width="1.5" fill="none">
+          <path d="M224 92h-20"/><path d="M456 106l-30 22"/><path d="M300 254v12"/><path d="M520 304l-10 16"/>
+        </g>
+      </svg>
+      <div class="stagebar">
+        <a class="btn pri" href="#cad" aria-describedby="cadnote">Open 3D model in SolidCraft</a>
+        <a class="btn" href="#files">Download files</a>
+      </div>
+      <p class="note" id="cadnote" style="margin:6px 4px 2px">Drawing for the prototype. The real page embeds the SolidCraft model of the stock machine (<code>model/simple-pro.sc</code>), and the button opens it in the SolidCraft viewer. This machine's model is still wanted.</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="band" style="padding-block:0"><div class="wrap toc">
+  <a href="#specs">Stock specs</a><a href="#electronics">Electronics</a><a href="#firmware">Firmware &amp; software</a><a href="#files">Files</a><a href="#cad">3D model</a><a href="#mods">Mods</a><a href="#brand">Printrbot family</a><a href="#sources">Sources</a><a href="#contribute">Improve this page</a>
+</div></div>
+
+<section class="band" id="specs"><div class="wrap cols">
+  <div>
+    <h2>Stock specs</h2>
+    <p class="note">Every value names its source and how sure we are. <span class="c m">Measured</span>: read from a real unit. <span class="c d">Disputed</span>: sources disagree, and both are shown. <span class="c u">Needs source</span>: help wanted.</p>
+    <div class="tw"><table id="spec"><thead><tr><th>Field</th><th>Value</th><th>Sure?</th><th>Sources</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <aside class="side">
+    <div class="card"><h3>At a glance</h3>
+      <p style="margin:0">Maker: <b>Printrbot</b> (Lincoln, California)<br>Released: <b>c. 2017</b> <span class="c u">needs source</span><br>Kinematics: <b>Cartesian, bed on Y</b><br>Frame: <b>folded aluminium</b><br>Filament: <b>1.75 mm</b><br>Successor: <b>none (maker closed)</b></p></div>
+    <div class="card"><h3>Known units</h3><p style="margin:0">1 documented unit. Owners can add theirs: serial, board revision, condition and photos. These are the evidence behind the measured values.</p></div>
+    <div class="card"><h3>Page health</h3><p style="margin:0 0 8px">Specs 12 of 14 sourced · files 6 archived · 3D model missing</p>
+      <div style="height:8px;border-radius:99px;background:var(--soft);overflow:hidden"><i style="display:block;height:100%;width:72%;background:var(--red)"></i></div></div>
+  </aside>
+</div></section>
+
+<section class="band alt" id="electronics"><div class="wrap cols">
+  <div>
+    <h2>Electronics</h2>
+    <div class="tw"><table><thead><tr><th>Part</th><th>Stock</th></tr></thead><tbody>
+      <tr><td>Mainboard</td><td>Printrboard G2: Atmel SAM3X8C, soldered stepper drivers, hardware platform 3. USB ID <code>1d50:606d</code>, which shows up as "Synthetos TinyG v2".</td></tr>
+      <tr><td>Touchscreen</td><td>Printrhub: NXP MK20 (Teensy 3.x class), ESP-12E WiFi, 2.8" 320 × 240 ILI9341 touch panel, microSD. The touchscreen streams G-code to the mainboard itself.</td></tr>
+      <tr><td>Probe</td><td>Inductive, 20 mm right of the nozzle. Probes three points before every job.</td></tr>
+      <tr><td>Motion</td><td>32× microstepping. X/Y 40.0116 mm per motor turn, Z 8 mm per turn, extruder 26.917 mm per turn.</td></tr>
+      <tr><td>Motor current</td><td>Power level 0.35 on X/Y and 0.30 on Z/E (g2core <code>pl</code>).</td></tr>
+    </tbody></table></div>
+  </div>
+  <aside class="side">
+    <div class="card"><h3>Board files</h3><p style="margin:0">Printrbot published the G2 V3c schematics, Gerbers and DipTrace sources. They are archived below with checksums.</p></div>
+  </aside>
+</div></section>
+
+<section class="band" id="firmware"><div class="wrap">
+  <h2>Firmware &amp; software</h2>
+  <div class="steps">
+    <div class="step"><b>Slicer</b><span>Printrbot's cloud sliced in the browser. Offline now.</span></div>
+    <div class="step"><b>Cloud</b><span>The touchscreen downloaded projects and jobs from Printrbot's cloud over plain HTTP. Offline now.</span></div>
+    <div class="step"><b>Printrhub</b><span>Firmware 0.16, build 109. It homes, probes, primes, then streams the job.</span></div>
+    <div class="step"><b>Mainboard</b><span>g2core 100.25 with Printrbot's settings and Marlin compatibility on.</span></div>
+  </div>
+  <p class="note" style="margin-top:14px">Stock workflow, end to end. Two of the four steps died with the company. The archive keeps exact images of the other two: the mainboard firmware's checksum matches a factory unit, and the touchscreen firmware rebuilds byte-for-byte from source.</p>
+</div></section>
+
+<section class="band alt" id="files"><div class="wrap">
+  <h2>Files</h2>
+  <p class="note">Each file is kept with its checksum, its licence and where it came from. Big files are stored as release assets, with a second copy on the Internet Archive.</p>
+  <div class="files" id="filelist"></div>
+</div></section>
+
+<section class="band" id="cad"><div class="wrap cols">
+  <div>
+    <h2>3D model</h2>
+    <p>Each machine aims for a full SolidCraft model of the <b>stock</b> machine, built from the published sources and checked against a real unit. The page shows a live preview, and the button opens the model in the SolidCraft viewer. Contributors can also send STEP files, and each one is converted to a SolidCraft design during review.</p>
+    <p class="note">Status for this machine: <b>wanted</b>. Printrbot published no frame CAD for the Simple Pro, so this one gets modelled from a measured unit.</p>
+  </div>
+  <aside class="card"><h3>Model checklist</h3><p style="margin:0">Frame and base · Z tower and X arm · bed and carriage · head and probe · touchscreen enclosure · electronics placement · fasteners</p></aside>
+</div></section>
+
+<section class="band alt" id="mods"><div class="wrap">
+  <h2>Mods</h2>
+  <p>Everything above describes the machine as it shipped. Changes live here, each with its own author, its files, and whether it can be undone.</p>
+  <div class="mods" id="modlist"></div>
+</div></section>
+
+<section class="band" id="brand"><div class="wrap cols">
+  <div>
+    <h2>The Printrbot family</h2>
+    <p>Printrbot started in 2011 with a Kickstarter by Brook Drumm and made low-cost printers in Lincoln, California, until it closed in July 2018. The brand page lists every model and links the community repos that kept its software alive.</p>
+    <div class="fam" id="fam"></div>
+  </div>
+  <div id="timeline" class="card">
+    <h3>Brand timeline</h3>
+    <p style="margin:0">On the live site this is drawn from each model's sourced release year. It is left empty here because those years aren't sourced yet.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="sources"><div class="wrap">
+  <h2>Sources</h2>
+  <ol id="srcs" style="padding-left:20px;margin:0;display:grid;gap:6px"></ol>
+</div></section>
+
+<section class="band" id="contribute"><div class="wrap">
+  <h2>Improve this page</h2>
+  <div class="steps">
+    <div class="step"><b>1. Open an issue</b><span>The "New machine" or "Fix a fact" form asks for the field, the value and a source.</span></div>
+    <div class="step"><b>2. Discuss</b><span>We iterate in the issue until the data is right.</span></div>
+    <div class="step"><b>3. Pull request</b><span>A change to <code>brands/printrbot/simple-pro/machine.yaml</code>. CI checks the schema, files and checksums, and builds a preview.</span></div>
+    <div class="step"><b>4. Merge</b><span>The site rebuilds on GitHub Pages, and the page history shows who added what.</span></div>
+  </div>
+  <div class="stagebar" style="margin-top:18px;padding:0"><a class="btn pri" href="#contribute">Suggest a fix</a><a class="btn" href="#contribute">Edit the data file</a><a class="btn" href="#contribute">Add your unit</a></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span><b class="logo" style="font-size:16px">Printer<b>Dex</b></b>: an open archive of 3D printers, stock first.</span>
+  <span>Data CC BY-SA 4.0 · each file keeps its original licence · built from a GitHub repo</span>
+</div></footer>
+
+<script>
+{
+const S={make:"Make: hands-on review",mw:"MakerWiz listing",a3:"All3DP, Maker Faire 2018",unit:"Measured: unit #2, 2026",g2:"g2core settings dump",src:"Printrhub source (c496afa)",pb:"PrintrboardG2 repo"};
+const spec=[
+["Build volume","200 × 150 × 200 mm usable (axis travel 215 × 152.4 × 215)","m",["unit","g2"]],
+["Bed","Heated, 100K EPCOS thermistor","m",["unit"]],
+["Bed levelling","3-point probe before each job","m",["src"]],
+["Nozzle / filament","0.4 mm / 1.75 mm","m",["unit"]],
+["Mainboard","Printrboard G2 (SAM3X8C)","m",["unit","pb"]],
+["Mainboard firmware","g2core 100.25, settings_Printrbot_Simple_1608.h","m",["g2"]],
+["Touchscreen firmware","Printrhub 0.16, build 109","m",["src"]],
+["Connectivity","WiFi (ESP-12E), USB to the mainboard","m",["unit","src"]],
+["Y homing","To max (back)","m",["g2"]],
+["Max feed X/Y","15,000 mm/min (vm)","m",["g2"]],
+["Launch price","US$999 intro, or US$699 in 2018","d",["mw","a3"]],
+["Release date","c. 2017","u",["make"]],
+["Weight","not recorded","u",[]],
+["Power supply","not recorded","u",[]]];
+const cl={m:["Measured","m"],d:["Disputed","d"],u:["Needs source","u"]};
+const ids=Object.keys(S);
+document.querySelector("#spec tbody").innerHTML=spec.map(([f,v,c,s])=>`<tr><td>${f}</td><td>${v}</td><td><span class="c ${cl[c][1]}">${cl[c][0]}</span></td><td>${s.map(k=>`<a class="src" href="#sources">[${ids.indexOf(k)+1}] ${S[k]}</a>`).join("")||'<span class="note">wanted</span>'}</td></tr>`).join("");
+document.getElementById("srcs").innerHTML=ids.map(k=>`<li>${S[k]}</li>`).join("");
+const files=[
+["Firmware","G2core170411.bin","Stock mainboard firmware: the rollback image","sha256 db6aeb59…8a27c7 · matches unit #2 · GPL (g2core)"],
+["Source","Printrhub @ c496afa","Touchscreen firmware source, MK20 and ESP","Mirrored from github.com/Printrbot/Printrhub (archived) · rebuild script included"],
+["Hardware","PrintrboardG2 @ f140ca2","G2 V3c schematics, Gerbers, DipTrace","Mirrored from the Printrbot GitHub org · open hardware"],
+["Docs","printrbot-docs @ 4e7e9cc","Printrbot's own documentation","Mirrored · original licence kept"],
+["Config","g2core-dump.json","Every factory setting, read from a real board","Captured 2026-12-20 from unit #2"],
+["Docs","G2-Board documentation.pdf","Board manual","Archived copy"]];
+document.getElementById("filelist").innerHTML=files.map(([k,n,d,m])=>`<div class="file"><div><b>${n}</b><br><span>${d}</span></div><span class="kind">${k}</span><div class="meta">${m}</div></div>`).join("");
+const mods=[
+["Software · reversible","Self-hosted cloud","A small LAN server that converts sliced G-code and sends it to the stock touchscreen. No hardware changes, so the machine stays stock."],
+["Firmware · reversible","Touchscreen firmware rebuilt from source","Printrhub firmware built byte-for-byte from source, then extended with live temperatures, jog and preheat."],
+["Firmware · reversible","Klipper on the G2","Printrbot's own Klipper config for the G2 board. Stock firmware returns with the rollback image."],
+["Software · reversible","OctoPrint plugin","A community plugin that filters G-code for g2core and handles bed preheat."]];
+document.getElementById("modlist").innerHTML=mods.map(([t,n,d])=>`<div class="mod"><span class="t">${t}</span><h3>${n}</h3><p style="margin:0">${d}</p></div>`).join("");
+const fam=["Printrbot (original)","Jr","LC","Plus","Simple","Simple Metal","Play","Simple 2016","Simple Pro"];
+document.getElementById("fam").innerHTML=fam.map(f=>`<a href="#brand" class="${f==="Simple Pro"?"on":""}">${f}</a>`).join("");
+}
+</script>

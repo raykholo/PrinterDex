@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printerdex.org/schema/api/v1/timeline.schema.json",
+  "title": "PrinterDex API v1: timeline.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "api_version": {
+      "const": 1
+    },
+    "generated": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "year": {
+            "type": "integer"
+          },
+          "date": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "brand-founded",
+              "brand-closed",
+              "machine-released"
+            ]
+          },
+          "brand": {
+            "type": "string"
+          },
+          "machine": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "year",
+          "date",
+          "type",
+          "brand",
+          "label",
+          "confidence"
+        ]
+      }
+    }
+  },
+  "required": [
+    "api_version",
+    "generated",
+    "events"
+  ]
+}

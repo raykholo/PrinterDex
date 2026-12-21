@@ -1,0 +1,236 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printerdex.org/schema/api/v1/brand.schema.json",
+  "title": "PrinterDex API v1: brands/{brand}.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "api_version": {
+      "const": 1
+    },
+    "generated": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "accent": {
+      "type": "string"
+    },
+    "accent_dark": {
+      "type": "string"
+    },
+    "founded": {
+      "anyOf": [
+        {
+          "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/fact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "closed": {
+      "anyOf": [
+        {
+          "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/fact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "machine_count": {
+      "type": "integer"
+    },
+    "family_count": {
+      "type": "integer"
+    },
+    "years": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      ]
+    },
+    "logo": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "url": {
+      "type": "string"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "country": {
+      "anyOf": [
+        {
+          "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/fact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "city": {
+      "anyOf": [
+        {
+          "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/fact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "founders": {
+      "anyOf": [
+        {
+          "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/fact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "successor": {
+      "anyOf": [
+        {
+          "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/fact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "story": {
+      "type": "string"
+    },
+    "links": {
+      "type": "array"
+    },
+    "community_repos": {
+      "type": "array"
+    },
+    "family": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "machine": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "years": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "machine"
+        ]
+      }
+    },
+    "machines": {
+      "type": "array",
+      "items": {
+        "$ref": "https://printerdex.org/schema/api/v1/defs.schema.json#/$defs/machineSummary"
+      }
+    },
+    "mirror": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "maintainers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sources": {
+      "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/sources"
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "$ref": "https://printerdex.org/schema/api/v1/defs.schema.json#/$defs/commit"
+      }
+    },
+    "edit_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "api_version",
+    "generated",
+    "id",
+    "name",
+    "summary",
+    "kind",
+    "status",
+    "accent",
+    "accent_dark",
+    "founded",
+    "closed",
+    "machine_count",
+    "family_count",
+    "years",
+    "logo",
+    "url",
+    "aliases",
+    "country",
+    "city",
+    "founders",
+    "successor",
+    "story",
+    "links",
+    "community_repos",
+    "family",
+    "machines",
+    "mirror",
+    "maintainers",
+    "sources",
+    "history",
+    "edit_url"
+  ]
+}

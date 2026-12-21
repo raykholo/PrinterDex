@@ -1,0 +1,49 @@
+# Labels and order for machine fact fields. Part of the data contract: UIs read these from the API
+# (index.json "fields") instead of hard-coding them. Keys must match schema/machine.schema.json.
+specs:
+  build_volume: { label: Build volume, compare: true }
+  bed: { label: Bed, compare: true }
+  bed_levelling: { label: Bed levelling, compare: true }
+  nozzle: { label: Nozzle, compare: true }
+  filament: { label: Filament, compare: true }
+  extruder: { label: Extruder, compare: true }
+  hotend: { label: Hotend, compare: true }
+  max_hotend_temp: { label: Max hotend temperature, compare: true }
+  max_bed_temp: { label: Max bed temperature, compare: true }
+  homing: { label: Homing }
+  max_speed: { label: Max speed, compare: true }
+  layer_height: { label: Layer height, compare: true }
+  connectivity: { label: Connectivity, compare: true }
+  weight: { label: Weight, compare: true }
+  footprint: { label: Footprint, compare: true }
+electronics:
+  mainboard: { label: Mainboard, compare: true }
+  mcu: { label: MCU, compare: true }
+  drivers: { label: Stepper drivers, compare: true }
+  display: { label: Display, compare: true }
+  probe: { label: Probe, compare: true }
+  motion: { label: Motion }
+  motor_current: { label: Motor current }
+  psu: { label: Power supply, compare: true }
+  usb: { label: USB }
+identity:
+  released: { label: Released, compare: true }
+  discontinued: { label: Discontinued, compare: true }
+  price: { label: Launch price, compare: true }
+  kinematics: { label: Kinematics, compare: true }
+  frame: { label: Frame, compare: true }
+kinematics:
+  cartesian-bed-y: Cartesian, bed on Y
+  cartesian-bed-z: Cartesian, bed on Z
+  corexy: CoreXY
+  hbot: H-bot
+  delta: Delta
+  polar: Polar
+  scara: SCARA
+  belt: Belt (infinite Z)
+  other: Other
+confidence:
+  measured: { label: Measured, help: Read from a real unit. }
+  sourced: { label: Sourced, help: A cited source says so. }
+  disputed: { label: Disputed, help: Sources disagree; every value is shown. }
+  needs-source: { label: Needs source, help: Help wanted. }

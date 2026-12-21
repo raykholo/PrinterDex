@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printerdex.org/schema/api/v1/index.schema.json",
+  "title": "PrinterDex API v1: index.json (start here)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "api_version": {
+      "const": 1
+    },
+    "generated": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "site_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "repo_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "brands": {
+          "type": "integer"
+        },
+        "machines": {
+          "type": "integer"
+        },
+        "files": {
+          "type": "integer"
+        },
+        "files_archived": {
+          "type": "integer"
+        },
+        "mods": {
+          "type": "integer"
+        },
+        "family_models": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "brands",
+        "machines",
+        "files",
+        "files_archived",
+        "mods",
+        "family_models"
+      ]
+    },
+    "fields": {
+      "type": "object",
+      "required": [
+        "specs",
+        "electronics",
+        "identity",
+        "kinematics",
+        "confidence"
+      ]
+    },
+    "brands": {
+      "type": "array",
+      "items": {
+        "$ref": "https://printerdex.org/schema/api/v1/defs.schema.json#/$defs/brandSummary"
+      }
+    },
+    "machines": {
+      "type": "array",
+      "items": {
+        "$ref": "https://printerdex.org/schema/api/v1/defs.schema.json#/$defs/machineSummary"
+      }
+    },
+    "endpoints": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "api_version",
+    "generated",
+    "site_url",
+    "repo_url",
+    "counts",
+    "fields",
+    "brands",
+    "machines",
+    "endpoints"
+  ]
+}

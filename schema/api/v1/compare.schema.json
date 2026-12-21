@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printerdex.org/schema/api/v1/compare.schema.json",
+  "title": "PrinterDex API v1: compare.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "api_version": {
+      "const": 1
+    },
+    "generated": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "fields": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "specs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "electronics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "identity": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "specs",
+        "electronics",
+        "identity"
+      ]
+    },
+    "machines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "full_name": {
+            "type": "string"
+          },
+          "specs": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/fact"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "electronics": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/fact"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "identity": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/fact"
+                },
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "value",
+                    "display"
+                  ],
+                  "properties": {
+                    "value": {
+                      "type": "string"
+                    },
+                    "display": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "key",
+          "full_name",
+          "specs",
+          "electronics",
+          "identity"
+        ]
+      }
+    }
+  },
+  "required": [
+    "api_version",
+    "generated",
+    "fields",
+    "machines"
+  ]
+}

@@ -6,7 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { ROOT, BRANDS_DIR, loadAll, rel } from './lib/data.mjs';
+import { ROOT, BRANDS_DIR, loadAll, readYaml, rel } from './lib/data.mjs';
 
 export const LIMITS = {
   repoFileBytes: 20 * 1024 * 1024, // bigger files go to release assets (SPEC §6)
@@ -65,6 +65,8 @@ export function validate({ brands = loadAll(), checkFiles = true } = {}) {
     if (!v(data)) for (const e of v.errors) err(file, `${e.instancePath || '/'} ${e.message}${e.params?.additionalProperty ? `: ${e.params.additionalProperty}` : ''}`);
   };
 
+  checkFieldsDictionary(err);
+
   const machineIndex = new Set();
   for (const b of brands) for (const m of b.machines) machineIndex.add(`${b.id}/${m.id}`);
 
@@ -111,6 +113,21 @@ export function validate({ brands = loadAll(), checkFiles = true } = {}) {
     }
   }
   return { errors, warnings };
+}
+
+/** schema/fields.yaml must label exactly the fact fields the machine schema defines. */
+function checkFieldsDictionary(err) {
+  const file = path.join(ROOT, 'schema', 'fields.yaml');
+  const fields = readYaml(file);
+  const machine = JSON.parse(fs.readFileSync(path.join(ROOT, 'schema', 'machine.schema.json'), 'utf8'));
+  for (const group of ['specs', 'electronics']) {
+    const inSchema = Object.keys(machine.properties[group].properties);
+    const inFields = Object.keys(fields[group] || {});
+    for (const k of inSchema) if (!inFields.includes(k)) err(file, `${group}.${k} is in the machine schema but has no label`);
+    for (const k of inFields) if (!inSchema.includes(k)) err(file, `${group}.${k} has a label but is not in the machine schema`);
+  }
+  for (const k of machine.properties.kinematics.enum) if (!fields.kinematics?.[k]) err(file, `kinematics.${k} has no label`);
+  for (const k of ['released', 'discontinued', 'price', 'kinematics', 'frame']) if (!fields.identity?.[k]) err(file, `identity.${k} has no label`);
 }
 
 function dupes(list) {

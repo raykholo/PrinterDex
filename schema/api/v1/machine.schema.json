@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printerdex.org/schema/api/v1/machine.schema.json",
+  "title": "PrinterDex API v1: machines/{brand}/{machine}.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "api_version": {
+      "const": 1
+    },
+    "generated": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+    },
+    "id": {
+      "type": "string"
+    },
+    "brand": {
+      "type": "string"
+    },
+    "brand_name": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "tagline": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "released": {
+      "anyOf": [
+        {
+          "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/fact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "discontinued": {
+      "anyOf": [
+        {
+          "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/fact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "kinematics": {
+      "type": "string"
+    },
+    "build_volume": {
+      "anyOf": [
+        {
+          "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/fact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "flags": {
+      "type": "object"
+    },
+    "model_status": {
+      "type": "string"
+    },
+    "drawing": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "thumbnail": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "health": {
+      "$ref": "https://printerdex.org/schema/api/v1/defs.schema.json#/$defs/health"
+    },
+    "url": {
+      "type": "string"
+    },
+    "added": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "variants": {
+      "type": "array"
+    },
+    "price": {
+      "anyOf": [
+        {
+          "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/fact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "predecessor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "successor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "successor_note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "frame": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "key_facts": {
+      "type": "array"
+    },
+    "specs": {
+      "$ref": "https://printerdex.org/schema/machine.schema.json#/properties/specs"
+    },
+    "electronics": {
+      "$ref": "https://printerdex.org/schema/machine.schema.json#/properties/electronics"
+    },
+    "electronics_note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "firmware": {
+      "$ref": "https://printerdex.org/schema/machine.schema.json#/properties/firmware"
+    },
+    "workflow": {
+      "type": "array"
+    },
+    "workflow_note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "wanted",
+            "in-progress",
+            "done"
+          ]
+        },
+        "download": {
+          "type": "string"
+        },
+        "open_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "embed_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "preview": {
+          "type": "string"
+        },
+        "exports": {
+          "type": "object"
+        }
+      }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "$ref": "https://printerdex.org/schema/api/v1/defs.schema.json#/$defs/file"
+      }
+    },
+    "units": {
+      "type": "array"
+    },
+    "mods": {
+      "type": "array",
+      "items": {
+        "$ref": "https://printerdex.org/schema/api/v1/defs.schema.json#/$defs/mod"
+      }
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "caption",
+          "licence",
+          "src",
+          "stock"
+        ]
+      }
+    },
+    "sources": {
+      "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/sources"
+    },
+    "brand_info": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "accent": {
+          "type": "string"
+        },
+        "accent_dark": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "family": {
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "accent",
+        "accent_dark",
+        "status",
+        "family"
+      ]
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "$ref": "https://printerdex.org/schema/api/v1/defs.schema.json#/$defs/commit"
+      }
+    },
+    "edit_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "data_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "api_version",
+    "generated",
+    "key",
+    "id",
+    "brand",
+    "brand_name",
+    "name",
+    "full_name",
+    "tagline",
+    "summary",
+    "released",
+    "discontinued",
+    "kinematics",
+    "build_volume",
+    "flags",
+    "model_status",
+    "drawing",
+    "thumbnail",
+    "health",
+    "url",
+    "added",
+    "aliases",
+    "variants",
+    "price",
+    "predecessor",
+    "successor",
+    "successor_note",
+    "frame",
+    "key_facts",
+    "specs",
+    "electronics",
+    "electronics_note",
+    "firmware",
+    "workflow",
+    "workflow_note",
+    "model",
+    "files",
+    "units",
+    "mods",
+    "photos",
+    "sources",
+    "brand_info",
+    "history",
+    "edit_url",
+    "data_url"
+  ]
+}

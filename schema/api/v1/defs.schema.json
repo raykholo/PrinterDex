@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printerdex.org/schema/api/v1/defs.schema.json",
+  "title": "PrinterDex API v1: shared definitions",
+  "$defs": {
+    "commit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hash": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "hash",
+        "author",
+        "date",
+        "subject",
+        "url"
+      ]
+    },
+    "health": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "facts_total": {
+          "type": "integer"
+        },
+        "facts_sourced": {
+          "type": "integer"
+        },
+        "files_archived": {
+          "type": "integer"
+        },
+        "files_total": {
+          "type": "integer"
+        },
+        "units": {
+          "type": "integer"
+        },
+        "model": {
+          "enum": [
+            "wanted",
+            "in-progress",
+            "done"
+          ]
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "facts_total",
+        "facts_sourced",
+        "files_archived",
+        "files_total",
+        "units",
+        "model",
+        "score"
+      ]
+    },
+    "machineSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+        },
+        "id": {
+          "type": "string"
+        },
+        "brand": {
+          "type": "string"
+        },
+        "brand_name": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "full_name": {
+          "type": "string"
+        },
+        "tagline": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "released": {
+          "anyOf": [
+            {
+              "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/fact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "discontinued": {
+          "anyOf": [
+            {
+              "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/fact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kinematics": {
+          "type": "string"
+        },
+        "build_volume": {
+          "anyOf": [
+            {
+              "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/fact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "flags": {
+          "type": "object"
+        },
+        "model_status": {
+          "type": "string"
+        },
+        "drawing": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "thumbnail": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "health": {
+          "$ref": "https://printerdex.org/schema/api/v1/defs.schema.json#/$defs/health"
+        },
+        "url": {
+          "type": "string"
+        },
+        "added": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "key",
+        "id",
+        "brand",
+        "brand_name",
+        "name",
+        "full_name",
+        "tagline",
+        "summary",
+        "released",
+        "discontinued",
+        "kinematics",
+        "build_volume",
+        "flags",
+        "model_status",
+        "drawing",
+        "thumbnail",
+        "health",
+        "url",
+        "added"
+      ]
+    },
+    "brandSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "accent": {
+          "type": "string"
+        },
+        "accent_dark": {
+          "type": "string"
+        },
+        "founded": {
+          "anyOf": [
+            {
+              "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/fact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "closed": {
+          "anyOf": [
+            {
+              "$ref": "https://printerdex.org/schema/common.schema.json#/$defs/fact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "machine_count": {
+          "type": "integer"
+        },
+        "family_count": {
+          "type": "integer"
+        },
+        "years": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ]
+        },
+        "logo": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "summary",
+        "kind",
+        "status",
+        "accent",
+        "accent_dark",
+        "founded",
+        "closed",
+        "machine_count",
+        "family_count",
+        "years",
+        "logo",
+        "url"
+      ]
+    },
+    "file": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "description",
+        "licence",
+        "status",
+        "storage",
+        "machine",
+        "download",
+        "download_url"
+      ],
+      "properties": {
+        "machine": {
+          "type": "string"
+        },
+        "download": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "download_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "mod": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "author",
+        "type",
+        "reversible",
+        "summary",
+        "machine",
+        "edit_url"
+      ]
+    }
+  }
+}

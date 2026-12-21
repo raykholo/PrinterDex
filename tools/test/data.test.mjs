@@ -1,0 +1,83 @@
+// node --test tools/test/
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { validate } from '../validate.mjs';
+import { buildApi, checkApi } from '../export.mjs';
+import { loadAll } from '../lib/data.mjs';
+
+const clone = (x) => structuredClone(x);
+const printrbot = () => clone(loadAll().filter((b) => b.id === 'printrbot'));
+
+test('the repo data validates with no errors', () => {
+  const { errors } = validate();
+  assert.deepEqual(errors, []);
+});
+
+test('an unknown source id is an error', () => {
+  const brands = printrbot();
+  brands[0].machines.find((m) => m.id === 'simple-pro').data.specs.bed.sources = ['nope'];
+  const { errors } = validate({ brands, checkFiles: false });
+  assert.ok(errors.some((e) => /unknown source "nope"/.test(e.msg)), JSON.stringify(errors));
+});
+
+test('a sourced fact without sources is an error', () => {
+  const brands = printrbot();
+  brands[0].machines.find((m) => m.id === 'simple-pro').data.specs.bed = { value: 'Heated', confidence: 'sourced' };
+  const { errors } = validate({ brands, checkFiles: false });
+  assert.ok(errors.some((e) => /specs\/bed/.test(e.msg)), JSON.stringify(errors));
+});
+
+test('a disputed fact needs competing values', () => {
+  const brands = printrbot();
+  brands[0].machines.find((m) => m.id === 'simple-pro').data.price = { confidence: 'disputed', sources: [] };
+  const { errors } = validate({ brands, checkFiles: false });
+  assert.ok(errors.some((e) => /\/price/.test(e.msg)), JSON.stringify(errors));
+});
+
+test('a wrong checksum is caught', () => {
+  const brands = printrbot();
+  const m = brands[0].machines.find((x) => x.id === 'simple-pro');
+  m.files.data.files.find((f) => f.id === 'g2core-170411').sha256 = '0'.repeat(64);
+  const { errors } = validate({ brands });
+  assert.ok(errors.some((e) => /sha256 is db6aeb59/.test(e.msg)), JSON.stringify(errors));
+});
+
+test('an email address in a data file is an error', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pdx-'));
+  try {
+    const brands = printrbot();
+    brands[0].machines.find((m) => m.id === 'simple-pro').units[0].data.contributed_by = 'someone@example.com';
+    const { errors } = validate({ brands, checkFiles: false });
+    assert.ok(errors.some((e) => /contributed_by/.test(e.msg)), JSON.stringify(errors));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('a mod cannot claim a unit that does not exist', () => {
+  const brands = printrbot();
+  brands[0].machines.find((m) => m.id === 'simple-pro').mods[0].data.tested_on = ['unit-99'];
+  const { errors } = validate({ brands, checkFiles: false });
+  assert.ok(errors.some((e) => /unit-99/.test(e.msg)), JSON.stringify(errors));
+});
+
+test('the export matches the v1 API contract', () => {
+  const api = buildApi({ history: false, siteUrl: 'https://example.org/pdx', repoUrl: 'https://github.com/example/PrinterDex' });
+  assert.deepEqual(checkApi(api.files), []);
+  const index = api.files.get('index.json');
+  assert.equal(index.api_version, 1);
+  assert.ok(index.machines.some((m) => m.key === 'printrbot/simple-pro'));
+  const sp = api.files.get('machines/printrbot/simple-pro.json');
+  assert.equal(sp.files.find((f) => f.id === 'g2core-170411').download_url, 'https://example.org/pdx/api/v1/assets/brands/printrbot/simple-pro/files/G2core170411.bin');
+  assert.equal(sp.edit_url, 'https://github.com/example/PrinterDex/edit/main/brands/printrbot/simple-pro/machine.yaml');
+});
+
+test('the API never exposes local filesystem paths', () => {
+  const api = buildApi({ history: false });
+  const text = JSON.stringify([...api.files.values()]);
+  assert.ok(!text.includes(os.homedir()), 'home directory leaked into the API');
+  assert.ok(!/"(dir|file)":"\//.test(text));
+});

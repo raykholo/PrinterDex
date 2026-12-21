@@ -9,12 +9,9 @@
   },
   "scripts": {
     "validate": "node tools/validate.mjs",
-    "dev": "astro dev --root site",
-    "build": "node tools/validate.mjs && astro build --root site && pagefind --site site/dist",
-    "preview": "astro preview --root site",
-    "check-links": "node tools/check-links.mjs site/dist",
+    "export": "node tools/export.mjs",
     "new-machine": "node tools/new-machine.mjs",
-    "test": "node --test tools/test/"
+    "test": "node --test tools/test/*.test.mjs"
   },
   "devDependencies": {
     "ajv": "^8.20.0",

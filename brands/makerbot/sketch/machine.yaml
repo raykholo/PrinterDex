@@ -7,8 +7,12 @@ tagline: Enclosed classroom printer, now an UltiMaker-era MakerBot
 summary: The entry-level enclosed classroom printer MakerBot sold as SKETCH, later under UltiMaker ownership after
   the 2022 merger. It has a heated, flexible build plate and a particulate filter.
 released:
-  confidence: needs-source
-  note: Launch date not confirmed; it predates the Sketch Large (October 2022).
+  value: 2020-02
+  display: February 2020
+  confidence: sourced
+  sources:
+  - de247-sketch-classroom
+  note: Announced 5 Feb 2020 with SKETCH Classroom, shipping from 17 Feb 2020.
 price:
   value: 1299
   display: US$1,299 (SKETCH Classroom, October 2022)
@@ -76,6 +80,11 @@ specs:
 model:
   status: wanted
 sources:
+- id: de247-sketch-classroom
+  title: 'Digital Engineering 24/7: MakerBot launches SKETCH Classroom for educators and students'
+  url: https://www.digitalengineering247.com/article/makerbot-launches-sketch-classroom-for-educators-and-students/additive-manufacturing
+  kind: review
+  date: '2020-02-05'
 - id: tpi-sketch-large
   title: '3D Printing Industry: MakerBot SKETCH Large announcement'
   url: https://3dprintingindustry.com/?p=216130

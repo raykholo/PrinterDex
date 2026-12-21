@@ -41,6 +41,10 @@ export function buildApi({ brands = loadAll(), siteUrl = env('PRINTERDEX_SITE_UR
     return p;
   };
 
+  // A card picture: the photo and everything needed to credit it.
+  const picture = (ph) => (ph ? { src: ph.src, alt: ph.alt || ph.caption, caption: ph.caption, licence: ph.licence, licence_url: ph.licence_url || null, credit: ph.credit || null, origin_url: ph.origin_url || null } : null);
+  const photoList = (photosDoc, dir) => (photosDoc?.data.photos || []).map((ph) => ({ ...ph, src: addAsset(path.join(dir, 'photos', ph.file)), stock: ph.stock !== false }));
+
   const out = { files: new Map() };
   const put = (p, data) => out.files.set(p, data);
 
@@ -73,7 +77,7 @@ export function buildApi({ brands = loadAll(), siteUrl = env('PRINTERDEX_SITE_UR
         allMods.push(mod);
         return mod;
       });
-      const photos = (m.photos?.data.photos || []).map((ph) => ({ ...ph, src: addAsset(path.join(m.dir, 'photos', ph.file)), stock: ph.stock !== false }));
+      const photos = photoList(m.photos, m.dir);
       let model = md.model ? { ...md.model } : { status: 'wanted' };
       if (model.file) {
         const abs = path.join(m.dir, model.file);
@@ -114,6 +118,7 @@ export function buildApi({ brands = loadAll(), siteUrl = env('PRINTERDEX_SITE_UR
         flags: md.flags || {},
         model_status: model.status,
         drawing,
+        picture: picture(photos.find((p) => p.stock)),
         thumbnail: model.preview || photos.find((p) => p.stock)?.src || drawing,
         health,
         url: `machines/${key}.json`,
@@ -151,6 +156,17 @@ export function buildApi({ brands = loadAll(), siteUrl = env('PRINTERDEX_SITE_UR
       });
     }
     const years = machines.map((x) => yearOf(x.released)).filter(Boolean);
+    // Family: every model, with its year filled from the machine page when the list has none.
+    const family = (bd.family || []).map((f) => {
+      const ms = f.machine ? machines.find((x) => x.id === f.machine) : null;
+      const year = f.years ? Number(f.years.slice(0, 4)) : yearOf(ms?.released) ?? null;
+      return { ...f, years: f.years || (year ? String(year) : null), year, series: f.series || null, machine: f.machine ? `${b.id}/${f.machine}` : null, picture: ms?.picture || null, thumbnail: ms?.thumbnail || null };
+    });
+    // Series in display order, each sorted by year (unknown last), then by name with numbers in numeric order.
+    const byYearName = (a, z) => (a.year ?? 9999) - (z.year ?? 9999) || a.name.localeCompare(z.name, 'en', { numeric: true });
+    const series = (bd.series || []).map((x) => ({ id: x.id, name: x.name, group: x.group || x.name, summary: x.summary || null, models: family.filter((f) => f.series === x.id).sort(byYearName) }));
+    const brandPhotos = photoList(b.photos, b.dir);
+    const coverMachine = bd.cover ? machines.find((x) => x.id === bd.cover) : family.map((f) => f.machine && machines.find((x) => x.key === f.machine)).find((x) => x?.picture);
     const bsum = {
       id: b.id,
       name: bd.name,
@@ -165,6 +181,7 @@ export function buildApi({ brands = loadAll(), siteUrl = env('PRINTERDEX_SITE_UR
       family_count: (bd.family || []).length,
       years: years.length ? [Math.min(...years), Math.max(...years)] : null,
       logo: bd.logo ? addAsset(path.join(b.dir, bd.logo)) : null,
+      picture: picture(brandPhotos.find((p) => p.stock)) || coverMachine?.picture || null,
       url: `brands/${b.id}.json`,
     };
     brandSummaries.push(bsum);
@@ -180,7 +197,9 @@ export function buildApi({ brands = loadAll(), siteUrl = env('PRINTERDEX_SITE_UR
       story: bd.story || '',
       links: bd.links || [],
       community_repos: bd.community_repos || [],
-      family: (bd.family || []).map((f) => ({ ...f, machine: f.machine ? `${b.id}/${f.machine}` : null })),
+      family,
+      series,
+      photos: brandPhotos,
       machines,
       mirror: bd.mirror || null,
       maintainers: bd.maintainers || [],

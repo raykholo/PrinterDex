@@ -29,9 +29,10 @@ successor:
   confidence: sourced
   sources: [ printrbot-about-2020, printrbot-home-2020 ]
   note: >-
-    Printrbot's own site (home page captured 31 Oct 2020; about page captured May 2022) said Printrbot was "scaring its way back with a reboot", led by founder Brook
-    Drumm, and sold a Printrbot Pro Limited Release (99 units, US$1,099, offer ending 31 Oct 2020). Wikipedia calls the
-    new company Printbot, LLC; that legal name was not confirmed on a primary page.
+    Printrbot's own site (home page captured 31 Oct 2020; about page captured May 2022) said Printrbot was "scaring
+    its way back with a reboot", led by founder Brook Drumm, and sold a Printrbot Pro Limited Release (99 units,
+    US$1,099, offer ending 31 Oct 2020). Wikipedia calls the new company Printbot, LLC; that legal name was not
+    confirmed on a primary page.
 story: |
   Printrbot started in 2011 when Brook Drumm launched a Kickstarter for a cheap, easy printer kit built from
   laser-cut plywood. The company iterated fast and in the open: the Jr, LC and Plus in wood, then the Simple,
@@ -71,47 +72,60 @@ community_repos:
       url: "https://github.com/Printrbot/firmware-updater",
       kind: repo
     }
+series:
+  - { id: printrbot, name: Printrbot and Plus }
+  - { id: jr, name: Jr }
+  - { id: simple, name: Simple }
+  - { id: play, name: Play }
+  - { id: go, name: Go }
+  - { id: pro, name: Pro }
+  - { id: smalls, name: Smalls }
+  - { id: cnc, name: CNC }
 family:
   - {
       name: Printrbot (original),
       machine: original,
       years: "2011",
-      note: "Kickstarter kit; campaign 17 Nov to 17 Dec 2011."
+      note: "Kickstarter kit; campaign 17 Nov to 17 Dec 2011.",
+      series: printrbot
     }
   - {
       name: Jr (v1),
       machine: jr,
       years: "2012",
-      note: "Folding 4 in beta. The 6 in redesign is the Jr (v2), a separate product."
+      note: "Folding 4 in beta. The 6 in redesign is the Jr (v2), a separate product.",
+      series: jr
     }
-  - { name: LC, machine: lc, years: "2012" }
+  - { name: LC, machine: lc, years: "2012", series: printrbot }
   - {
       name: Plus,
       machine: plus,
       years: "2012",
-      note: "Later called v2 and v2.1; treated as one machine because the maker only changed what was bundled."
+      note: "Later called v2 and v2.1; treated as one machine because the maker only changed what was bundled.",
+      series: printrbot
     }
-  - { name: Go, machine: go, years: "2013" }
-  - { name: Simple, machine: simple, years: "2013" }
-  - { name: Jr (v2), machine: jr-v2, years: "2013" }
-  - { name: Simple Metal, machine: simple-metal, years: "2014" }
-  - { name: "Simple Maker's Kit", machine: simple-makers-kit }
-  - { name: Go Large, machine: go-large, years: "2014" }
-  - { name: Metal Plus, machine: metal-plus, years: "2014", note: "Called simply Plus from 2016." }
-  - { name: CNC Beta 01, machine: cnc-beta-01 }
-  - { name: Play, machine: play, years: "2015" }
-  - { name: Pro, machine: pro, years: "2015", note: "Made-to-order. Not the 2020 Pro Limited Release." }
-  - { name: Crawlbot, machine: crawlbot, years: "2015" }
+  - { name: Go, machine: go, years: "2013", series: go }
+  - { name: Simple, machine: simple, years: "2013", series: simple }
+  - { name: Jr (v2), machine: jr-v2, years: "2013", series: jr }
+  - { name: Simple Metal, machine: simple-metal, years: "2014", series: simple }
+  - { name: "Simple Maker's Kit", machine: simple-makers-kit, series: simple }
+  - { name: Go Large, machine: go-large, years: "2014", series: go }
+  - { name: Metal Plus, machine: metal-plus, years: "2014", note: "Called simply Plus from 2016.", series: printrbot }
+  - { name: CNC Beta 01, machine: cnc-beta-01, series: cnc }
+  - { name: Play, machine: play, years: "2015", series: play }
+  - { name: Pro, machine: pro, years: "2015", note: "Made-to-order. Not the 2020 Pro Limited Release.", series: pro }
+  - { name: Crawlbot, machine: crawlbot, years: "2015", series: cnc }
   - name: Simple (2016) / Simple Pro
     machine: simple-pro
     years: "2016"
     note: >-
       One product, not two. The shop page for it (slug simple-v2, tags 2016 Simple, Simple v2, Simple Kit) was titled
       "New 2016 Simple" in the October 2016 snapshot (US$999 pre-order, shipping from 24 October) and "New Simple Pro"
-      in the June 2017 snapshot, with the same description and the same US$999 price. See sources simple-2016-page
-      and simple-pro-page-2017.
-  - { name: Smalls, machine: smalls, years: "2017" }
-  - { name: Play v2, machine: play-v2, years: "2018", note: "Announced at Maker Faire, May 2018." }
+      in the June 2017 snapshot, with the same description and the same US$999 price. See sources simple-2016-page and
+      simple-pro-page-2017.
+    series: simple
+  - { name: Smalls, machine: smalls, years: "2017", series: smalls }
+  - { name: Play v2, machine: play-v2, years: "2018", note: "Announced at Maker Faire, May 2018.", series: play }
 maintainers: [ ray ]
 sources:
   - id: make-closes
@@ -131,8 +145,8 @@ sources:
     date: 2018-07-19
   - id: kickstarter-campaign
     title: "Kickstarter: Printrbot, Your First 3D Printer (archived 22 Jan 2013)"
-    url: "https://web.archive.org/web/20130122034816/http://www.kickstarter.com/projects/printrbot/printrbot-your-first-3d-\
-      printer"
+    url: "https://web.archive.org/web/20130122034816/http://www.kickstarter.com/projects/printrbot/printrbot-your-first-3\
+      d-printer"
     kind: archive
     date: 2011-12-17
   - id: printrbot-about-2020

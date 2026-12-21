@@ -68,6 +68,19 @@ export function validate({ brands = loadAll(), checkFiles = true } = {}) {
     if (!v(data)) for (const e of v.errors) err(file, `${e.instancePath || '/'} ${e.message}${e.params?.additionalProperty ? `: ${e.params.additionalProperty}` : ''}`);
   };
 
+  // Photos (machine or brand): each one exists, says where it came from, and every image in photos/ is listed.
+  const checkPhotos = (ph, dir, sources) => {
+    check('photos', ph.data, ph.file);
+    const listed = new Set();
+    for (const p of ph.data.photos || []) {
+      listed.add(p.file);
+      if (!fs.existsSync(path.join(dir, 'photos', p.file))) err(ph.file, `photo ${p.file} does not exist`);
+      if (p.source && !sources.has(p.source)) err(ph.file, `unknown source "${p.source}"`);
+      if (!p.origin_url && !p.credit) err(ph.file, `photo ${p.file} needs origin_url (where it came from) or credit (who took it)`);
+    }
+    for (const f of fs.readdirSync(path.join(dir, 'photos'))) if (/\.(jpe?g|png|webp|gif|avif)$/i.test(f) && !listed.has(f)) err(ph.file, `${f} is in photos/ but not in photos.yaml`);
+  };
+
   checkFieldsDictionary(err);
 
   const machineIndex = new Set();
@@ -91,10 +104,20 @@ export function validate({ brands = loadAll(), checkFiles = true } = {}) {
     for (const m of b.machines) {
       if (!(b.data.family || []).some((f) => f.machine === m.id)) warn(b.file, `machine "${m.id}" is not listed in family`);
     }
+    // Series: when a brand has them, every model belongs to exactly one that exists.
+    const seriesIds = new Set((b.data.series || []).map((x) => x.id));
+    dupes((b.data.series || []).map((x) => x.id)).forEach((d) => err(b.file, `duplicate series id "${d}"`));
+    for (const f of b.data.family || []) {
+      if (f.series && !seriesIds.has(f.series)) err(b.file, `family entry "${f.name}" names series "${f.series}", which is not in series`);
+      if (seriesIds.size && !f.series) err(b.file, `family entry "${f.name}" has no series`);
+    }
+    for (const x of b.data.series || []) if (!(b.data.family || []).some((f) => f.series === x.id)) warn(b.file, `series "${x.id}" has no models`);
+    if (b.data.cover && !b.machines.some((m) => m.id === b.data.cover)) err(b.file, `cover "${b.data.cover}" is not a machine of this brand`);
+    if (b.photos) checkPhotos(b.photos, b.dir, new Set());
     if (b.data.mirror && !fs.existsSync(path.join(ROOT, b.data.mirror.manifest))) err(b.file, `mirror manifest ${b.data.mirror.manifest} does not exist`);
     if (b.data.logo && !fs.existsSync(path.join(b.dir, b.data.logo))) err(b.file, `logo ${b.data.logo} does not exist`);
 
-    for (const m of b.machines) validateMachine(b, m, { check, err, warn, checkFiles, machineIndex });
+    for (const m of b.machines) validateMachine(b, m, { check, err, warn, checkFiles, machineIndex, checkPhotos });
   }
 
   // Personal data and image sizes across the whole data tree.
@@ -146,7 +169,7 @@ function dupes(list) {
   return [...out];
 }
 
-function validateMachine(b, m, { check, err, warn, checkFiles, machineIndex }) {
+function validateMachine(b, m, { check, err, warn, checkFiles, machineIndex, checkPhotos }) {
   const d = m.data;
   check('machine', d, m.file);
   if (d.id !== m.id) err(m.file, `id "${d.id}" must match the folder name "${m.id}"`);
@@ -158,6 +181,7 @@ function validateMachine(b, m, { check, err, warn, checkFiles, machineIndex }) {
   for (const ref of factRefs({ ...d, sources: undefined })) if (!sources.has(ref)) err(m.file, `unknown source "${ref}"`);
   for (const k of ['predecessor', 'successor']) if (d[k] && !machineIndex.has(`${b.id}/${d[k]}`)) err(m.file, `${k} "${d[k]}" has no machine folder in ${b.id}`);
   if (d.drawing && !fs.existsSync(path.join(m.dir, d.drawing))) err(m.file, `drawing ${d.drawing} does not exist`);
+  else if (d.drawing && /\.svg$/.test(d.drawing) && !/<svg[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/.test(fs.readFileSync(path.join(m.dir, d.drawing), 'utf8'))) err(m.file, `drawing ${d.drawing} needs xmlns="http://www.w3.org/2000/svg" on <svg>, or it won't load as an image`);
   if (d.model?.file && !fs.existsSync(path.join(m.dir, d.model.file))) err(m.file, `model ${d.model.file} does not exist`);
 
   // Files
@@ -203,13 +227,7 @@ function validateMachine(b, m, { check, err, warn, checkFiles, machineIndex }) {
     for (const f of mod.data.files || []) if (!fileIds.has(f)) err(mod.file, `file "${f}" is not in files.yaml`);
   }
   // Photos
-  if (m.photos) {
-    check('photos', m.photos.data, m.photos.file);
-    for (const ph of m.photos.data.photos || []) {
-      if (!fs.existsSync(path.join(m.dir, 'photos', ph.file))) err(m.photos.file, `photo ${ph.file} does not exist`);
-      if (ph.source && !sources.has(ph.source)) err(m.photos.file, `unknown source "${ph.source}"`);
-    }
-  }
+  if (m.photos) checkPhotos(m.photos, m.dir, sources);
   const unsourced = countFacts(d).needs;
   if (unsourced) warn(m.file, `${unsourced} fact(s) need a source`);
 }

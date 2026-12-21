@@ -33,14 +33,41 @@ function factRows(group, labels, sources, conf) {
 }
 const table = (rows) => (rows ? `<table><thead><tr><th>Field</th><th>Value</th><th>Sure?</th><th>Sources</th></tr></thead><tbody>${rows}</tbody></table>` : '<p class="note">Nothing recorded yet.</p>');
 
+// Pictures come from the API with their licence and credit; every page that shows one lists the credits.
+const picUrl = (p) => new URL(p.src, API);
+const thumb = (t, label) => (t ? `<div class="pic drawn"><img loading="lazy" src="${new URL(t, API)}" alt="${esc(label)} drawing"></div>` : null);
+const pic = (p, label) => (p ? `<div class="pic"><img loading="lazy" src="${picUrl(p)}" alt="${esc(p.alt)}" title="${esc(p.caption)}. Photo: ${esc(p.credit || 'unknown')}, ${esc(p.licence)}"></div>` : `<div class="pic none" aria-hidden="true">${esc(label || '')}</div>`);
+const credits = (pics) => {
+  const seen = new Map();
+  for (const p of pics) if (p && !seen.has(p.src)) seen.set(p.src, p);
+  return seen.size ? `<details class="credits"><summary>Photo credits (${seen.size})</summary><ul>${[...seen.values()].map((p) => `<li>${esc(p.caption)}: ${esc(p.credit || 'unknown')}, ${p.licence_url ? `<a href="${esc(p.licence_url)}">${esc(p.licence)}</a>` : esc(p.licence)}${p.origin_url ? `, <a href="${esc(p.origin_url)}">source</a>` : ''}</li>`).join('')}</ul></details>` : '';
+};
+const initials = (n) => n.replace(/[^A-Za-z0-9 ]/g, '').split(/\s+/).map((w) => w[0]).join('').slice(0, 3);
+
 async function home() {
   const idx = await get('index.json');
   const c = idx.counts;
   app.innerHTML = `<h1>3D Printer Archives</h1><p>${c.brands} brands · ${c.machines} machines with pages · ${c.family_models} models listed · ${c.files_archived} files archived · ${c.mods} mods</p>
-  <h2>Brands</h2><div class="grid">${idx.brands.map((b) => `<a class="card" href="#/brand/${b.id}"><b>${esc(b.name)}</b><span>${esc(b.status)} · ${b.machine_count} machine pages</span></a>`).join('')}</div>
-  <h2>Dead clouds</h2><div class="grid">${idx.machines.filter((m) => m.flags.cloud_dead).map(card).join('') || '<p class="note">None recorded.</p>'}</div>`;
+  <h2>Brands</h2><div class="grid">${idx.brands.map((b) => `<a class="card" href="#/brand/${b.id}" style="--accent:${esc(b.accent)}">${pic(b.picture, b.name)}<b>${esc(b.name)}</b><span>${esc(b.status)} · ${b.machine_count} machine pages</span></a>`).join('')}</div>
+  <h2>Dead clouds</h2><div class="grid">${idx.machines.filter((m) => m.flags.cloud_dead).map(card).join('') || '<p class="note">None recorded.</p>'}</div>
+  ${credits([...idx.brands.map((b) => b.picture), ...idx.machines.filter((m) => m.flags.cloud_dead).map((m) => m.picture)])}`;
 }
-const card = (m) => `<a class="card" href="#/m/${m.key}"><b>${esc(m.full_name)}</b><span>${esc(m.released?.display ?? m.released?.value ?? '')} · page health ${m.health.score}</span></a>`;
+const card = (m) => `<a class="card" href="#/m/${m.key}">${m.picture || !m.thumbnail ? pic(m.picture, initials(m.name)) : thumb(m.thumbnail, m.name)}<b>${esc(m.full_name)}</b><span>${esc(m.released?.display ?? m.released?.value ?? '')} · page health ${m.health.score}</span></a>`;
+// One model in a brand's family: a link with its picture when it has a page, otherwise a "page wanted" card.
+const familyCard = (f) => (f.machine
+  ? `<a class="card" href="#/m/${f.machine}">${f.picture || !f.thumbnail ? pic(f.picture, initials(f.name)) : thumb(f.thumbnail, f.name)}<b>${esc(f.name)}</b><span>${esc(f.years || 'year not sourced')}</span></a>`
+  : `<div class="card wanted"><b>${esc(f.name)}</b><span>${esc(f.years || 'year not sourced')} · page wanted</span></div>`);
+// Series grouped under their group heading (Ender → Ender 2, Ender 3, Ender 5), in the brand's order.
+function seriesSections(b) {
+  if (!b.series.length) return `<div class="grid">${b.family.map(familyCard).join('')}</div>`;
+  const groups = [];
+  for (const s of b.series) {
+    let g = groups.find((x) => x.name === s.group);
+    if (!g) groups.push((g = { name: s.group, series: [] }));
+    g.series.push(s);
+  }
+  return groups.map((g) => `<section class="series"><h3>${esc(g.name)}</h3>${g.series.map((s) => `${g.series.length > 1 || s.name !== g.name ? `<h4>${esc(s.name)} <span class="note">${s.models.length}</span></h4>` : ''}${s.summary ? `<p class="note">${esc(s.summary)}</p>` : ''}<div class="grid">${s.models.map(familyCard).join('')}</div>`).join('')}</section>`).join('');
+}
 
 async function brand(id) {
   const [b, idx] = await Promise.all([get(`brands/${id}.json`), get('index.json')]);
@@ -48,13 +75,14 @@ async function brand(id) {
   const conf = idx.fields.confidence;
   const facts = { country: 'Country', city: 'City', founded: 'Founded', closed: 'Closed', founders: 'Founders', successor: 'Successor' };
   const rows = Object.entries(facts).filter(([k]) => b[k]).map(([k, l]) => `<tr><td>${l}</td><td>${factText(b[k])}</td><td><span class="c c-${b[k].confidence}">${esc(conf[b[k].confidence].label)}</span></td><td>${srcLinks(b[k], b.sources)}</td></tr>`).join('');
-  app.innerHTML = `<p class="note"><a href="#/">Brands</a> / ${esc(b.name)}</p><h1>${esc(b.name)}</h1><span class="badge">${esc(b.status)}</span><p>${esc(b.summary)}</p>
+  app.innerHTML = `<p class="note"><a href="#/">Brands</a> / ${esc(b.name)}</p>${b.picture ? `<div class="hero">${pic(b.picture)}</div>` : ''}<h1>${esc(b.name)}</h1><span class="badge">${esc(b.status)}</span><p>${esc(b.summary)}</p>
   ${table(rows)}
-  <h2>Every model</h2><div class="grid">${b.family.map((f) => (f.machine ? `<a class="card" href="#/m/${f.machine}"><b>${esc(f.name)}</b><span>${esc(f.years || '')}</span></a>` : `<div class="card"><b>${esc(f.name)}</b><span>${esc(f.years || '')} · page wanted</span></div>`)).join('')}</div>
+  <h2>Every model <span class="note">${b.family.length}</span></h2>${seriesSections(b)}
   <h2>Story</h2>${b.story.split(/\n\n+/).map((p) => `<p>${esc(p)}</p>`).join('')}
   ${b.mirror ? `<h2>Mirror</h2><p>${esc(b.mirror.status)}: ${esc(b.mirror.note || '')}</p>` : ''}
   <h2>Links</h2><ul>${b.links.map((l) => `<li><a href="${esc(l.url)}">${esc(l.title)}</a></li>`).join('')}</ul>
-  ${sourceList(b.sources)}`;
+  ${sourceList(b.sources)}
+  ${credits([b.picture, ...b.family.map((f) => f.picture)])}`;
 }
 const sourceList = (sources) => (sources.length ? `<h2>Sources</h2><ol>${sources.map((s) => `<li id="src-${esc(s.id)}">${s.url ? `<a href="${esc(s.url)}">${esc(s.title)}</a>` : esc(s.title)}${s.archived_url ? ` (<a href="${esc(s.archived_url)}">archived</a>)` : ''} <span class="note">${esc(s.kind)}${s.date ? ', ' + esc(s.date) : ''}${s.note ? '. ' + esc(s.note) : ''}</span></li>`).join('')}</ol>` : '');
 
@@ -71,6 +99,7 @@ async function machine(key) {
   <h1>${esc(m.full_name)}</h1>
   <div><span class="badge">Shown as stock</span>${flags.maker_closed ? `<span class="badge dead">${esc(flags.maker_closed)}</span>` : ''}${flags.cloud_dead ? '<span class="badge">Cloud service offline</span>' : ''}${flags.open_hardware_note ? `<span class="badge">Open hardware: ${esc(flags.open_hardware_note)}</span>` : ''}</div>
   <p>${esc(m.summary)}</p>
+  ${m.photos.filter((p) => p.stock).length ? `<div class="photos">${m.photos.filter((p) => p.stock).map((p) => `<figure>${pic({ ...p, alt: p.alt || p.caption })}<figcaption>${esc(p.caption)}. Photo: ${esc(p.credit || 'unknown')}, ${p.licence_url ? `<a href="${esc(p.licence_url)}">${esc(p.licence)}</a>` : esc(p.licence)}${p.origin_url ? `, <a href="${esc(p.origin_url)}">source</a>` : ''}</figcaption></figure>`).join('')}</div>` : ''}
   <div class="drawing">${drawing}</div>
   ${m.model.open_url ? `<p><a class="btn" href="${esc(m.model.open_url)}">Open in SolidCraft</a></p>` : `<p class="note">3D model: ${esc(m.model.status)}. ${esc(m.model.note || '')}</p>`}
   <h2>Stock specs</h2>${table(factRows(identity, F.identity, m.sources, F.confidence) + factRows(m.specs, F.specs, m.sources, F.confidence))}

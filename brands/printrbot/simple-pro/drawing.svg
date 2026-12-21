@@ -1,4 +1,4 @@
-<svg viewBox="0 0 640 460" role="img" aria-label="Drawing of the Printrbot Simple Pro: aluminium base with the touchscreen on the front, a heated bed on top, the Z tower at the back and the print head on the X arm">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" role="img" aria-label="Drawing of the Printrbot Simple Pro: aluminium base with the touchscreen on the front, a heated bed on top, the Z tower at the back and the print head on the X arm">
         <defs>
           <linearGradient id="alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--alu1,#dfe4e9)"/><stop offset="1" stop-color="var(--alu2,#aeb7c1)"/></linearGradient>
           <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d3b6e"/><stop offset="1" stop-color="#0d1a33"/></linearGradient>

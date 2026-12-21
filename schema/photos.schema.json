@@ -1,25 +1,54 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://printerdex.org/schema/photos.schema.json",
-  "title": "Photos of a machine (brands/<brand>/<machine>/photos/photos.yaml)",
+  "title": "Photos of a machine or brand (brands/<brand>/[<machine>/]photos/photos.yaml). The first stock photo is the card picture.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["photos"],
+  "required": [
+    "photos"
+  ],
   "properties": {
     "photos": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["file", "caption", "licence"],
+        "required": [
+          "file",
+          "caption",
+          "licence"
+        ],
         "properties": {
-          "file": { "type": "string" },
-          "caption": { "type": "string" },
-          "alt": { "type": "string" },
-          "licence": { "type": "string" },
-          "credit": { "$ref": "common.schema.json#/$defs/credit" },
-          "stock": { "type": "boolean", "default": true, "description": "false for a photo of a modded unit; those show only in Mods." },
-          "source": { "$ref": "common.schema.json#/$defs/slug" }
+          "file": {
+            "type": "string"
+          },
+          "caption": {
+            "type": "string"
+          },
+          "alt": {
+            "type": "string"
+          },
+          "licence": {
+            "type": "string"
+          },
+          "credit": {
+            "$ref": "common.schema.json#/$defs/credit"
+          },
+          "stock": {
+            "type": "boolean",
+            "default": true,
+            "description": "false for a photo of a modded unit; those show only in Mods."
+          },
+          "source": {
+            "$ref": "common.schema.json#/$defs/slug"
+          },
+          "licence_url": {
+            "$ref": "common.schema.json#/$defs/url"
+          },
+          "origin_url": {
+            "$ref": "common.schema.json#/$defs/url",
+            "description": "Where the photo came from (for Commons, the file page). Required unless the contributor took it."
+          }
         }
       }
     }

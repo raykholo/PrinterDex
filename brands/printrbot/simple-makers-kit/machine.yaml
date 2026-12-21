@@ -6,10 +6,12 @@ summary: The Maker's Kit (model 1405) is a re-engineered wooden Simple at the sa
   shafts, a Rev F Printrboard and an auto-levelling probe. It kept the 4 inch build size and an unheated bed. Make
   reviewed it in 2015.
 released:
-  value: 2014
-  display: '2014'
-  confidence: needs-source
-  note: Model 1405; the maker's page and Wikipedia date it to 2014 but no dated page was opened.
+  value: 2014-05
+  display: May 2014
+  confidence: sourced
+  sources:
+  - 3dprint-makers-kit
+  note: Model 1405; announced 26 May 2014.
 price:
   value: 349
   display: US$349 kit
@@ -100,6 +102,11 @@ electronics:
 model:
   status: wanted
 sources:
+  - id: 3dprint-makers-kit
+    title: '3DPrint.com: New Printrbot Simple Maker''s Kit'
+    url: https://3dprint.com/4406/new-printrbot-simple-makers-kit/
+    kind: review
+    date: 2014-05-26
   - id: makers-kit
     title: 'printrbot.com: Simple Maker''s Kit, model 1405 (archived 17 Apr 2015)'
     url: https://web.archive.org/web/20150417150001/https://printrbot.com/shop/simple-makers-kit-2/

@@ -1,0 +1,38 @@
+name: Add a photo
+description: "A freely licensed photo of a stock machine, for its page and its card."
+title: "[photo] <Machine>"
+labels: [add-photo]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Pages show machines as they shipped, so the photo should show a stock machine, whole, with nothing
+        changed. Photos of a modded machine belong with that mod. The licence must let anyone reuse the photo:
+        CC0, public domain, CC BY or CC BY-SA. Non-commercial (NC) and no-derivatives (ND) licences can't be used.
+        Wikimedia Commons is the easiest place to find or upload one.
+  - type: input
+    id: machine
+    attributes: { label: Machine, placeholder: printrbot/play }
+    validations: { required: true }
+  - type: input
+    id: photo
+    attributes: { label: Photo link, description: "A Wikimedia Commons file page, or a direct link to the image. You can also attach it here." }
+    validations: { required: true }
+  - type: dropdown
+    id: licence
+    attributes: { label: Licence, options: [CC0, Public domain, CC BY 4.0, CC BY-SA 4.0, "Other CC BY or CC BY-SA version (say which below)", "I took it and release it under CC BY-SA 4.0"] }
+    validations: { required: true }
+  - type: input
+    id: credit
+    attributes: { label: Credit, description: "Who took it, as they want to be named. No email addresses." }
+    validations: { required: true }
+  - type: checkboxes
+    id: stock
+    attributes:
+      label: Stock
+      options:
+        - label: The machine in the photo is stock (no mods), and the photo shows nothing personal (serial numbers, addresses, people who didn't agree).
+          required: true
+  - type: textarea
+    id: notes
+    attributes: { label: Notes }

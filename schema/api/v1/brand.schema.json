@@ -154,15 +154,45 @@
             ]
           },
           "years": {
-            "type": "string"
+            "type": [
+              "string",
+              "null"
+            ]
           },
           "note": {
             "type": "string"
+          },
+          "year": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "series": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "picture": {
+            "$ref": "https://printerdex.org/schema/api/v1/defs.schema.json#/$defs/picture"
+          },
+          "thumbnail": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The machine page's own preview (model render, photo or drawing) when it has one."
           }
         },
         "required": [
           "name",
-          "machine"
+          "machine",
+          "years",
+          "year",
+          "series",
+          "picture",
+          "thumbnail"
         ]
       }
     },
@@ -198,6 +228,112 @@
         "string",
         "null"
       ]
+    },
+    "picture": {
+      "$ref": "https://printerdex.org/schema/api/v1/defs.schema.json#/$defs/picture"
+    },
+    "series": {
+      "description": "Product lines in display order; each lists its models sorted by year, then name.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "group",
+          "summary",
+          "models"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "machine": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "years": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                },
+                "year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "series": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "picture": {
+                  "$ref": "https://printerdex.org/schema/api/v1/defs.schema.json#/$defs/picture"
+                },
+                "thumbnail": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The machine page's own preview (model render, photo or drawing) when it has one."
+                }
+              },
+              "required": [
+                "name",
+                "machine",
+                "years",
+                "year",
+                "series",
+                "picture",
+                "thumbnail"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "caption",
+          "licence",
+          "src",
+          "stock"
+        ]
+      }
     }
   },
   "required": [
@@ -231,6 +367,9 @@
     "maintainers",
     "sources",
     "history",
-    "edit_url"
+    "edit_url",
+    "picture",
+    "series",
+    "photos"
   ]
 }

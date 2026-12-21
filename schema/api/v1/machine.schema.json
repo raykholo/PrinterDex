@@ -286,6 +286,9 @@
         "string",
         "null"
       ]
+    },
+    "picture": {
+      "$ref": "https://printerdex.org/schema/api/v1/defs.schema.json#/$defs/picture"
     }
   },
   "required": [
@@ -332,6 +335,7 @@
     "brand_info",
     "history",
     "edit_url",
-    "data_url"
+    "data_url",
+    "picture"
   ]
 }

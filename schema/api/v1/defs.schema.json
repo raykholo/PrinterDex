@@ -166,6 +166,9 @@
             "string",
             "null"
           ]
+        },
+        "picture": {
+          "$ref": "https://printerdex.org/schema/api/v1/defs.schema.json#/$defs/picture"
         }
       },
       "required": [
@@ -187,7 +190,8 @@
         "thumbnail",
         "health",
         "url",
-        "added"
+        "added",
+        "picture"
       ]
     },
     "brandSummary": {
@@ -264,6 +268,9 @@
         },
         "url": {
           "type": "string"
+        },
+        "picture": {
+          "$ref": "https://printerdex.org/schema/api/v1/defs.schema.json#/$defs/picture"
         }
       },
       "required": [
@@ -280,7 +287,8 @@
         "family_count",
         "years",
         "logo",
-        "url"
+        "url",
+        "picture"
       ]
     },
     "file": {
@@ -326,6 +334,59 @@
         "summary",
         "machine",
         "edit_url"
+      ]
+    },
+    "picture": {
+      "description": "A card picture with what is needed to credit it.",
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "src",
+            "alt",
+            "caption",
+            "licence",
+            "licence_url",
+            "credit",
+            "origin_url"
+          ],
+          "properties": {
+            "src": {
+              "type": "string"
+            },
+            "alt": {
+              "type": "string"
+            },
+            "caption": {
+              "type": "string"
+            },
+            "licence": {
+              "type": "string"
+            },
+            "licence_url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "credit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "origin_url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
       ]
     }
   }

@@ -45,6 +45,7 @@ export function loadAll() {
       dir,
       file: brandFile,
       data: fs.existsSync(brandFile) ? readYaml(brandFile) : null,
+      photos: fs.existsSync(path.join(dir, 'photos', 'photos.yaml')) ? { file: path.join(dir, 'photos', 'photos.yaml'), data: readYaml(path.join(dir, 'photos', 'photos.yaml')) } : null,
       machines: [],
     };
     for (const machineId of listDirs(dir)) {

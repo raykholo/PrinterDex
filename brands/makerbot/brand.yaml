@@ -40,15 +40,15 @@ successor:
     - wp-ultimaker
   note: 'Wikipedia: NPM Capital owns 53.5% of the combined company and Stratasys 46.5%. The MakerBot name remains in use
     for the Sketch education line.'
-story: 'MakerBot was founded in January 2009 by Bre Pettis, Adam Mayer and Zach "Hoeken" Smith. Its early printers, the
-  **Cupcake CNC** (2009) and **Thing-O-Matic** (2010), were open-source kits whose design files were published online,
-  the latter under GPLv3. The company also ran Thingiverse, the model-sharing site.
+story: 'MakerBot was founded in January 2009 by Bre Pettis, Adam Mayer and Zach "Hoeken" Smith. Its early printers,
+  the **Cupcake CNC** (2009) and **Thing-O-Matic** (2010), were open-source kits whose design files were published
+  online, the latter under GPLv3. The company also ran Thingiverse, the model-sharing site.
 
 
   Open hardware ended gradually. Smith left in April 2012 amid disagreement over open-source principles, and the
-  **Replicator 2** (September 2012) was introduced with MakerBot declining to share the design. The 5th-generation line
-  (2014) moved to proprietary controllers, extruders, firmware and the .makerbot file format, and in 2014 MakerBot faced
-  criticism over patents on designs the community considered open.
+  **Replicator 2** (September 2012) was introduced with MakerBot declining to share the design. The 5th-generation
+  line (2014) moved to proprietary controllers, extruders, firmware and the .makerbot file format, and in 2014
+  MakerBot faced criticism over patents on designs the community considered open.
 
 
   Stratasys announced its purchase of MakerBot on 19 June 2013. In 2018 and 2019 MakerBot launched the
@@ -56,8 +56,8 @@ story: 'MakerBot was founded in January 2009 by Bre Pettis, Adam Mayer and Zach 
   name now covers the Sketch education line.
 
 
-  This archive has not verified whether any MakerBot cloud service is offline, so no machine here is flagged as having a
-  dead cloud.'
+  This archive has not verified whether any MakerBot cloud service is offline, so no machine here is flagged as having
+  a dead cloud.'
 links:
   - title: MakerBot on Wikipedia
     url: https://en.wikipedia.org/wiki/MakerBot
@@ -68,48 +68,68 @@ links:
   - title: MakerBot store
     url: https://store.makerbot.com
     kind: store
+series:
+  - { id: kits, name: Early kits }
+  - { id: replicator, name: Replicator, group: Replicator }
+  - { id: replicator-mini, name: Replicator Mini, group: Replicator }
+  - { id: method, name: Method }
+  - { id: sketch, name: Sketch }
 family:
   - name: Cupcake CNC
     machine: cupcake-cnc
     years: 2009–2010
+    series: kits
   - name: Thing-O-Matic
     machine: thing-o-matic
     years: 2010–2012
+    series: kits
   - name: Replicator (2012)
     machine: replicator
     years: '2012'
+    series: replicator
   - name: Replicator 2
     machine: replicator-2
     years: '2012'
+    series: replicator
   - name: Replicator 2X
     machine: replicator-2x
     years: '2012'
+    series: replicator
   - name: Replicator (5th Generation)
     machine: replicator-5th-gen
     years: '2014'
+    series: replicator
   - name: Replicator Mini
     machine: replicator-mini
     years: '2014'
+    series: replicator-mini
   - name: Replicator Z18
     machine: replicator-z18
     years: '2014'
+    series: replicator
   - name: Replicator+
     machine: replicator-plus
     years: '2016'
+    series: replicator
   - name: Replicator Mini+
     machine: replicator-mini-plus
     years: '2016'
+    series: replicator-mini
   - name: Method
     machine: method
     years: '2018'
+    series: method
   - name: Method X
     machine: method-x
     years: '2019'
+    series: method
   - name: Sketch
     machine: sketch
+    series: sketch
   - name: Sketch Large
     machine: sketch-large
     years: '2022'
+    series: sketch
 maintainers:
   - ray
 sources:

@@ -1,0 +1,8 @@
+photos:
+  - file: taz.jpg
+    caption: LulzBot TAZ 1
+    alt: LulzBot TAZ 1 on a white background with green filament spool and a printed vase on the bed
+    licence: CC BY-SA 4.0
+    licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+    credit: Aleph Objects, Inc. (LulzBot)
+    origin_url: https://download.lulzbot.com/TAZ/1.0/documentation/current/source/COVER/taz.jpg

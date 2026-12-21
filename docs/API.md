@@ -20,8 +20,8 @@ brands/**/*.yaml ──validate──▶ tools/export.mjs ──contract check�
 | Path | What |
 |---|---|
 | `index.json` | Start here: counts, every brand and machine summary, field labels (`fields`), endpoints. |
-| `brands/{brand}.json` | A brand: facts, story, links, family (every model, with `machine` keys for those with pages), machines, mirror, history. |
-| `machines/{brand}/{machine}.json` | A machine as it shipped: specs, electronics, firmware, workflow, model (CAD), files, units, mods, photos, sources, history, edit links. |
+| `brands/{brand}.json` | A brand: facts, story, links, `family` (every model, with `machine` keys for those with pages), `series` (the same models grouped into product lines, each sorted by year then name), `picture`, photos, machines, mirror, history. |
+| `machines/{brand}/{machine}.json` | A machine as it shipped: specs, electronics, firmware, workflow, model (CAD), files, mods, photos, `picture`, sources, history, edit links. |
 | `files.json` | Every archived file, flat, with licence, checksum and download URL. |
 | `mods.json` | Every mod, flat. |
 | `timeline.json` | Brand founded/closed and machine release events, sorted, each with its confidence. |
@@ -33,6 +33,19 @@ brands/**/*.yaml ──validate──▶ tools/export.mjs ──contract check�
 All paths inside documents (`url`, `download`, `drawing`, `thumbnail`, `model.preview`) are **relative to the API
 root**. Absolute URLs (`download_url`, `model.open_url`, `model.embed_url`, `edit_url`, `history[].url`) are filled
 when the export knows the site and repo URLs (it does on Pages).
+
+## Pictures
+
+Brand and machine summaries carry `picture`: `{src, alt, caption, licence, licence_url, credit, origin_url}` or
+null. A machine's picture is its first stock photo. A brand's is its own photo, else its `cover` machine's, else the
+first machine in family order that has one. Family and series entries carry the model's `picture` and `thumbnail`
+(the page's model render, photo or drawing). Anything that shows a picture must show its credit and licence.
+
+## Series
+
+`series[]` = `{id, name, group, summary, models[]}`, in the brand's chosen order. `group` joins related series under
+one heading (Creality: Ender → Ender 2, Ender 3, Ender 5). `models` are family entries sorted by `year` (unknown
+last), then by name with numbers in numeric order.
 
 ## Facts
 

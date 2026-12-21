@@ -4,38 +4,149 @@
   "title": "Brand (brands/<brand>/brand.yaml)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "name", "status", "summary", "accent"],
+  "required": [
+    "id",
+    "name",
+    "status",
+    "summary",
+    "accent"
+  ],
   "properties": {
-    "id": { "$ref": "common.schema.json#/$defs/slug" },
-    "name": { "type": "string" },
-    "aliases": { "type": "array", "items": { "type": "string" } },
-    "summary": { "type": "string", "maxLength": 320, "description": "One or two sentences for cards and the brand hero." },
-    "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "The brand's accent colour on its pages (light theme)." },
-    "accent_dark": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
-    "kind": { "enum": ["company", "open-design", "maker", "community"], "default": "company" },
-    "status": { "enum": ["active", "closed", "acquired", "dormant", "community"] },
-    "country": { "$ref": "common.schema.json#/$defs/fact" },
-    "city": { "$ref": "common.schema.json#/$defs/fact" },
-    "founded": { "$ref": "common.schema.json#/$defs/fact" },
-    "closed": { "$ref": "common.schema.json#/$defs/fact" },
-    "founders": { "$ref": "common.schema.json#/$defs/fact" },
-    "successor": { "$ref": "common.schema.json#/$defs/fact" },
-    "logo": { "type": "string", "description": "Path to a logo file inside the brand folder." },
-    "story": { "type": "string", "description": "Markdown." },
-    "links": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/link" } },
-    "community_repos": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/link" } },
-    "family": {
-      "description": "Every model the brand made, in order. A model with a page names its machine id.",
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "name": {
+      "type": "string"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 320,
+      "description": "One or two sentences for cards and the brand hero."
+    },
+    "accent": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "description": "The brand's accent colour on its pages (light theme)."
+    },
+    "accent_dark": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "kind": {
+      "enum": [
+        "company",
+        "open-design",
+        "maker",
+        "community"
+      ],
+      "default": "company"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "closed",
+        "acquired",
+        "dormant",
+        "community"
+      ]
+    },
+    "country": {
+      "$ref": "common.schema.json#/$defs/fact"
+    },
+    "city": {
+      "$ref": "common.schema.json#/$defs/fact"
+    },
+    "founded": {
+      "$ref": "common.schema.json#/$defs/fact"
+    },
+    "closed": {
+      "$ref": "common.schema.json#/$defs/fact"
+    },
+    "founders": {
+      "$ref": "common.schema.json#/$defs/fact"
+    },
+    "successor": {
+      "$ref": "common.schema.json#/$defs/fact"
+    },
+    "logo": {
+      "type": "string",
+      "description": "Path to a logo file inside the brand folder."
+    },
+    "story": {
+      "type": "string",
+      "description": "Markdown."
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/link"
+      }
+    },
+    "community_repos": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/link"
+      }
+    },
+    "series": {
+      "description": "How the brand's models group into product lines, in display order. Every family entry names one. A series may sit in a group (for example the Ender 2, Ender 3 and Ender 5 series in the group Ender).",
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["name"],
+        "required": [
+          "id",
+          "name"
+        ],
         "properties": {
-          "name": { "type": "string" },
-          "machine": { "$ref": "common.schema.json#/$defs/slug" },
-          "years": { "type": "string", "pattern": "^[0-9]{4}(–[0-9]{4})?$" },
-          "note": { "type": "string" }
+          "id": {
+            "$ref": "common.schema.json#/$defs/slug"
+          },
+          "name": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 320
+          }
+        }
+      }
+    },
+    "family": {
+      "description": "Every model the brand made. A model with a page names its machine id. Pages sort each series by year, then name.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "machine": {
+            "$ref": "common.schema.json#/$defs/slug"
+          },
+          "years": {
+            "type": "string",
+            "pattern": "^[0-9]{4}(\u2013[0-9]{4})?$"
+          },
+          "note": {
+            "type": "string"
+          },
+          "series": {
+            "$ref": "common.schema.json#/$defs/slug"
+          }
         }
       }
     },
@@ -43,14 +154,39 @@
       "description": "A whole-site mirror kept for this brand (bytes live outside the repo, see mirrors/).",
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "manifest"],
+      "required": [
+        "status",
+        "manifest"
+      ],
       "properties": {
-        "status": { "enum": ["planned", "running", "complete", "partial"] },
-        "manifest": { "type": "string" },
-        "note": { "type": "string" }
+        "status": {
+          "enum": [
+            "planned",
+            "running",
+            "complete",
+            "partial"
+          ]
+        },
+        "manifest": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
       }
     },
-    "maintainers": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/credit" } },
-    "sources": { "$ref": "common.schema.json#/$defs/sources" }
+    "maintainers": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/credit"
+      }
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sources"
+    },
+    "cover": {
+      "$ref": "common.schema.json#/$defs/slug",
+      "description": "The machine whose picture shows on the brand card when the brand has no photos/ of its own. Default: the first machine in family order that has a picture."
+    }
   }
 }

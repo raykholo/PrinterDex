@@ -7,8 +7,11 @@ summary: >-
   a 24 V Mean Well supply and a separate control box. Creality's GitHub has a CR10-V2 repository, but it holds only
   a one-line README.
 released:
-  confidence: needs-source
-  note: Release year not confirmed. Wikipedia's model list does not include the CR-10 V2.
+  value: 2019-09
+  display: September 2019
+  confidence: sourced
+  sources:
+  - prnewswire-cr10v2
 price:
   confidence: disputed
   values:
@@ -127,6 +130,11 @@ workflow:
 model:
   status: wanted
 sources:
+- id: prnewswire-cr10v2
+  title: 'PR Newswire: Creality 3D upgrades classic desktop 3D printer CR-10 to V2 version'
+  url: https://www.prnewswire.com/news-releases/creality-3d-upgrades-classic-desktop-3d-printer-cr-10-to-v2-version-300926765.html
+  kind: manufacturer
+  date: '2019-09-27'
 - id: mh-cr10v2
   title: 'MatterHackers: Creality3D CR-10 V2 3D Printer'
   url: https://matterhackers.com/store/l/creality3d-cr-10-v2-3d-printer/sk/M5QHDPZ7

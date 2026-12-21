@@ -5,7 +5,7 @@ CI checks it, and the site is built from it.
 
 ## The flow
 
-1. **Open an issue** with the right form: New machine, New brand, Fix a fact, Add files, Add a mod.
+1. **Open an issue** with the right form: New machine, New brand, Fix a fact, Add files, Add a mod, Add a photo.
    A bot replies with what it parsed, what's missing and (for a machine) a draft `machine.yaml`.
 2. **Iterate in the issue** until the data is right.
 3. **Pull request** adding or changing files under `brands/`. CI validates the schema, sources, checksums,
@@ -20,7 +20,8 @@ brands/<brand>/<machine>/machine.yaml       stock data only
 brands/<brand>/<machine>/files.yaml         archived files: sha256, size, licence, origin, where stored
 brands/<brand>/<machine>/files/             small files (< 20 MB) stored in the repo
 brands/<brand>/<machine>/mods/<id>.yaml     changes to the machine, kept apart from stock
-brands/<brand>/<machine>/photos/photos.yaml + images (≤ 1.5 MB each, licence per photo)
+brands/<brand>/<machine>/photos/photos.yaml + images (≤ 1.5 MB each, licence per photo; the first stock photo is the card picture)
+brands/<brand>/photos/photos.yaml           optional brand picture (otherwise the brand card uses a machine's)
 brands/<brand>/<machine>/model/<id>.sc      SolidCraft model of the stock machine
 ```
 
@@ -53,3 +54,15 @@ npm run export       # writes build/api/v1
 ## Licences
 
 Data: CC BY-SA 4.0 (`LICENSE-DATA.md`). Code: MIT (`LICENSE`). Each archived file keeps its own licence.
+
+## Photos
+
+Photos must be free to reuse: CC0, public domain, CC BY or CC BY-SA (never NC or ND), and show the stock machine.
+
+```
+node tools/commons-photo.mjs brands/<brand>/<machine> "File:<Commons file>.jpg" --caption "<Brand Model>" --alt "<what's visible>"
+node tools/add-photo.mjs brands/<brand>/<machine> <url or file> --caption "…" --licence "CC BY-SA 4.0" --credit "…" --origin-url <page>
+```
+
+Both resize the photo, record its licence, author and source, and add it to `photos.yaml`. `add-photo` also strips
+metadata (EXIF and GPS) and needs ImageMagick. Every page that shows a photo lists its credit.

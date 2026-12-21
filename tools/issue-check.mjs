@@ -58,6 +58,7 @@ export const RULES = {
   'new-brand': { required: ['Name', 'Kind', 'Status', 'Sources'], wanted: ['Country and city', 'Founded / closed', 'Founders', 'Models', 'Links'] },
   'fix-fact': { required: ['Page', 'Field', 'Correct value', 'Source'], wanted: ['What the page says now'] },
   'add-files': { required: ['Machine', 'Files', 'Licence', 'Where it came from'], wanted: ['Verified against'] },
+  'add-photo': { required: ['Machine', 'Photo link', 'Licence', 'Credit'], wanted: ['Notes'] },
   'add-mod': { required: ['Machine', 'Mod name', 'Author', 'Type', 'Can it be undone?', 'What it does'], wanted: ['How to go back to stock', 'Steps', 'Links and files'] },
 };
 

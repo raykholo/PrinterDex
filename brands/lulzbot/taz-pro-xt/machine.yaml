@@ -1,0 +1,65 @@
+id: taz-pro-xt
+brand: lulzbot
+name: TAZ Pro XT
+tagline: Higher-end TAZ Pro with a reinforced nozzle
+summary: A higher-end TAZ Pro sold from 2021, described by 3D Printing Industry as having a reinforced nozzle and a large
+  heater block for high-strength materials. It has its own quick start guide. Most specs here still need a source.
+released:
+  confidence: needs-source
+  note: The XT quick start guide in the download folder is dated 12 Feb 2021 in the directory listing, but no page opened
+    states a launch date.
+predecessor: taz-pro
+price:
+  value: 5495
+  display: US$5,495 (Jul 2021)
+  confidence: sourced
+  sources:
+  - 3dpi-sidekick-pricing
+kinematics: cartesian-bed-y
+kinematics_note: The product pages do not name the motion system; cartesian-bed-y is read from the bed-slinger layout and
+  is not stated in a cited source.
+flags:
+  open_hardware: full
+  open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0 (devel-copying);
+    per-model release folders are on download.lulzbot.com (download-index).
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Expected to match the TAZ Pro (280 × 280 × 285 mm) but no XT page opened states it.
+  filament:
+    value: 2.85
+    display: 2.85 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - proxt-qsg
+    note: 'QSG: 2.85 mm guide tube and sample coil.'
+  extruder:
+    confidence: needs-source
+    note: The QSG refers to a Dual Extruder option; the stock tool head is not named.
+model:
+  status: wanted
+sources:
+- id: proxt-qsg
+  title: TAZ Pro XT quick start guide DC-MN0022
+  url: https://download.lulzbot.com/TAZ/TAZ_Pro_XT/TAZ_Pro_XT_QuickStartGuide_DC-MN0022.pdf
+  kind: manufacturer
+  date: '2021-02-12'
+- id: 3dpi-sidekick-pricing
+  title: '3D Printing Industry: TAZ SideKick launch (15 Jul 2021)'
+  url: https://3dprintingindustry.com/news/lulzbots-new-taz-sidekick-provides-configurable-companion-for-makers-everywhere-192830/
+  kind: review
+  date: '2021-07-15'
+  note: Mentions the TAZ Pro and Pro XT at US$4,950 and US$5,495, and a reinforced nozzle and large heater block on the XT.
+- id: devel-copying
+  title: devel.lulzbot.com COPYING (licence statement)
+  url: https://devel.lulzbot.com/COPYING
+  kind: manufacturer
+  date: '2014-09-26'
+  note: '"Unless otherwise noted, all files in this archive are licensed under the GPLv3 and/or CC BY SA 4.0." Read 2026-12-20.'
+- id: download-index
+  title: download.lulzbot.com top-level index
+  url: https://download.lulzbot.com/
+  kind: archive
+  date: '2026-12-20'
+  note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.

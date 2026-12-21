@@ -1,6 +1,8 @@
-# PrinterDex: an open archive of 3D printers (spec)
+# PrinterDex: 3D Printer Archives (spec)
 
-Working name **PrinterDex**, repo `printerdex`. Ray's fallback name: `3d-printer-archives`. Session: **printer archives**.
+Name (Ray, 2026-12-20): site title **PrinterDex: 3D Printer Archives**, GitHub repo **`PrinterDex`** (local folder
+`~/Documents/GitHub/printerdex`). Session: **printer archives**. The repo stays local until Ray's go; a private
+GitHub repo is allowed, going public needs his separate go.
 Started 2026-12-20 from Ray's request in the 3d-printers session. Prototype machine page: `prototype/printrbot-simple-pro.html`.
 
 ## 1. What it is
@@ -13,6 +15,9 @@ A shiny, fast, structured website (not a plaintext wiki) built from a GitHub rep
   **Mods** section with their own author, files and reversibility.
 - **Structured data:** every fact is a field in a data file, with a source and a confidence. Pages, search, comparisons
   and timelines are built from the data. Nobody hand-writes HTML pages.
+- **Data and UI are decoupled (Ray, 2026-12-20: "the data should be separate from the ui… so we can change the ui
+  without touching the backend data").** The YAML is exported as a versioned JSON API (`/api/v1/`, contract in
+  `schema/api/v1/`, see `docs/API.md`). The UI reads only that API, never the YAML. Data comes first; the UI waits.
 - **Full CAD in SolidCraft** whenever possible: a `.sc` model of the stock machine, a live preview on the page, and a link
   that opens it in the SolidCraft viewer.
 - **The files themselves:** firmware images, source, board files, manuals and slicer profiles, each with a checksum,
@@ -51,11 +56,14 @@ brands/
       mods/klipper-on-g2.yaml  # one file per mod: author, type, reversible, files, steps
       photos/                  # stock photos, licence per photo in photos.yaml
   lulzbot/ …
-schema/                        # JSON Schema for brand, machine, files, unit, mod, source
-site/                          # Astro site (static), components, styles
+schema/                        # JSON Schema for brand, machine, files, unit, mod, photos; fields.yaml (labels)
+schema/api/v1/                 # the API contract: what every UI may rely on
+ui/                            # the UI: reads only /api/v1/ (replaceable without touching data)
 mirrors/                       # mirror manifests (LulzBot, RailCore docs, …) — the bytes live elsewhere (§6)
-tools/                         # validate, import, checksum, render-cad, mirror scripts
-.github/                       # issue forms, PR template, CI workflows, CODEOWNERS
+tools/                         # validate, export, issue-check, api-diff, check-links, verify-remote,
+                               # render-cad, manifest, mirror, new-machine; tests in tools/test
+docs/                          # API.md (the contract), research-brief.md (data rules on one page)
+.github/                       # issue forms, PR template, CI workflows, CODEOWNERS, labels
 ```
 
 ## 4. Data model (main fields)
@@ -83,15 +91,24 @@ tools/                         # validate, import, checksum, render-cad, mirror 
 
 ## 5. Site
 
-- **Astro, static, on GitHub Pages.** Pages are built from the YAML. Search is client-side (Pagefind).
+**One repo, two halves (decided 2026-12-20).** Data (`brands/`, `schema/`, `mirrors/`) and UI (`ui/`) share a repo
+so a contributor's issue → PR flow stays in one place, but the boundary is enforced: the export is checked against
+the API contract on every PR, and the UI may only fetch `/api/v1/`. A UI in another repo works the same way, from
+the published API. Splitting into two repos later costs nothing because of that boundary.
+
+The UI below is the target; it is rebuilt on the API when the data is in place.
+
+- **Static, on GitHub Pages** (originally planned in Astro; the framework is the UI's choice now). Pages are built from the API. Search is client-side, from `search.json`.
 - **Pages:** home (featured, newest, "dead clouds" list), brands index, brand page (family, timeline from sourced
   years), machine page (prototype), compare (pick 2-4 machines; table built from the facts), timeline of all
   brands, files index, mods index, contribute guide, per-page history.
 - **The look:** prototype = white, ink and one brand accent per brand page (Printrbot red), Space Grotesk + Inter,
   a big drawing or the CAD preview in the hero, confidence marks on every fact. Both themes, phone-first.
 - **3D:** `model/*.sc` → CI renders `preview.png` (+ a small GLB/STEP export, if SolidCraft can do it headless) for an
-  inline viewer. The "Open in SolidCraft" button links to the SolidCraft viewer with the model URL. **Ask the
-  solidcraft session for the viewer's URL scheme and the headless export command.**
+  inline viewer. The "Open in SolidCraft" button links to the SolidCraft viewer with the model URL. Answered by
+  solidcraft (2026-12-20): open link `https://docs.solidcraft.io/app/?open=<encoded https URL>`, embed
+  `…/app/?embed&open=<url>` (lazy-load it). Headless: `solidcraft-cli snapshot --in m.sc --out preview.png` and
+  `solidcraft-cli run --in m.sc --out m.step --out m.3mf` (no GLB). CI pins solidcraft-cli 0.68.0 by sha256.
 
 ## 6. Big files and mirrors
 
@@ -139,11 +156,19 @@ Jeff has many wooden printer models to contribute.
 
 ## 10. First milestones
 
-1. **Repo skeleton:** schema, validation, Astro site, issue forms, CI with PR previews, Pages deploy.
-   Ray creates the GitHub repo or gives the go.
+1. **Repo skeleton:** schema, validation, JSON API export, issue forms and bot, CI (data diff on PRs),
+   Pages deploy. **Done locally 2026-12-20.** Ray gives the go for the GitHub repo.
 2. **Printrbot brand + Simple Pro page.** All the data is in the 3d-printers repo, `printers/printrbot-simple-pro-2/`.
    Then the Play (Play #3 Extended is a variant: the official extended heated bed).
 3. **LulzBot mirror:** start once Ray picks storage. Then LulzBot machine pages.
 4. **RailCore brand page** linking railcore.org, plus a docs backup mirror. Coordinate with the RailCore session.
 5. **Onboard Jeff:** a contributor guide and the first wooden printer through the full issue → PR → merge flow.
 6. MakerBot, Creality, and Ray's other machines from Cobblr (stock data only).
+
+## 11. Status and open decisions (2026-12-20)
+
+- **Data in the repo:** Printrbot (brand + Simple Pro in full, more models in progress), MakerBot (14 machines),
+  Creality (10 machines, 41-model family), LulzBot (in progress), RailCore stub.
+- **Silent revisions** (a board changed mid-production without a new model name, e.g. Ender 3 Pro) are recorded
+  as `disputed` with every board and its source for now. A first-class `revisions` list may replace that.
+- **Waiting on Ray:** where the LulzBot mirror (~330 GB) is stored; the go to put the repo on GitHub.

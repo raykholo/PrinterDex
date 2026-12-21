@@ -11,7 +11,9 @@
     "validate": "node tools/validate.mjs",
     "export": "node tools/export.mjs",
     "new-machine": "node tools/new-machine.mjs",
-    "test": "node --test tools/test/*.test.mjs"
+    "test": "node --test tools/test/*.test.mjs",
+    "site": "node tools/export.mjs build/site/api/v1 && cp -r ui/. build/site/",
+    "serve": "npm run site && python3 -m http.server -d build/site 8790"
   },
   "devDependencies": {
     "ajv": "^8.20.0",

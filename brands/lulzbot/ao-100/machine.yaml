@@ -1,0 +1,117 @@
+id: ao-100
+brand: lulzbot
+name: AO-100
+tagline: The first LulzBot, and the first FSF-certified hardware
+summary: LulzBot's first printer, sold assembled by Aleph Objects in 2012. It was the first hardware product to receive the
+  Free Software Foundation's Respects Your Freedom certification.
+released:
+  value: 2012
+  confidence: sourced
+  sources:
+  - ao100-brochure
+  - fsf-ao100
+  note: The brochure is dated 26 Oct 2012 and the FSF review ran in Nov 2012; the manual folder on the download server starts
+    at 2012Q2. A launch month is wanted.
+successor: ao-101
+kinematics: cartesian-bed-y
+kinematics_note: The RepRap wiki calls the AO-101 a tweaked MendelMax, a bed-on-Y design. The AO-100 pages do not say so directly.
+key_facts:
+- value: 200 × 190 × 100
+  label: build volume, mm
+- value: First
+  label: FSF-certified hardware
+flags:
+  open_hardware: full
+  open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0 (devel-copying);
+    per-model release folders are on download.lulzbot.com (download-index).
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 190
+      z: 100
+    display: 200 × 190 × 100 mm usable (7.9 × 7.5 × 3.9 in)
+    unit: mm
+    confidence: sourced
+    sources:
+    - ao100-brochure
+  bed:
+    value: Heated
+    confidence: sourced
+    sources:
+    - ao100-brochure
+    note: 'Brochure: heated print bed. Surface material not stated.'
+  nozzle:
+    confidence: needs-source
+    note: The brochure lists 0.25, 0.35 and 0.5 mm nozzles as included; which one is fitted at shipping is not stated.
+  filament:
+    value: 3.0
+    display: 3 mm standard (1.75 mm with an accessory)
+    unit: mm
+    confidence: sourced
+    sources:
+    - ao100-brochure
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - ao100-brochure
+  max_speed:
+    value: 200
+    display: 200 mm/s top print speed
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - ao100-brochure
+  layer_height:
+    value: 0.075–0.75 mm
+    confidence: sourced
+    sources:
+    - ao100-brochure
+    note: With the optional nozzles.
+  weight:
+    value: 8.18
+    display: 8.18 kg (18 lb)
+    unit: kg
+    confidence: sourced
+    sources:
+    - ao100-brochure
+  footprint:
+    value: 464 × 483 × 381 mm
+    display: 464 × 483 × 381 mm overall (18.3 × 19 × 15 in)
+    confidence: sourced
+    sources:
+    - ao100-brochure
+model:
+  status: wanted
+sources:
+- id: ao100-brochure
+  title: LulzBot AO-100 brochure (2012)
+  url: https://download.lulzbot.com/AO-100/documentation/LulzBot-AO-100-brochure.pdf
+  kind: manufacturer
+  date: '2012-10-27'
+  note: Spec table on page 7.
+- id: fsf-ao100
+  title: 'FSF bulletin: LulzBot AO-100 3D printer is certifiably fun'
+  url: https://www.fsf.org/bulletin/2012/fall/lulzbot-ao-100-3d-printer-is-certifiably-fun
+  kind: community
+  date: '2012-11-27'
+- id: ao100-manual
+  title: AO-100 user manual
+  url: https://download.lulzbot.com/AO-100/documentation/2012Q3/AO-100-User_Manual.pdf
+  kind: manufacturer
+  date: '2012-07-11'
+- id: devel-copying
+  title: devel.lulzbot.com COPYING (licence statement)
+  url: https://devel.lulzbot.com/COPYING
+  kind: manufacturer
+  date: '2014-09-26'
+  note: '"Unless otherwise noted, all files in this archive are licensed under the GPLv3 and/or CC BY SA 4.0." Read 2026-12-20.'
+- id: download-index
+  title: download.lulzbot.com top-level index
+  url: https://download.lulzbot.com/
+  kind: archive
+  date: '2026-12-20'
+  note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.

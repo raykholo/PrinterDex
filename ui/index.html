@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PrinterDex: 3D Printer Archives</title>
+<meta name="description" content="An open, structured archive of 3D printers, stock first, with every fact sourced.">
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<header><a class="logo" href="#/">Printer<b>Dex</b></a><span class="sub">3D Printer Archives</span>
+  <form id="search" role="search"><input id="q" type="search" placeholder="Search brands, machines, files…" aria-label="Search the archive"></form>
+</header>
+<main id="app" aria-live="polite"><p class="note">Loading the archive…</p></main>
+<footer>Data CC BY-SA 4.0 · each file keeps its own licence · this page reads only the <a href="api/v1/index.json">JSON API</a> (<a href="api/v1/schema/index.schema.json">schema</a>). A placeholder UI: the real one is built on the same API.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

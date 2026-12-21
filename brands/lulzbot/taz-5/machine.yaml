@@ -1,0 +1,88 @@
+id: taz-5
+brand: lulzbot
+name: TAZ 5
+tagline: The TAZ with the 300 °C Hexagon hot end
+summary: The fifth TAZ, released in February 2015 with the Hexagon all-metal hot end, which reaches 300 °C. The build area
+  stayed at 298 × 275 × 250 mm. The download server has 5.0, 5.0.1 and a 0.5 mm-nozzle 5.0 folder.
+released:
+  value: 2015-02
+  display: 12 Feb 2015
+  confidence: sourced
+  sources:
+  - lulzbot-taz5
+predecessor: taz-4
+successor: taz-6
+kinematics: cartesian-bed-y
+kinematics_note: Same TAZ layout assumed from the TAZ 1; not restated in the TAZ 5 sources.
+flags:
+  open_hardware: full
+  open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0 (devel-copying);
+    per-model release folders are on download.lulzbot.com (download-index).
+specs:
+  build_volume:
+    value:
+      x: 298
+      y: 275
+      z: 250
+    display: 298 × 275 × 250 mm (11.7 × 10.8 × 9.8 in)
+    unit: mm
+    confidence: sourced
+    sources:
+    - lulzbot-taz5
+  nozzle:
+    value: 0.35
+    display: 0.35 mm default
+    unit: mm
+    confidence: sourced
+    sources:
+    - taz5-manual
+    note: 'Manual: "The TAZ ships with a 0.35mm nozzle."'
+  hotend:
+    value: LulzBot Hexagon
+    confidence: sourced
+    sources:
+    - lulzbot-taz5
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - lulzbot-taz5
+  max_speed:
+    value: 200
+    display: 200 mm/s top print speed
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - lulzbot-taz5
+  layer_height:
+    value: 0.075–0.35 mm
+    confidence: sourced
+    sources:
+    - lulzbot-taz5
+model:
+  status: wanted
+sources:
+- id: lulzbot-taz5
+  title: 'LulzBot: Introducing the LulzBot TAZ 5 (12 Feb 2015)'
+  url: https://lulzbot.com/learn/introducing-the-lulzbot-taz-5
+  kind: manufacturer
+  date: '2015-02-12'
+- id: taz5-manual
+  title: LulzBot TAZ 5 user manual
+  url: https://download.lulzbot.com/TAZ/5.0/documentation/manual/9780989378475_interior.pdf
+  kind: manufacturer
+  date: '2015-01-28'
+- id: devel-copying
+  title: devel.lulzbot.com COPYING (licence statement)
+  url: https://devel.lulzbot.com/COPYING
+  kind: manufacturer
+  date: '2014-09-26'
+  note: '"Unless otherwise noted, all files in this archive are licensed under the GPLv3 and/or CC BY SA 4.0." Read 2026-12-20.'
+- id: download-index
+  title: download.lulzbot.com top-level index
+  url: https://download.lulzbot.com/
+  kind: archive
+  date: '2026-12-20'
+  note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.

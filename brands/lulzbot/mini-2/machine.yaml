@@ -1,0 +1,166 @@
+id: mini-2
+brand: lulzbot
+name: Mini 2
+tagline: Mini with Einsy RAMBo and a belt-driven Z axis
+summary: The Mini's 2018 replacement, with about 20% more build volume in the same footprint, Einsy RAMBo electronics with
+  Trinamic drivers, a belt-driven Z axis and an E3D Titan Aero tool head. It could print without a computer attached.
+released:
+  value: 2018-06
+  display: 20 Jun 2018 (shipping); first shown Apr 2018
+  confidence: sourced
+  sources:
+  - mini2-ships
+predecessor: mini
+price:
+  value: 1495
+  display: US$1,495 (store page, Nov 2020)
+  confidence: sourced
+  sources:
+  - mini2-page
+  note: Launch price in 2018 not found.
+kinematics: cartesian-bed-y
+kinematics_note: The product pages do not name the motion system; cartesian-bed-y is read from the bed-slinger layout and
+  is not stated in a cited source.
+key_facts:
+- value: 160 × 160 × 180
+  label: build volume, mm
+- value: Einsy RAMBo
+  label: Trinamic drivers
+- value: US$1,495
+  label: price, Nov 2020
+flags:
+  open_hardware: full
+  open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0 (devel-copying);
+    per-model release folders are on download.lulzbot.com (download-index).
+specs:
+  build_volume:
+    value:
+      x: 160
+      y: 160
+      z: 180
+    display: 160 × 160 × 180 mm (6.30 × 6.30 × 7.09 in)
+    unit: mm
+    confidence: sourced
+    sources:
+    - mini2-specs
+    - mini2-page
+  bed:
+    value: Heated borosilicate glass with PEI
+    confidence: sourced
+    sources:
+    - mini2-specs
+  bed_levelling:
+    value: Automatic compensation with nozzle self-cleaning
+    confidence: sourced
+    sources:
+    - mini2-specs
+  nozzle:
+    value: 0.5
+    display: 0.5 mm (nickel-plated copper)
+    unit: mm
+    confidence: sourced
+    sources:
+    - mini2-specs
+  filament:
+    value: 2.85
+    display: 2.85 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - mini2-specs
+  extruder:
+    value: E3D Titan Aero
+    confidence: sourced
+    sources:
+    - mini2-specs
+  max_hotend_temp:
+    value: 290
+    display: 290 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - mini2-specs
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - mini2-specs
+  max_speed:
+    value: 300
+    display: 300 mm/s (non-printing moves)
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - mini2-specs
+  layer_height:
+    value: 0.05–0.4 mm
+    confidence: sourced
+    sources:
+    - mini2-specs
+  weight:
+    value: 9
+    display: 9 kg (19.85 lb) without a spool
+    unit: kg
+    confidence: sourced
+    sources:
+    - mini2-specs
+  footprint:
+    value: 457 × 406 mm
+    display: 45.7 × 40.6 cm operating footprint
+    confidence: sourced
+    sources:
+    - mini2-specs
+  connectivity:
+    value: USB serial and an included 8 GB SD card
+    confidence: sourced
+    sources:
+    - mini2-specs
+electronics:
+  mainboard:
+    value: Einsy RAMBo with Trinamic drivers
+    confidence: sourced
+    sources:
+    - 3dpi-mini2
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+    - mini2-specs
+model:
+  status: wanted
+sources:
+- id: mini2-ships
+  title: 'LulzBot: the Mini 2 ships June 20, 2018'
+  url: https://lulzbot.com/learn/the-lulzbot-mini-2-ships-june-20-2018
+  kind: manufacturer
+  date: '2018-06-07'
+- id: 3dpi-mini2
+  title: '3D Printing Industry: Mini 2 launched at RAPID (24 Apr 2018)'
+  url: https://3dprintingindustry.com/news/new-lulzbot-mini-2-3d-printer-launched-rapid-132616/
+  kind: review
+  date: '2018-04-24'
+- id: mini2-page
+  title: lulzbot.com Mini 2 product page (archived Nov 2020)
+  url: https://web.archive.org/web/20201126101314/https://www.lulzbot.com/store/printers/lulzbot-mini-2
+  kind: manufacturer
+  date: '2020-11-26'
+- id: mini2-specs
+  title: lulzbot.com Mini 2 specifications (archived Nov 2020)
+  url: https://web.archive.org/web/20201126101314/https://www.lulzbot.com/store/printers/lulzbot-mini-2/specifications
+  kind: manufacturer
+  date: '2020-11-26'
+- id: devel-copying
+  title: devel.lulzbot.com COPYING (licence statement)
+  url: https://devel.lulzbot.com/COPYING
+  kind: manufacturer
+  date: '2014-09-26'
+  note: '"Unless otherwise noted, all files in this archive are licensed under the GPLv3 and/or CC BY SA 4.0." Read 2026-12-20.'
+- id: download-index
+  title: download.lulzbot.com top-level index
+  url: https://download.lulzbot.com/
+  kind: archive
+  date: '2026-12-20'
+  note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.

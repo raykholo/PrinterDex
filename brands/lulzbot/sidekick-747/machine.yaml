@@ -1,0 +1,135 @@
+id: sidekick-747
+brand: lulzbot
+name: SideKick 747
+tagline: Larger SideKick, 231 × 231 × 248 mm
+summary: The larger TAZ SideKick, launched in July 2021 alongside the 289. It shares the 289's belt drive, BLTouch and universal
+  tool-head mount, with a bigger build volume and a 350 W power supply.
+released:
+  value: 2021-07
+  display: Jul 2021 (28 Jul 2021 release; trade coverage 15 Jul)
+  confidence: sourced
+  sources:
+  - sidekick-launch
+kinematics: cartesian-bed-y
+kinematics_note: The product pages do not name the motion system; cartesian-bed-y is read from the bed-slinger layout and
+  is not stated in a cited source. The brochure says motion is belt driven in all axes.
+key_facts:
+- value: 231 × 231 × 248
+  label: build volume, mm
+- value: 9.2 kg
+  label: weight
+- value: Belt
+  label: driven on all axes
+flags:
+  open_hardware: full
+  open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0 (devel-copying);
+    per-model release folders are on download.lulzbot.com (download-index).
+specs:
+  bed:
+    value: Heated borosilicate glass with PEI, or OctoGrab magnetic flex bed
+    confidence: sourced
+    sources:
+    - sk747-sheet
+    note: Build plate is a configured option.
+  bed_levelling:
+    value: ANTCLABS BLTouch, automatic mesh leveling
+    confidence: sourced
+    sources:
+    - sk747-sheet
+  filament:
+    value: 1.75 or 2.85 mm, set by the tool head
+    display: 1.75 mm or 2.85 mm (depends on the tool head chosen)
+    unit: mm
+    confidence: sourced
+    sources:
+    - sk747-sheet
+  extruder:
+    value: LulzBot Universal Mounting System tool head, direct drive
+    confidence: sourced
+    sources:
+    - sk747-sheet
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - sk747-sheet
+  build_volume:
+    value:
+      x: 231
+      y: 231
+      z: 248
+    display: 231 × 231 × 248 mm (9 × 9 × 9¼ in)
+    unit: mm
+    confidence: sourced
+    sources:
+    - sk747-sheet
+    note: Both SideKick brochures print one table with two columns (289 first, 747 second); the 289 is the smaller volume
+      per the brochure text ("the 289 and larger 747").
+  weight:
+    value: 9.23
+    display: 20.35 lb (9.23 kg)
+    unit: kg
+    confidence: sourced
+    sources:
+    - sk747-sheet
+  footprint:
+    value: 24 × 28 in
+    display: 24 × 28 in operating footprint
+    confidence: sourced
+    sources:
+    - sk747-sheet
+  connectivity:
+    value: USB; gLCD controller optional
+    confidence: sourced
+    sources:
+    - sk747-sheet
+model:
+  status: wanted
+sources:
+- id: sidekick-launch
+  title: 'LulzBot: TAZ SideKick available now (28 Jul 2021)'
+  url: https://lulzbot.com/learn/lulzbot-taz-sidekick-personal-desktop-3d-printer-available-now
+  kind: manufacturer
+  date: '2021-07-28'
+- id: sk747-sheet
+  title: SideKick 747 brochure v3
+  url: https://download.lulzbot.com/SideKick/Documents/SideKick%20747%20Brochure%20v3.pdf
+  kind: manufacturer
+  note: Tech specs table, page 2.
+- id: sk-guide
+  title: SideKick user guide
+  url: https://download.lulzbot.com/SideKick/Documents/SK_User_Guide.pdf
+  kind: manufacturer
+  date: '2022-02-09'
+- id: 3dpi-sidekick-pricing
+  title: '3D Printing Industry: TAZ SideKick launch (15 Jul 2021)'
+  url: https://3dprintingindustry.com/news/lulzbots-new-taz-sidekick-provides-configurable-companion-for-makers-everywhere-192830/
+  kind: review
+  date: '2021-07-15'
+  note: Mentions the TAZ Pro and Pro XT at US$4,950 and US$5,495, and a reinforced nozzle and large heater block on the XT.
+- id: devel-copying
+  title: devel.lulzbot.com COPYING (licence statement)
+  url: https://devel.lulzbot.com/COPYING
+  kind: manufacturer
+  date: '2014-09-26'
+  note: '"Unless otherwise noted, all files in this archive are licensed under the GPLv3 and/or CC BY SA 4.0." Read 2026-12-20.'
+- id: download-index
+  title: download.lulzbot.com top-level index
+  url: https://download.lulzbot.com/
+  kind: archive
+  date: '2026-12-20'
+  note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.
+electronics:
+  psu:
+    value: MEAN WELL LRS-350-24, 24 V 350 W
+    confidence: sourced
+    sources:
+    - sk747-sheet
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+    - sk747-sheet

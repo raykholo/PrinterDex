@@ -7,10 +7,27 @@ accent: "#c1d82f"
 accent_dark: "#c1d82f"
 kind: company
 status: acquired
-country: { value: United States, confidence: needs-source }
-city: { value: "Loveland, Colorado", confidence: needs-source }
-founded: { value: 2011, confidence: needs-source, note: Founded as Aleph Objects. }
-successor: { value: FAME 3D, confidence: needs-source, note: Aleph Objects' assets went to FAME 3D in 2019. }
+country: { value: United States, confidence: sourced, sources: [wikipedia-aleph, lulzbot-pro-s] }
+city:
+  value: "Loveland, Colorado"
+  confidence: sourced
+  sources: [wikipedia-aleph, lulzbot-pro-s, lulzbot-mini2-ships]
+  note: Aleph Objects was based in Loveland. After FAME 3D bought it in 2019 the brand moved to Fargo, North Dakota.
+founded:
+  value: 2011-01
+  display: January 2011
+  confidence: sourced
+  sources: [3dpi-fame3d, lulzbot-pro-s]
+  note: Founded as Aleph Objects, Inc. by Jeff Moe; LulzBot was its printer brand.
+founders: { value: Jeff Moe, confidence: sourced, sources: [3dpi-fame3d] }
+successor:
+  value: FAME 3D
+  confidence: sourced
+  sources: [3dpi-fame3d, tct-fame3d, wikipedia-aleph]
+  note: >-
+    On 9 October 2019 Aleph Objects told staff it was closing (91 of 113 employees laid off that month). On 8
+    November 2019 it announced that all assets, including the LulzBot brand, had been bought by Fargo Additive
+    Manufacturing Equipment 3D (FAME 3D), which moved operations to Fargo, North Dakota.
 story: |
   LulzBot printers were open hardware down to the last file: every design, firmware build and document was
   published on `devel.lulzbot.com` (development files) and `download.lulzbot.com` (released products). The
@@ -25,20 +42,32 @@ links:
   - { title: devel.lulzbot.com (development files), url: "https://devel.lulzbot.com/", kind: archive }
   - { title: download.lulzbot.com (released products), url: "https://download.lulzbot.com/", kind: archive }
 family:
-  - { name: AO-100 }
-  - { name: AO-101 }
-  - { name: TAZ 1 }
-  - { name: TAZ 2 }
-  - { name: TAZ 3 }
-  - { name: TAZ 4 }
-  - { name: TAZ 5 }
-  - { name: TAZ 6 }
-  - { name: Mini }
-  - { name: Mini 2 }
-  - { name: TAZ Workhorse }
-  - { name: TAZ Pro }
-  - { name: SideKick }
+  - { name: AO-100, machine: ao-100, years: "2012" }
+  - { name: AO-101, machine: ao-101, years: "2012" }
+  - { name: TAZ 1, machine: taz-1, years: "2013" }
+  - { name: TAZ 2, machine: taz-2, years: "2013" }
+  - { name: TAZ 3, machine: taz-3, years: "2013" }
+  - { name: TAZ 4, machine: taz-4, years: "2014", note: Also sold as the KITTAZ kit. }
+  - { name: TAZ 5, machine: taz-5, years: "2015" }
+  - { name: Mini, machine: mini, years: "2015" }
+  - { name: TAZ 6, machine: taz-6, years: "2016" }
+  - { name: Mini 2, machine: mini-2, years: "2018" }
+  - { name: TAZ Pro, machine: taz-pro, years: "2019" }
+  - { name: TAZ Workhorse, machine: taz-workhorse, years: "2019" }
+  - { name: TAZ Pro S, machine: taz-pro-s, years: "2020" }
+  - { name: TAZ Pro XT, machine: taz-pro-xt }
+  - { name: SideKick 289, machine: sidekick-289, years: "2021" }
+  - { name: SideKick 747, machine: sidekick-747, years: "2021" }
+  - { name: Mini 3, note: "On sale at buy.lulzbot.com in 2026. Under FAME 3D; no folder yet." }
+  - { name: TAZ Workhorse 2, note: "On sale at buy.lulzbot.com in 2026. Under FAME 3D; no folder yet." }
+  - { name: TAZ 8, note: "On sale at buy.lulzbot.com in 2026, with TAZ 8 XT and Long Bed. Under FAME 3D; no folder yet." }
 mirror:
   status: planned
   manifest: mirrors/lulzbot/README.md
   note: About 330 GB across both servers. Waiting on the choice of storage.
+sources:
+  - { id: wikipedia-aleph, title: "Wikipedia: Aleph Objects", url: "https://en.wikipedia.org/wiki/Aleph_Objects", kind: community, date: 2026-12-20 }
+  - { id: 3dpi-fame3d, title: "3D Printing Industry: Aleph Objects acquired by FAME 3D", url: "https://3dprintingindustry.com/news/aleph-objects-acquired-by-fargo-additive-manufacturing-equipment-3d-164451/", kind: review, date: 2019-11-11, note: "Says Jeff Moe founded Aleph Objects in January 2011, the Oct 2019 layoffs (91 of 113) and the 8 Nov 2019 FAME 3D announcement." }
+  - { id: tct-fame3d, title: "TCT Magazine: Aleph Objects finds a buyer", url: "https://www.tctmagazine.com/aleph-objects-finds-buyer-3d-printing-lulzbot/", kind: review, date: 2019-11-11 }
+  - { id: lulzbot-pro-s, title: "LulzBot: TAZ Pro S announcement (boilerplate)", url: "https://lulzbot.com/learn/lulzbot-taz-pro-s-brings-out-of-the-box-industrial-grade-1-dot-75mm-capability-to-the-lulzbot-line", kind: manufacturer, date: 2020-11-11, note: "Boilerplate: LulzBot was founded in January 2011 in Loveland, Colorado; part of FAME 3D since 2019, headquartered in Fargo, North Dakota." }
+  - { id: lulzbot-mini2-ships, title: "LulzBot: Mini 2 ships June 20, 2018", url: "https://lulzbot.com/learn/the-lulzbot-mini-2-ships-june-20-2018", kind: manufacturer, date: 2018-06-07, note: "Says all LulzBot printers were designed and built in Loveland, Colorado." }

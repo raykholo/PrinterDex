@@ -1,0 +1,17 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0d10);--ink:light-dark(#0b0b10,#eceff3);--mut:light-dark(#5a6270,#9aa3ae);--line:light-dark(#e3e6ea,#232830);--soft:light-dark(#f3f5f7,#141820);--accent:light-dark(#d7261e,#ff5a4e);--ok:light-dark(#0a7d45,#3fcf8e);--warn:light-dark(#a35a00,#ffb547)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header,main,footer{max-width:1100px;margin:0 auto;padding:12px 16px}
+header{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:22px;text-decoration:none;color:inherit}.logo b{color:var(--accent)}.sub{color:var(--mut)}
+#search{margin-left:auto;flex:1 1 220px;max-width:340px}#q{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:inherit}
+a{color:inherit}h1{margin:.4em 0 .2em}h2{margin:1.4em 0 .4em}.note,footer{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;display:block}.card:hover{border-color:var(--accent)}
+.card b{display:block}.card span{font-size:14px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut)}
+.c{font-size:12px;font-weight:700;white-space:nowrap}.c-measured,.c-sourced{color:var(--ok)}.c-disputed{color:var(--warn)}.c-needs-source{color:var(--mut)}
+.src{font-size:12px;padding:1px 6px;border:1px solid var(--line);border-radius:6px;margin-right:4px;white-space:nowrap;text-decoration:none}
+.badge{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);margin:0 6px 6px 0}
+.dead{color:var(--accent)}.drawing svg{max-width:560px;width:100%;height:auto}
+.btn{display:inline-block;padding:8px 14px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+code{overflow-wrap:anywhere;font-size:13px}

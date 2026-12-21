@@ -1,0 +1,167 @@
+id: taz-workhorse
+brand: lulzbot
+name: TAZ Workhorse
+tagline: The TAZ 6 successor with a 285 mm tall build volume
+summary: 'The 2019 successor to the TAZ 6: a stiffer frame, a belt-driven Z axis, a lighter E3D Titan Aero tool head, and
+  automatic X/Y/Z calibration with backlash compensation. Build volume is 280 × 280 × 285 mm.'
+released:
+  value: 2019-05
+  display: 1 May 2019
+  confidence: sourced
+  sources:
+  - workhorse-launch
+predecessor: taz-6
+price:
+  value: 2950
+  display: US$2,950 (store page, Nov 2020)
+  confidence: sourced
+  sources:
+  - workhorse-page
+variants:
+- id: hs-tool-head
+  name: Pre-Aug 2020 HS tool head
+  differences: Units made before August 2020 shipped with the HS tool head; later units ship with the SE tool head (2.85 mm,
+    0.5 mm).
+  sources:
+  - workhorse-page
+kinematics: cartesian-bed-y
+kinematics_note: The product pages do not name the motion system; cartesian-bed-y is read from the bed-slinger layout and
+  is not stated in a cited source.
+key_facts:
+- value: 280 × 280 × 285
+  label: build volume, mm
+- value: 300 mm/s
+  label: travel speed
+- value: US$2,950
+  label: price, Nov 2020
+flags:
+  open_hardware: full
+  open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0 (devel-copying);
+    per-model release folders are on download.lulzbot.com (download-index).
+specs:
+  build_volume:
+    value:
+      x: 280
+      y: 280
+      z: 285
+    display: 280 × 280 × 285 mm (11.02 × 11.02 × 11.22 in)
+    unit: mm
+    confidence: sourced
+    sources:
+    - workhorse-specs
+    - workhorse-page
+  bed:
+    value: Modular heated borosilicate glass with PEI
+    confidence: sourced
+    sources:
+    - workhorse-specs
+  bed_levelling:
+    value: Automatic compensation with nozzle self-cleaning
+    confidence: sourced
+    sources:
+    - workhorse-specs
+  nozzle:
+    value: 0.5
+    display: 0.5 mm (nickel-plated copper)
+    unit: mm
+    confidence: sourced
+    sources:
+    - workhorse-specs
+  filament:
+    value: 2.85
+    display: 2.85 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - workhorse-specs
+  extruder:
+    value: E3D Titan Aero
+    confidence: sourced
+    sources:
+    - workhorse-specs
+  max_hotend_temp:
+    value: 290
+    display: 290 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - workhorse-specs
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - workhorse-specs
+  max_speed:
+    value: 300
+    display: 300 mm/s (non-printing moves)
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - workhorse-specs
+  layer_height:
+    value: 0.05–0.4 mm
+    confidence: sourced
+    sources:
+    - workhorse-specs
+  weight:
+    value: 16.78
+    display: 16.78 kg (37 lb) without a spool
+    unit: kg
+    confidence: sourced
+    sources:
+    - workhorse-specs
+  footprint:
+    value: 832 × 710 × 520 mm
+    display: 83.2 × 71 × 52 cm operating footprint
+    confidence: sourced
+    sources:
+    - workhorse-specs
+  connectivity:
+    value: USB serial or the included 8 GB SD card
+    confidence: sourced
+    sources:
+    - workhorse-specs
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources:
+    - workhorse-specs
+model:
+  status: wanted
+sources:
+- id: workhorse-launch
+  title: 'LulzBot: next-generation TAZ announced (1 May 2019)'
+  url: https://lulzbot.com/learn/next-generation-lulzbot-taz-3d-printer-announced
+  kind: manufacturer
+  date: '2019-05-01'
+- id: workhorse-page
+  title: lulzbot.com TAZ Workhorse product page (archived Nov 2020)
+  url: https://web.archive.org/web/20201126101018/https://www.lulzbot.com/store/printers/lulzbot-taz-workhorse
+  kind: manufacturer
+  date: '2020-11-26'
+- id: workhorse-specs
+  title: lulzbot.com TAZ Workhorse specifications (archived Nov 2020)
+  url: https://web.archive.org/web/20201126101018/https://www.lulzbot.com/store/printers/lulzbot-taz-workhorse/specifications
+  kind: manufacturer
+  date: '2020-11-26'
+- id: workhorse-manual
+  title: LulzBot TAZ Workhorse manual
+  url: https://download.lulzbot.com/TAZ/TAZ_WE/v1.0.2/documentation/Manual/TAZ_Workhorse_Manual.pdf
+  kind: manufacturer
+  date: '2019-09-30'
+  note: Download folder is named TAZ_WE.
+- id: devel-copying
+  title: devel.lulzbot.com COPYING (licence statement)
+  url: https://devel.lulzbot.com/COPYING
+  kind: manufacturer
+  date: '2014-09-26'
+  note: '"Unless otherwise noted, all files in this archive are licensed under the GPLv3 and/or CC BY SA 4.0." Read 2026-12-20.'
+- id: download-index
+  title: download.lulzbot.com top-level index
+  url: https://download.lulzbot.com/
+  kind: archive
+  date: '2026-12-20'
+  note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.

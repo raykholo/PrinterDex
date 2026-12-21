@@ -1,0 +1,128 @@
+id: taz-1
+brand: lulzbot
+name: TAZ 1
+tagline: The first TAZ, with a 298 × 275 mm bed
+summary: The first TAZ, which replaced the AO-101 in May 2013. It has a 298 × 275 × 250 mm build area and the Budaschnozzle
+  hot end. The download server files it as TAZ 1.0.
+released:
+  value: 2013
+  confidence: sourced
+  sources:
+  - reprap-ao101
+  - taz1-infosheet
+  note: The RepRap wiki dates the AO-101 end of life to May 2013 and says the TAZ replaced it. The infosheet is dated 11 May
+    2013.
+predecessor: ao-101
+kinematics: cartesian-bed-y
+kinematics_note: Moving bed on Y is assumed from the TAZ layout; the infosheet does not name the motion system.
+key_facts:
+- value: 298 × 275 × 250
+  label: build volume, mm
+- value: 11 kg
+  label: weight
+flags:
+  open_hardware: full
+  open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0 (devel-copying);
+    per-model release folders are on download.lulzbot.com (download-index).
+specs:
+  build_volume:
+    value:
+      x: 298
+      y: 275
+      z: 250
+    display: 298 × 275 × 250 mm (11.7 × 10.8 × 9.8 in)
+    unit: mm
+    confidence: sourced
+    sources:
+    - taz1-infosheet
+  bed:
+    value: Heated, max 120 °C
+    confidence: sourced
+    sources:
+    - taz1-infosheet
+  nozzle:
+    confidence: needs-source
+    note: The 2013 infosheet gives layer thickness 0.075–0.35 mm but not the fitted nozzle.
+  filament:
+    value: 3.0
+    display: 3 mm standard
+    unit: mm
+    confidence: sourced
+    sources:
+    - taz1-infosheet
+  hotend:
+    value: Budaschnozzle
+    confidence: sourced
+    sources:
+    - taz1-infosheet
+    note: 'Infosheet: no-maintenance Budaschnozzle hot end.'
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - taz1-infosheet
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - taz1-infosheet
+  max_speed:
+    value: 200
+    display: 200 mm/s top print speed
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - taz1-infosheet
+  layer_height:
+    value: 0.075–0.35 mm
+    confidence: sourced
+    sources:
+    - taz1-infosheet
+  weight:
+    value: 11
+    display: 11 kg (24.25 lb)
+    unit: kg
+    confidence: sourced
+    sources:
+    - taz1-infosheet
+  footprint:
+    value: 680 × 520 × 515 mm
+    display: 680 × 520 × 515 mm overall (26.8 × 20.5 × 20.3 in)
+    confidence: sourced
+    sources:
+    - taz1-infosheet
+model:
+  status: wanted
+sources:
+- id: taz1-infosheet
+  title: LulzBot TAZ infosheet (2013)
+  url: https://download.lulzbot.com/TAZ/1.0/documentation/current/LulzBot_TAZ-Infosheet.pdf
+  kind: manufacturer
+  date: '2013-05-11'
+- id: taz1-manual
+  title: LulzBot TAZ user manual (2013)
+  url: https://download.lulzbot.com/TAZ/1.0/documentation/current/LulzBot_TAZ-User_Manual-ebook.pdf
+  kind: manufacturer
+  date: '2013-07-29'
+- id: reprap-ao101
+  title: 'RepRap wiki: LulzBot/AO-101'
+  url: https://reprap.org/wiki/LulzBot/AO-101
+  kind: community
+  date: '2013-05-31'
+  note: Says the AO-101 reached end of life in May 2013 and was replaced by the TAZ.
+- id: devel-copying
+  title: devel.lulzbot.com COPYING (licence statement)
+  url: https://devel.lulzbot.com/COPYING
+  kind: manufacturer
+  date: '2014-09-26'
+  note: '"Unless otherwise noted, all files in this archive are licensed under the GPLv3 and/or CC BY SA 4.0." Read 2026-12-20.'
+- id: download-index
+  title: download.lulzbot.com top-level index
+  url: https://download.lulzbot.com/
+  kind: archive
+  date: '2026-12-20'
+  note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.

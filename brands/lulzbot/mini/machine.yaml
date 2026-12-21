@@ -1,0 +1,145 @@
+id: mini
+brand: lulzbot
+name: Mini
+tagline: The compact, self-leveling LulzBot
+summary: A small, self-leveling desktop printer launched at CES in January 2015. It was LulzBot's low-cost entry model and
+  stayed in production in revised releases (1.0 to 1.04) until the Mini 2 replaced it.
+released:
+  value: 2015-01
+  display: Jan 2015 (CES launch, 6 Jan 2015)
+  confidence: sourced
+  sources:
+  - mini-press
+successor: mini-2
+price:
+  value: 1350
+  display: US$1,350 at launch (Jan 2015)
+  confidence: sourced
+  sources:
+  - mini-press
+kinematics: cartesian-bed-y
+kinematics_note: The product pages do not name the motion system; cartesian-bed-y is read from the bed-slinger layout and
+  is not stated in a cited source.
+key_facts:
+- value: 152 × 152 × 158
+  label: build volume, mm
+- value: US$1,350
+  label: launch price
+- value: 8.55 kg
+  label: weight
+flags:
+  open_hardware: full
+  open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0 (devel-copying);
+    per-model release folders are on download.lulzbot.com (download-index).
+specs:
+  build_volume:
+    value:
+      x: 152
+      y: 152
+      z: 158
+    display: 152 × 152 × 158 mm (6 × 6 × 6.2 in)
+    unit: mm
+    confidence: sourced
+    sources:
+    - mini-press
+    - mini-page
+    note: The manual gives the print surface as X 160, Y 160.
+  bed:
+    value: Heated borosilicate glass with PEI
+    confidence: sourced
+    sources:
+    - mini-page
+  bed_levelling:
+    value: Self-levels at start-up
+    confidence: sourced
+    sources:
+    - mini-press
+  nozzle:
+    value: 0.5
+    display: 0.5 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - mini-manual
+    note: 'Manual: "The Mini ships with a 0.5mm nozzle."'
+  filament:
+    value: 3.0
+    display: '3 mm (usable sizes: standard 3 mm)'
+    unit: mm
+    confidence: sourced
+    sources:
+    - mini-page
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - mini-page
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - mini-page
+  max_speed:
+    value: 275
+    display: 275 mm/s at 0.18 mm layer height
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - mini-page
+  layer_height:
+    value: 0.05–0.5 mm
+    confidence: sourced
+    sources:
+    - mini-page
+  weight:
+    value: 8.55
+    display: 8.55 kg (18.85 lb) unboxed
+    unit: kg
+    confidence: sourced
+    sources:
+    - mini-page
+  footprint:
+    value: 435 × 340 × 385 mm
+    display: 435 × 340 × 385 mm overall
+    confidence: sourced
+    sources:
+    - mini-page
+  connectivity:
+    value: USB (tethered use required)
+    confidence: sourced
+    sources:
+    - mini-page
+model:
+  status: wanted
+sources:
+- id: mini-press
+  title: LulzBot Mini launch press release (6 Jan 2015)
+  url: https://devel.lulzbot.com/mini/daffodil/press_kit/LulzBot-Mini_launch-press-release.pdf
+  kind: manufacturer
+  date: '2015-01-06'
+- id: mini-page
+  title: lulzbot.com Mini product page (archived Oct 2021)
+  url: https://web.archive.org/web/20211023070844/https://www.lulzbot.com/store/printers/lulzbot-mini
+  kind: manufacturer
+  date: '2021-10-23'
+- id: mini-manual
+  title: LulzBot Mini manual
+  url: https://download.lulzbot.com/Mini/1.0/documentation/manual/LulzBot_Mini_manual.pdf
+  kind: manufacturer
+  date: '2015-01-08'
+- id: devel-copying
+  title: devel.lulzbot.com COPYING (licence statement)
+  url: https://devel.lulzbot.com/COPYING
+  kind: manufacturer
+  date: '2014-09-26'
+  note: '"Unless otherwise noted, all files in this archive are licensed under the GPLv3 and/or CC BY SA 4.0." Read 2026-12-20.'
+- id: download-index
+  title: download.lulzbot.com top-level index
+  url: https://download.lulzbot.com/
+  kind: archive
+  date: '2026-12-20'
+  note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.

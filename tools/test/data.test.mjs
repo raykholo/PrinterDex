@@ -81,3 +81,11 @@ test('the API never exposes local filesystem paths', () => {
   assert.ok(!text.includes(os.homedir()), 'home directory leaked into the API');
   assert.ok(!/"(dir|file)":"\//.test(text));
 });
+
+test('the UI reads only the API, never the YAML data', () => {
+  const dir = new URL('../../ui/', import.meta.url);
+  for (const f of fs.readdirSync(dir)) {
+    const text = fs.readFileSync(new URL(f, dir), 'utf8');
+    assert.ok(!/\.ya?ml\b|\.\.\/brands|schema\/fields/.test(text), `ui/${f} refers to the YAML data; it must use api/v1/ only`);
+  }
+});

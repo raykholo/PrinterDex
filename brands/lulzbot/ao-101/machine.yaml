@@ -1,0 +1,128 @@
+id: ao-101
+brand: lulzbot
+name: AO-101
+tagline: The AO-100 with a Budaschnozzle hot end
+summary: A MendelMax-derived printer sold assembled by Aleph Objects from late 2012 until May 2013. It has the same 200 ×
+  190 × 100 mm build area as the AO-100 and a hot end the brochure calls maintenance-free, and the TAZ replaced it.
+released:
+  value: 2012
+  confidence: sourced
+  sources:
+  - ao101-brochure
+  note: Brochure dated 20 Dec 2012; the download server folder is dated Q4 2012.
+predecessor: ao-100
+successor: taz-1
+discontinued:
+  value: 2013-05
+  display: May 2013 (end of life, replaced by the TAZ)
+  confidence: sourced
+  sources:
+  - reprap-ao101
+kinematics: cartesian-bed-y
+kinematics_note: The RepRap wiki calls it a tweaked MendelMax, which is a bed-on-Y design.
+key_facts:
+- value: 200 × 190 × 100
+  label: build volume, mm
+- value: 240 °C
+  label: max hot end
+flags:
+  open_hardware: full
+  open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0 (devel-copying);
+    per-model release folders are on download.lulzbot.com (download-index).
+specs:
+  build_volume:
+    value:
+      x: 200
+      y: 190
+      z: 100
+    display: 200 × 190 × 100 mm usable (7.9 × 7.5 × 3.9 in)
+    unit: mm
+    confidence: sourced
+    sources:
+    - ao101-brochure
+    - reprap-ao101
+  bed:
+    value: Heated
+    confidence: sourced
+    sources:
+    - ao101-brochure
+  nozzle:
+    value: 0.5
+    display: 0.5 mm installed (0.25 and 0.35 mm included)
+    unit: mm
+    confidence: sourced
+    sources:
+    - reprap-ao101
+  filament:
+    value: 3.0
+    display: 3 mm standard (1.75 mm with an accessory)
+    unit: mm
+    confidence: sourced
+    sources:
+    - ao101-brochure
+  hotend:
+    value: Budaschnozzle
+    confidence: sourced
+    sources:
+    - ao101-brochure
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - ao101-brochure
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - ao101-brochure
+  max_speed:
+    value: 200
+    display: 200 mm/s top print speed
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - ao101-brochure
+  weight:
+    value: 8.18
+    display: 8.18 kg (18 lb)
+    unit: kg
+    confidence: sourced
+    sources:
+    - ao101-brochure
+  footprint:
+    value: 464 × 483 × 381 mm
+    display: 464 × 483 × 381 mm overall
+    confidence: sourced
+    sources:
+    - ao101-brochure
+model:
+  status: wanted
+sources:
+- id: ao101-brochure
+  title: LulzBot AO-101 brochure (2012)
+  url: https://download.lulzbot.com/AO-101/documentation/LulzBot-AO-101-brochure.pdf
+  kind: manufacturer
+  date: '2012-12-20'
+  note: Spec table on page 7.
+- id: reprap-ao101
+  title: 'RepRap wiki: LulzBot/AO-101'
+  url: https://reprap.org/wiki/LulzBot/AO-101
+  kind: community
+  date: '2013-05-31'
+  note: Says the AO-101 reached end of life in May 2013 and was replaced by the TAZ.
+- id: devel-copying
+  title: devel.lulzbot.com COPYING (licence statement)
+  url: https://devel.lulzbot.com/COPYING
+  kind: manufacturer
+  date: '2014-09-26'
+  note: '"Unless otherwise noted, all files in this archive are licensed under the GPLv3 and/or CC BY SA 4.0." Read 2026-12-20.'
+- id: download-index
+  title: download.lulzbot.com top-level index
+  url: https://download.lulzbot.com/
+  kind: archive
+  date: '2026-12-20'
+  note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.

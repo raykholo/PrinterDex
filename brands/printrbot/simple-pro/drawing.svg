@@ -1,44 +1,44 @@
 <svg viewBox="0 0 640 460" role="img" aria-label="Drawing of the Printrbot Simple Pro: aluminium base with the touchscreen on the front, a heated bed on top, the Z tower at the back and the print head on the X arm">
         <defs>
-          <linearGradient id="alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--alu1)"/><stop offset="1" stop-color="var(--alu2)"/></linearGradient>
+          <linearGradient id="alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--alu1,#dfe4e9)"/><stop offset="1" stop-color="var(--alu2,#aeb7c1)"/></linearGradient>
           <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d3b6e"/><stop offset="1" stop-color="#0d1a33"/></linearGradient>
         </defs>
-        <ellipse cx="330" cy="420" rx="270" ry="22" fill="var(--alu2)" opacity=".45"/>
+        <ellipse cx="330" cy="420" rx="270" ry="22" fill="var(--alu2,#aeb7c1)" opacity=".45"/>
         <!-- Z tower -->
         <rect x="150" y="60" width="54" height="300" rx="4" fill="url(#alu)"/>
-        <rect x="190" y="60" width="14" height="300" fill="var(--alu3)" opacity=".55"/>
-        <rect x="140" y="50" width="74" height="18" rx="4" fill="var(--alu2)"/>
+        <rect x="190" y="60" width="14" height="300" fill="var(--alu3,#7d8894)" opacity=".55"/>
+        <rect x="140" y="50" width="74" height="18" rx="4" fill="var(--alu2,#aeb7c1)"/>
         <!-- X arm -->
         <rect x="204" y="150" width="320" height="26" rx="4" fill="url(#alu)"/>
-        <rect x="204" y="170" width="320" height="6" fill="var(--alu3)" opacity=".5"/>
-        <rect x="128" y="138" width="98" height="50" rx="6" fill="var(--alu2)"/>
+        <rect x="204" y="170" width="320" height="6" fill="var(--alu3,#7d8894)" opacity=".5"/>
+        <rect x="128" y="138" width="98" height="50" rx="6" fill="var(--alu2,#aeb7c1)"/>
         <!-- print head -->
-        <rect x="372" y="128" width="62" height="88" rx="8" fill="var(--ink)"/>
-        <rect x="380" y="136" width="46" height="36" rx="5" fill="var(--alu3)"/>
-        <circle cx="403" cy="154" r="12" fill="var(--alu1)" opacity=".7"/>
-        <path d="M396 216h14l-4 22h-6z" fill="var(--accent)"/>
-        <rect x="440" y="196" width="16" height="22" rx="3" fill="var(--alu3)"/>
+        <rect x="372" y="128" width="62" height="88" rx="8" fill="var(--ink,#0b0b10)"/>
+        <rect x="380" y="136" width="46" height="36" rx="5" fill="var(--alu3,#7d8894)"/>
+        <circle cx="403" cy="154" r="12" fill="var(--alu1,#dfe4e9)" opacity=".7"/>
+        <path d="M396 216h14l-4 22h-6z" fill="var(--accent,#d7261e)"/>
+        <rect x="440" y="196" width="16" height="22" rx="3" fill="var(--alu3,#7d8894)"/>
         <!-- base -->
         <path d="M70 300h500l30 70H40z" fill="url(#alu)"/>
-        <path d="M40 370h560v26H40z" fill="var(--alu2)"/>
-        <path d="M40 392h560v4H40z" fill="var(--alu3)"/>
+        <path d="M40 370h560v26H40z" fill="var(--alu2,#aeb7c1)"/>
+        <path d="M40 392h560v4H40z" fill="var(--alu3,#7d8894)"/>
         <!-- bed -->
-        <path d="M200 262h330l26 32H178z" fill="var(--ink)" opacity=".88"/>
+        <path d="M200 262h330l26 32H178z" fill="var(--ink,#0b0b10)" opacity=".88"/>
         <path d="M206 266h318l20 24H190z" fill="#2a2f36"/>
-        <path d="M290 274h120l10 12H282z" fill="var(--accent)" opacity=".35"/>
+        <path d="M290 274h120l10 12H282z" fill="var(--accent,#d7261e)" opacity=".35"/>
         <!-- touchscreen -->
-        <path d="M430 318h120l16 44H446z" fill="var(--ink)"/>
+        <path d="M430 318h120l16 44H446z" fill="var(--ink,#0b0b10)"/>
         <path d="M440 324h102l12 32H452z" fill="url(#scr)"/>
         <path d="M456 330h30l4 10h-30z" fill="#7fb3ff" opacity=".8"/>
         <!-- labels -->
-        <g font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="var(--ink)">
+        <g font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="var(--ink,#0b0b10)">
           <text x="226" y="96">Z tower</text>
           <text x="458" y="110">Print head + probe</text>
           <text x="236" y="250">Heated bed</text>
           <text x="470" y="300">Printrhub touchscreen</text>
           <text x="64" y="292">Aluminium base</text>
         </g>
-        <g stroke="var(--mut)" stroke-width="1.5" fill="none">
+        <g stroke="var(--mut,#5a6270)" stroke-width="1.5" fill="none">
           <path d="M224 92h-20"/><path d="M456 106l-30 22"/><path d="M300 254v12"/><path d="M520 304l-10 16"/>
         </g>
       </svg>

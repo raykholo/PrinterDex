@@ -105,6 +105,8 @@ export function validate({ brands = loadAll(), checkFiles = true } = {}) {
         lines.forEach((line, i) => {
           const m = line.match(EMAIL);
           if (m) err(p, `line ${i + 1}: looks like an email address (${m[0]}). No personal data in the archive.`);
+          const wb = line.match(/web\.archive\.org\/web\/(\d{1,13})(?:id_|im_)?\//);
+          if (wb) err(p, `line ${i + 1}: Wayback timestamp ${wb[1]} is not a capture; it redirects to the nearest one, so the date can be wrong. Use the full 14-digit timestamp of the capture you read.`);
         });
       }
       if (TEXT_EXT.test(p) && fs.statSync(p).size < 5 * 1024 * 1024) {

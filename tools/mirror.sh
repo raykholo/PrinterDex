@@ -14,11 +14,12 @@ repo="$(cd "$(dirname "$0")/.." && pwd)"
 host="$(printf '%s' "$url" | sed -E 's#^https?://([^/]+).*#\1#')"
 log="$dest/.wget-$(date +%Y%m%d-%H%M%S).log"
 echo "mirroring $url → $dest (limit $rate, wait ${wait_s}s, log $log)"
-wget --mirror --no-parent --continue --no-host-directories \
+(cd "$dest" && wget --mirror --no-parent --continue --no-host-directories \
   --limit-rate="$rate" --wait="$wait_s" --random-wait \
   --user-agent="PrinterDex archive mirror (+https://github.com/raykholo/PrinterDex)" \
   --reject-regex '(\?C=[NMSD];O=[AD])' \
-  --directory-prefix="$dest/$host" "$url" -o "$log" || rc=$?
+  --directory-prefix="$host" "$url" -o "$log") || rc=$?
+# (Runs inside $dest with a relative prefix: wget2, Fedora's wget, mishandles an absolute --directory-prefix.)
 # wget exits 8 when some URLs 404; that is normal for an old site. Anything else is a real failure.
 if [ "${rc:-0}" -ne 0 ] && [ "${rc:-0}" -ne 8 ]; then echo "wget failed ($rc); see $log"; exit "$rc"; fi
 mkdir -p "$repo/mirrors/$manifest_dir"

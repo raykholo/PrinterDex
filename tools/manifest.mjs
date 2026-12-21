@@ -41,7 +41,7 @@ let bytes = 0;
 const today = new Date().toISOString().slice(0, 10);
 for (const abs of walk(dir)) {
   const p = path.relative(dir, abs).split(path.sep).join('/');
-  if (/\.(tmp|part)$/.test(p) || p.includes('/.wget')) continue;
+  if (/\.(tmp|part)$/.test(p) || p.includes('/.wget') || p.startsWith('.fetch-')) continue;
   const st = fs.statSync(abs);
   const mtime = String(Math.floor(st.mtimeMs / 1000));
   const prev = old.get(p);

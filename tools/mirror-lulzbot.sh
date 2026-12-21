@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Full LulzBot mirror, end to end, resumable: list each server (tools/list-remote.mjs), download every listed
+# file (tools/fetch-listed.mjs), then hash it into the manifest (tools/manifest.mjs). Re-run to resume or refresh.
+#   MIRROR_ROOT=/var/mnt/pny/printerdex tools/mirror-lulzbot.sh
+set -euo pipefail
+root="${MIRROR_ROOT:?set MIRROR_ROOT}"; rate="${RATE:-4}"
+repo="$(cd "$(dirname "$0")/.." && pwd)"; cd "$repo"
+for host in download.lulzbot.com devel.lulzbot.com; do
+  m="mirrors/lulzbot/manifest-$host.tsv"; dest="$root/lulzbot/$host"
+  echo "== $(date -Is) listing $host"
+  node tools/list-remote.mjs "https://$host/" "$m" --wait 700
+  echo "== $(date -Is) downloading $host → $dest"
+  node tools/fetch-listed.mjs "$m" "https://$host/" "$dest" --rate "$rate" --wait 200
+  echo "== $(date -Is) hashing $host"
+  node tools/manifest.mjs "$dest" "$m"
+done
+echo "== $(date -Is) all done"

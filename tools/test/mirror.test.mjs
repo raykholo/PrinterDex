@@ -56,3 +56,9 @@ test('manifest: hashes new files, keeps unchanged rows, marks listed/missing/cha
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('index links with HTML entities decode to real names', () => {
+  const html = '<a href="BOM%20-Connectors%20&amp;%20PS.docx">BOM -Connectors &amp; PS.docx</a> 2020-05-05 12:09  33K';
+  const [e] = parseIndex(html, 'https://download.lulzbot.com/KITTAZ/');
+  assert.equal(decodeURIComponent(e.url), 'https://download.lulzbot.com/KITTAZ/BOM -Connectors & PS.docx');
+});

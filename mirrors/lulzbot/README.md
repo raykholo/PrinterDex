@@ -2,10 +2,11 @@
 
 LulzBot (Aleph Objects, now FAME 3D) published every design file, firmware build and document for its printers on
 two servers. Both were still up on 2026-12-20. PrinterDex plans a resumable,
-checksummed mirror of both. This file is the plan in data terms. Nothing has been downloaded yet; for this
-write-up only the directory listings below were read.
+checksummed mirror of both. This file is the plan in data terms.
 
-Status: **planned** (see `mirror:` in `brands/lulzbot/brand.yaml`).
+Status: **running** since 2026-12-21. The bytes go to a dedicated 1 TB drive on the archive host
+(`/var/mnt/pny/printerdex/lulzbot/<server>/`), run by `tools/mirror-lulzbot.sh` as the user service
+`printerdex-lulzbot-mirror` (see `mirror:` in `brands/lulzbot/brand.yaml`).
 
 ## The two servers
 
@@ -65,18 +66,24 @@ The thread's posters mention private backups; no public complete mirror was foun
 
 ## Plan
 
-1. **List** each server (paths and index sizes, no bytes) into its manifest, status `listed`. This needs no storage
-   and can run now; it turns "about 330 GB" into an exact number:
-   `node tools/list-remote.mjs https://download.lulzbot.com/ mirrors/lulzbot/manifest-download.lulzbot.com.tsv`
-   (one request a second, resumable). A test run on `AO-101/` alone found 885 files, about 1.4 GB.
-2. **Fetch** once Ray picks the storage: `MIRROR_ROOT=<storage> tools/mirror.sh lulzbot-download
-   https://download.lulzbot.com/ lulzbot`, then the same for `devel.lulzbot.com`. Polite (2 MB/s, 1 s between
-   requests), resumable, never deletes. At 2 MB/s, 330 GB takes about 46 hours.
-3. **Hash**: `mirror.sh` ends with `tools/manifest.mjs`, which fills in `sha256` and `retrieved` and sets `ok`.
-   Many folders also carry LulzBot's own `SHA1SUM` files; those get checked against the bytes too.
-4. **Re-run** the listing and the mirror monthly; the manifest diff shows what changed upstream.
+One command does all of it, resumably: `MIRROR_ROOT=<storage> tools/mirror-lulzbot.sh`. For each server it:
+
+1. **Lists** the server (index pages only, one request every 0.7 s) into its manifest, status `listed`, with
+   `tools/list-remote.mjs`. This gives the exact file count and size.
+2. **Fetches** every listed file with `tools/fetch-listed.mjs`: one file at a time, capped at 4 MB/s, a short pause
+   between files, partial files resumed with HTTP Range, files already present skipped, failures retried and then
+   logged to `<dest>/.fetch-errors.tsv`. At 4 MB/s, 330 GB takes about 24 hours.
+3. **Hashes** with `tools/manifest.mjs`, which fills in `sha256` and `retrieved` and sets `ok`. Many folders also
+   carry LulzBot's own `SHA1SUM` files; those get checked against the bytes too.
+
+Then:
+
+4. **Re-run** monthly; the manifest diff shows what changed upstream.
 5. **Internet Archive:** one item per top-level folder, URLs recorded here. Bytes live on our storage and IA; only
    the manifests live in this repo.
+
+The old rsync endpoint (`rsync.alephobjects.com`) did not answer on 2026-12-20 or 2026-12-21, so this uses HTTP.
+Progress: `journalctl --user -u printerdex-lulzbot-mirror -f` on the archive host.
 
 ## Manifest format
 

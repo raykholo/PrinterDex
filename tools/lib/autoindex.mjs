@@ -1,4 +1,6 @@
 // Parses a web server's directory index page (Apache/nginx autoindex) into entries under that page.
+// Index pages HTML-escape names (a file called "A & B.pdf" is linked as A &amp; B.pdf).
+export const unescapeHtml = (s) => s.replace(/&(amp|lt|gt|quot|#39|#x27);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", '#x27': "'" })[e]);
 const UNITS = { K: 1024, M: 1024 ** 2, G: 1024 ** 3, T: 1024 ** 4 };
 
 export function parseIndex(html, pageUrl) {
@@ -8,7 +10,7 @@ export function parseIndex(html, pageUrl) {
   const anchorRe = /<a href="([^"?#]+)"[^>]*>[^<]*<\/a>/gi;
   let m;
   while ((m = anchorRe.exec(html))) {
-    const href = m[1];
+    const href = unescapeHtml(m[1]);
     if (href === '../' || href.startsWith('..') || /^[a-z]+:/i.test(href)) continue;
     const url = new URL(href, page);
     if (!url.href.startsWith(page.href) || url.href === page.href) continue;

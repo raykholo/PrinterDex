@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printerdex.org/schema/files.schema.json",
+  "title": "Archived files of a machine (brands/<brand>/<machine>/files.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["files"],
+  "properties": {
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "kind", "description", "licence", "status", "storage"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/slug" },
+          "name": { "type": "string" },
+          "kind": { "enum": ["firmware", "source", "hardware", "docs", "profile", "cad", "manual", "config", "image"] },
+          "description": { "type": "string" },
+          "status": {
+            "description": "archived: we hold a copy. pending: we will hold one. link-only: may not be re-hosted, linked instead. removed: taken down (see TAKEDOWN.md).",
+            "enum": ["archived", "pending", "link-only", "removed"]
+          },
+          "sha256": { "$ref": "common.schema.json#/$defs/sha256" },
+          "size": { "type": "integer", "minimum": 0 },
+          "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$", "description": "For a git repository snapshot." },
+          "licence": { "type": "string", "minLength": 2, "description": "SPDX id where one exists, else the words the origin uses." },
+          "licence_note": { "type": "string" },
+          "origin_url": { "$ref": "common.schema.json#/$defs/url" },
+          "retrieved": { "$ref": "common.schema.json#/$defs/date" },
+          "verified": { "type": "string", "description": "What the copy was checked against, e.g. a factory unit." },
+          "storage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["type"],
+              "properties": {
+                "type": { "enum": ["repo", "release", "ia", "git-mirror", "origin"] },
+                "path": { "type": "string", "description": "repo: path relative to the machine folder." },
+                "url": { "$ref": "common.schema.json#/$defs/url" }
+              },
+              "allOf": [
+                { "if": { "properties": { "type": { "const": "repo" } } }, "then": { "required": ["path"] } },
+                { "if": { "properties": { "type": { "not": { "const": "repo" } } } }, "then": { "required": ["url"] } }
+              ]
+            }
+          },
+          "removed_note": { "type": "string" }
+        },
+        "allOf": [
+          { "if": { "properties": { "status": { "const": "archived" } } }, "then": { "anyOf": [{ "required": ["sha256", "size"] }, { "required": ["commit"] }] } }
+        ]
+      }
+    }
+  }
+}

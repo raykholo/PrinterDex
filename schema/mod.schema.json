@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printerdex.org/schema/mod.schema.json",
+  "title": "A mod (brands/<brand>/<machine>/mods/<id>.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "author", "type", "reversible", "summary"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/slug" },
+    "title": { "type": "string" },
+    "author": { "$ref": "common.schema.json#/$defs/credit" },
+    "type": { "enum": ["hardware", "firmware", "software"] },
+    "reversible": { "type": "boolean" },
+    "reversal": { "type": "string", "description": "How to return to stock." },
+    "needs_parts": { "type": "array", "items": { "type": "string" } },
+    "summary": { "type": "string" },
+    "status": { "enum": ["working", "experimental", "abandoned"] },
+    "links": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/link" } },
+    "files": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/slug" }, "description": "File ids in files.yaml." },
+    "steps": { "type": "array", "items": { "type": "string" } },
+    "tested_on": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/slug" }, "description": "Unit ids." },
+    "licence": { "type": "string" }
+  }
+}

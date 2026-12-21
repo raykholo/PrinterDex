@@ -1,0 +1,19 @@
+id: self-hosted-cloud
+title: Self-hosted cloud
+author: ray
+type: software
+reversible: true
+reversal: Nothing on the printer changes. Stop the server.
+status: experimental
+summary: >-
+  A small LAN server that does what printrbot.cloud did: it packs sliced G-code into the touchscreen's project
+  format and tells the stock Printrhub to fetch it. No hardware or firmware changes, so the machine stays stock.
+steps:
+  - "Join the touchscreen to your WiFi (Settings, WiFi) and note its IP address."
+  - "Run the server and add the printer by its IP. The hub answers GET /info."
+  - "Upload G-code. The server writes a project file: a 299-byte header Project{index[9], rev, title[32], jobs} and a 270 × 240 RGB565 picture, then one 129,899-byte block per job."
+  - "The server calls the hub's GET /fetch?type=project&url=…&id=…, and the hub downloads the project, then each job's G-code at print time, over plain HTTP."
+  - "Start the job from Projects on the touchscreen."
+tested_on: [unit-2]
+links:
+  - { title: "Printrhub web server: the /fetch handler", url: "https://github.com/Printrbot/Printrhub/blob/c496afa6fa8e854ead3ddd5d55c963f0c0dda66b/esp/src/web_server.cpp", kind: repo }

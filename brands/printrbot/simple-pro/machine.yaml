@@ -1,0 +1,155 @@
+id: simple-pro
+brand: printrbot
+name: Simple Pro
+tagline: Printrbot's last generation, with a 32-bit board and a touchscreen
+summary: >-
+  An aluminium bed-slinger from Printrbot's last generation. It paired the 32-bit Printrboard G2 (g2core) with
+  the Printrhub colour touchscreen and Printrbot's own cloud. The cloud is gone, so a stock unit today can't
+  receive a job until you host a replacement.
+released:
+  value: 2017
+  display: c. 2017
+  confidence: needs-source
+  sources: [make-simple-pro]
+  note: Hackaday took the Printrhub apart in December 2016, so the touchscreen existed by then.
+discontinued:
+  value: 2018-07
+  display: July 2018 (maker closed)
+  confidence: sourced
+  sources: [make-closes]
+price:
+  confidence: disputed
+  values:
+    - { value: 999, display: "US$999 at launch", sources: [makerwiz-listing] }
+    - { value: 699, display: "US$699 in 2018", sources: [all3dp-mf2018] }
+  note: Both may be true at different dates. A dated manufacturer price list would settle it.
+successor_note: none (maker closed)
+kinematics: cartesian-bed-y
+frame: folded aluminium
+key_facts:
+  - { value: "200 × 150 × 200", label: "build volume, mm" }
+  - { value: 32-bit G2, label: soldered drivers }
+  - { value: Heated, label: "bed, auto-probe" }
+flags:
+  open_hardware: board
+  open_hardware_note: Board files published
+  cloud_dead: true
+  cloud_note: Printrbot's cloud (printrbot.cloud) went offline when the company closed.
+  maker_closed: Maker closed July 2018
+specs:
+  build_volume:
+    value: { x: 200, y: 150, z: 200 }
+    display: "200 × 150 × 200 mm usable (axis travel 215 × 152.4 × 215)"
+    unit: mm
+    confidence: measured
+    sources: [unit-2, g2core-dump]
+  bed: { value: "Heated, 100K EPCOS thermistor", confidence: measured, sources: [unit-2] }
+  bed_levelling: { value: 3-point probe before each job, confidence: sourced, sources: [printrhub-src] }
+  nozzle: { value: 0.4, display: 0.4 mm, unit: mm, confidence: measured, sources: [unit-2] }
+  filament: { value: 1.75, display: 1.75 mm, unit: mm, confidence: measured, sources: [unit-2] }
+  connectivity: { value: "WiFi (ESP-12E) on the touchscreen, USB to the mainboard", confidence: measured, sources: [unit-2, printrhub-src] }
+  homing: { value: "X to min, Y to max (back), Z on the probe", confidence: measured, sources: [g2core-dump] }
+  max_speed: { value: 15000, display: "15,000 mm/min on X/Y (vm)", unit: mm/min, confidence: measured, sources: [g2core-dump] }
+  weight: { confidence: needs-source, note: not recorded }
+  footprint: { confidence: needs-source, note: not recorded }
+electronics:
+  mainboard:
+    value: Printrboard G2
+    display: "Printrboard G2: hardware platform 3. USB ID 1d50:606d, which shows up as \"Synthetos TinyG v2\"."
+    confidence: measured
+    sources: [unit-2, printrboard-g2]
+  mcu: { value: Atmel SAM3X8C, confidence: measured, sources: [unit-2, printrboard-g2] }
+  drivers: { value: soldered, display: Soldered on the board, confidence: measured, sources: [unit-2] }
+  display:
+    value: Printrhub
+    display: >-
+      Printrhub: NXP MK20 (Teensy 3.x class), ESP-12E WiFi, 2.8" 320 × 240 ILI9341 touch panel, microSD.
+      The touchscreen streams G-code to the mainboard itself.
+    confidence: sourced
+    sources: [printrhub-src, hackaday-printrhub]
+  probe: { value: "Inductive, 20 mm right of the nozzle", confidence: measured, sources: [unit-2, printrboard-g2] }
+  motion:
+    value: "32× microstepping. X/Y 40.0116 mm per motor turn, Z 8 mm per turn, extruder 26.917 mm per turn."
+    confidence: measured
+    sources: [g2core-dump]
+  motor_current: { value: "Power level 0.35 on X/Y and 0.30 on Z/E (g2core pl)", confidence: measured, sources: [g2core-dump] }
+  psu: { confidence: needs-source, note: not recorded }
+electronics_note: >-
+  Printrbot published the G2 V3c schematics, Gerbers and DipTrace sources. They are listed under Files.
+firmware:
+  mainboard:
+    name: g2core
+    version: 100.25
+    config: settings_Printrbot_Simple_1608.h
+    rollback_file: g2core-170411
+    confidence: measured
+    sources: [g2core-dump]
+    note: Marlin compatibility on. The factory unit's build strings match the public G2core170411.bin.
+  display:
+    name: Printrhub
+    version: 0.16 (build 109)
+    confidence: sourced
+    sources: [printrhub-src]
+workflow:
+  - { step: Slicer, text: Printrbot's cloud sliced in the browser., alive: false }
+  - { step: Cloud, text: The touchscreen downloaded projects and jobs from Printrbot's cloud over plain HTTP., alive: false }
+  - { step: Printrhub, text: "Firmware 0.16, build 109. It homes, probes, primes, then streams the job.", alive: true }
+  - { step: Mainboard, text: g2core 100.25 with Printrbot's settings and Marlin compatibility on., alive: true }
+workflow_note: >-
+  Two of the four steps died with the company. The archive keeps exact images of the other two: the mainboard
+  firmware's checksum matches a factory unit, and the touchscreen firmware rebuilds from its published source.
+model:
+  status: wanted
+  note: Printrbot published no frame CAD for the Simple Pro, so this one gets modelled from a measured unit.
+  checklist:
+    - { part: Frame and base, done: false }
+    - { part: Z tower and X arm, done: false }
+    - { part: Bed and carriage, done: false }
+    - { part: Head and probe, done: false }
+    - { part: Touchscreen enclosure, done: false }
+    - { part: Electronics placement, done: false }
+    - { part: Fasteners, done: false }
+drawing: drawing.svg
+sources:
+  - id: unit-2
+    title: "Measured: unit 2, 2026"
+    kind: measured
+    date: 2026-12-20
+    note: See units/unit-2.yaml.
+  - id: g2core-dump
+    title: g2core settings dump from unit 2
+    kind: measured
+    date: 2026-12-20
+    note: Archived as files/g2core-dump.json.
+  - id: printrhub-src
+    title: Printrhub source (c496afa)
+    url: "https://github.com/Printrbot/Printrhub/tree/c496afa6fa8e854ead3ddd5d55c963f0c0dda66b"
+    kind: source-code
+    date: 2018-03-07
+  - id: printrboard-g2
+    title: PrintrboardG2 repo (f140ca2)
+    url: "https://github.com/Printrbot/PrintrboardG2/tree/f140ca2c38f581d169d94296e030b6e51ef054ed"
+    kind: manufacturer
+  - id: make-simple-pro
+    title: "Make: Printrbot Simple Pro"
+    url: "https://makezine.com/products/3dprinters/printrbot-simple-pro/"
+    kind: review
+  - id: hackaday-printrhub
+    title: "Hackaday: Inside the Printrbot Printrhub"
+    url: "https://hackaday.com/2016/12/16/inside-the-printrbot-printrhub/"
+    kind: review
+    date: 2016-12-16
+  - id: makerwiz-listing
+    title: MakerWiz listing
+    kind: listing
+    note: Listing URL wanted.
+  - id: all3dp-mf2018
+    title: All3DP, Maker Faire 2018
+    kind: review
+    date: 2018
+    note: Article URL wanted.
+  - id: make-closes
+    title: "Make: Printrbot closes"
+    url: "https://makezine.com/2018/07/18/printrbot-closes/"
+    kind: review
+    date: 2018-07-18

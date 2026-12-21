@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printerdex.org/schema/unit.schema.json",
+  "title": "A documented real unit (brands/<brand>/<machine>/units/<id>.yaml)",
+  "description": "Units are the evidence behind 'measured' facts. No personal data: a credit only if the owner opts in.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "condition", "evidence"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/slug" },
+    "label": { "type": "string" },
+    "serial": { "type": "string" },
+    "board_id": { "type": "string" },
+    "board_revision": { "type": "string" },
+    "firmware_found": { "type": "string" },
+    "condition": { "type": "string" },
+    "documented": { "$ref": "common.schema.json#/$defs/date" },
+    "contributed_by": { "$ref": "common.schema.json#/$defs/credit" },
+    "evidence": {
+      "description": "What this unit proved: file ids, source ids, short notes.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "photos": { "type": "array", "items": { "type": "string" } },
+    "note": { "type": "string" }
+  }
+}

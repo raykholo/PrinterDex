@@ -1,0 +1,44 @@
+id: lulzbot
+name: LulzBot
+summary: >-
+  Fully open-hardware printers from Loveland, Colorado: the AO-100/101, the TAZ line, the Mini and the SideKick.
+  The company published every file on its own servers under GPLv3 and CC BY-SA 4.0.
+accent: "#c1d82f"
+accent_dark: "#c1d82f"
+kind: company
+status: acquired
+country: { value: United States, confidence: needs-source }
+city: { value: "Loveland, Colorado", confidence: needs-source }
+founded: { value: 2011, confidence: needs-source, note: Founded as Aleph Objects. }
+successor: { value: FAME 3D, confidence: needs-source, note: Aleph Objects' assets went to FAME 3D in 2019. }
+story: |
+  LulzBot printers were open hardware down to the last file: every design, firmware build and document was
+  published on `devel.lulzbot.com` (development files) and `download.lulzbot.com` (released products). The
+  top-level `COPYING` on the development server says all files there are licensed under the GPLv3 and/or
+  CC BY-SA 4.0.
+
+  Both servers were still up on 2026-12-20, and no complete public backup was found. PrinterDex plans a polite,
+  resumable mirror of both (about 330 GB), with a checksum manifest here and the bytes on our storage and the
+  Internet Archive. Machine pages for every model follow.
+links:
+  - { title: lulzbot.com, url: "https://lulzbot.com", kind: official }
+  - { title: devel.lulzbot.com (development files), url: "https://devel.lulzbot.com/", kind: archive }
+  - { title: download.lulzbot.com (released products), url: "https://download.lulzbot.com/", kind: archive }
+family:
+  - { name: AO-100 }
+  - { name: AO-101 }
+  - { name: TAZ 1 }
+  - { name: TAZ 2 }
+  - { name: TAZ 3 }
+  - { name: TAZ 4 }
+  - { name: TAZ 5 }
+  - { name: TAZ 6 }
+  - { name: Mini }
+  - { name: Mini 2 }
+  - { name: TAZ Workhorse }
+  - { name: TAZ Pro }
+  - { name: SideKick }
+mirror:
+  status: planned
+  manifest: mirrors/lulzbot/README.md
+  note: About 330 GB across both servers. Waiting on the choice of storage.

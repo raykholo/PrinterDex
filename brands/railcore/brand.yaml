@@ -1,0 +1,22 @@
+id: railcore
+name: RailCore
+summary: >-
+  An open-source CoreXY printer design on linear rails, built by its community. Its own documentation lives at
+  railcore.org; PrinterDex links it and keeps a backup copy, and never replaces it.
+accent: "#1f6feb"
+accent_dark: "#58a6ff"
+kind: open-design
+status: community
+story: |
+  RailCore is a community open-source design, not a company, so there is no factory "stock" to record in the
+  usual sense. Its home is **railcore.org**: build guides, the bill of materials and the CAD all live there,
+  and that site stays the reference.
+
+  PrinterDex keeps a **backup mirror** of the RailCore documentation in case that site ever goes away. The
+  mirror's manifest is in this repo under `mirrors/railcore-docs/`; the bytes live outside the repo.
+links:
+  - { title: railcore.org, url: "https://railcore.org", kind: official }
+mirror:
+  status: planned
+  manifest: mirrors/railcore-docs/README.md
+  note: A backup of railcore.org's documentation, never a replacement. Coordinated with the RailCore maintainers.

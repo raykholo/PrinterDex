@@ -1,0 +1,228 @@
+#!/usr/bin/env node
+// PrinterDex data validation: schemas, cross-references, checksums, licences, image sizes, personal data.
+// Usage: node tools/validate.mjs        (exits 1 on any error; prints GitHub annotations under Actions)
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import Ajv2020 from 'ajv/dist/2020.js';
+import addFormats from 'ajv-formats';
+import { ROOT, BRANDS_DIR, loadAll, rel } from './lib/data.mjs';
+
+export const LIMITS = {
+  repoFileBytes: 20 * 1024 * 1024, // bigger files go to release assets (SPEC §6)
+  imageBytes: 1.5 * 1024 * 1024,
+};
+const IMAGE_EXT = /\.(png|jpe?g|webp|gif|avif)$/i;
+const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
+
+export function makeAjv() {
+  const ajv = new Ajv2020({ allErrors: true, strict: false });
+  addFormats(ajv);
+  const dir = path.join(ROOT, 'schema');
+  for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.schema.json'))) {
+    ajv.addSchema(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+  }
+  return ajv;
+}
+
+export function sha256File(p) {
+  return crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+}
+
+function walk(dir, out = []) {
+  for (const n of fs.readdirSync(dir)) {
+    if (n.startsWith('.')) continue;
+    const p = path.join(dir, n);
+    if (fs.statSync(p).isDirectory()) walk(p, out);
+    else out.push(p);
+  }
+  return out;
+}
+
+/** Collects every source id a fact-bearing object refers to. */
+function factRefs(obj, out = []) {
+  if (!obj || typeof obj !== 'object') return out;
+  if (Array.isArray(obj)) {
+    obj.forEach((x) => factRefs(x, out));
+    return out;
+  }
+  for (const [k, v] of Object.entries(obj)) {
+    if (k === 'sources' && Array.isArray(v) && v.every((x) => typeof x === 'string')) out.push(...v);
+    else if (k !== 'sources') factRefs(v, out);
+  }
+  return out;
+}
+
+export function validate({ brands = loadAll(), checkFiles = true } = {}) {
+  const ajv = makeAjv();
+  const errors = [];
+  const warnings = [];
+  const err = (file, msg) => errors.push({ file: rel(file), msg });
+  const warn = (file, msg) => warnings.push({ file: rel(file), msg });
+
+  const check = (schemaId, data, file) => {
+    const v = ajv.getSchema(`https://printerdex.org/schema/${schemaId}.schema.json`);
+    if (!v(data)) for (const e of v.errors) err(file, `${e.instancePath || '/'} ${e.message}${e.params?.additionalProperty ? `: ${e.params.additionalProperty}` : ''}`);
+  };
+
+  const machineIndex = new Set();
+  for (const b of brands) for (const m of b.machines) machineIndex.add(`${b.id}/${m.id}`);
+
+  for (const b of brands) {
+    if (!b.data) {
+      err(path.join(b.dir, 'brand.yaml'), 'missing brand.yaml');
+      continue;
+    }
+    check('brand', b.data, b.file);
+    if (b.data.id !== b.id) err(b.file, `id "${b.data.id}" must match the folder name "${b.id}"`);
+    const brandSources = new Set((b.data.sources || []).map((s) => s.id));
+    dupes((b.data.sources || []).map((s) => s.id)).forEach((d) => err(b.file, `duplicate source id "${d}"`));
+    for (const ref of factRefs({ ...b.data, sources: undefined })) {
+      if (!brandSources.has(ref)) err(b.file, `unknown source "${ref}"`);
+    }
+    for (const f of b.data.family || []) {
+      if (f.machine && !machineIndex.has(`${b.id}/${f.machine}`)) err(b.file, `family entry "${f.name}" names machine "${f.machine}", which has no folder`);
+    }
+    for (const m of b.machines) {
+      if (!(b.data.family || []).some((f) => f.machine === m.id)) warn(b.file, `machine "${m.id}" is not listed in family`);
+    }
+    if (b.data.mirror && !fs.existsSync(path.join(ROOT, b.data.mirror.manifest))) err(b.file, `mirror manifest ${b.data.mirror.manifest} does not exist`);
+    if (b.data.logo && !fs.existsSync(path.join(b.dir, b.data.logo))) err(b.file, `logo ${b.data.logo} does not exist`);
+
+    for (const m of b.machines) validateMachine(b, m, { check, err, warn, checkFiles, machineIndex });
+  }
+
+  // Personal data and image sizes across the whole data tree.
+  if (fs.existsSync(BRANDS_DIR)) {
+    for (const p of walk(BRANDS_DIR)) {
+      if (/\.ya?ml$/.test(p)) {
+        const lines = fs.readFileSync(p, 'utf8').split('\n');
+        lines.forEach((line, i) => {
+          const m = line.match(EMAIL);
+          if (m) err(p, `line ${i + 1}: looks like an email address (${m[0]}). No personal data in the archive.`);
+        });
+      }
+      if (IMAGE_EXT.test(p)) {
+        const size = fs.statSync(p).size;
+        if (size > LIMITS.imageBytes) err(p, `image is ${(size / 1048576).toFixed(1)} MB; the limit is ${LIMITS.imageBytes / 1048576} MB. Resize it.`);
+      }
+      const size = fs.statSync(p).size;
+      if (size > LIMITS.repoFileBytes) err(p, `${(size / 1048576).toFixed(0)} MB is over the 20 MB repo limit. Store it as a release asset (SPEC §6).`);
+    }
+  }
+  return { errors, warnings };
+}
+
+function dupes(list) {
+  const seen = new Set();
+  const out = new Set();
+  for (const x of list) (seen.has(x) ? out : seen).add(x);
+  return [...out];
+}
+
+function validateMachine(b, m, { check, err, warn, checkFiles, machineIndex }) {
+  const d = m.data;
+  check('machine', d, m.file);
+  if (d.id !== m.id) err(m.file, `id "${d.id}" must match the folder name "${m.id}"`);
+  if (d.brand !== b.id) err(m.file, `brand "${d.brand}" must match the brand folder "${b.id}"`);
+  const sourceIds = (d.sources || []).map((s) => s.id);
+  dupes(sourceIds).forEach((x) => err(m.file, `duplicate source id "${x}"`));
+  const sources = new Set(sourceIds);
+  for (const ref of factRefs({ ...d, sources: undefined })) if (!sources.has(ref)) err(m.file, `unknown source "${ref}"`);
+  for (const k of ['predecessor', 'successor']) if (d[k] && !machineIndex.has(`${b.id}/${d[k]}`)) err(m.file, `${k} "${d[k]}" has no machine folder in ${b.id}`);
+  if (d.drawing && !fs.existsSync(path.join(m.dir, d.drawing))) err(m.file, `drawing ${d.drawing} does not exist`);
+  if (d.model?.file && !fs.existsSync(path.join(m.dir, d.model.file))) err(m.file, `model ${d.model.file} does not exist`);
+
+  // Files
+  const fileIds = new Set();
+  const listedPaths = new Set();
+  if (m.files) {
+    check('files', m.files.data, m.files.file);
+    const list = m.files.data.files || [];
+    dupes(list.map((f) => f.id)).forEach((x) => err(m.files.file, `duplicate file id "${x}"`));
+    for (const f of list) {
+      fileIds.add(f.id);
+      for (const s of f.storage || []) {
+        if (s.type !== 'repo') continue;
+        const p = path.join(m.dir, s.path);
+        listedPaths.add(path.normalize(p));
+        if (!fs.existsSync(p)) {
+          err(m.files.file, `file "${f.id}": ${s.path} does not exist`);
+          continue;
+        }
+        if (!checkFiles) continue;
+        const size = fs.statSync(p).size;
+        if (f.size !== undefined && f.size !== size) err(m.files.file, `file "${f.id}": size is ${size}, files.yaml says ${f.size}`);
+        if (f.sha256) {
+          const sum = sha256File(p);
+          if (sum !== f.sha256) err(m.files.file, `file "${f.id}": sha256 is ${sum}, files.yaml says ${f.sha256}`);
+        } else err(m.files.file, `file "${f.id}" is stored in the repo but has no sha256`);
+      }
+      if (f.status === 'archived' && !(f.storage || []).some((s) => s.type !== 'origin')) err(m.files.file, `file "${f.id}" is "archived" but has no copy of ours (repo, release, ia or git-mirror)`);
+    }
+  }
+  const filesDir = path.join(m.dir, 'files');
+  if (fs.existsSync(filesDir)) {
+    for (const p of walk(filesDir)) if (!listedPaths.has(path.normalize(p))) err(p, 'this file is not listed in files.yaml (every archived file needs its licence and checksum)');
+  }
+  if (d.firmware) for (const fw of Object.values(d.firmware)) if (fw.rollback_file && !fileIds.has(fw.rollback_file)) err(m.file, `rollback_file "${fw.rollback_file}" is not in files.yaml`);
+
+  // Units
+  const unitIds = new Set();
+  for (const u of m.units) {
+    check('unit', u.data, u.file);
+    if (`${u.data.id}.yaml` !== path.basename(u.file) && `${u.data.id}.yml` !== path.basename(u.file)) err(u.file, `id "${u.data.id}" must match the file name`);
+    unitIds.add(u.data.id);
+  }
+  // Mods
+  for (const mod of m.mods) {
+    check('mod', mod.data, mod.file);
+    if (`${mod.data.id}.yaml` !== path.basename(mod.file) && `${mod.data.id}.yml` !== path.basename(mod.file)) err(mod.file, `id "${mod.data.id}" must match the file name`);
+    for (const f of mod.data.files || []) if (!fileIds.has(f)) err(mod.file, `file "${f}" is not in files.yaml`);
+    for (const t of mod.data.tested_on || []) if (!unitIds.has(t)) err(mod.file, `tested_on "${t}" is not a unit of this machine`);
+  }
+  // Photos
+  if (m.photos) {
+    check('photos', m.photos.data, m.photos.file);
+    for (const ph of m.photos.data.photos || []) {
+      if (!fs.existsSync(path.join(m.dir, 'photos', ph.file))) err(m.photos.file, `photo ${ph.file} does not exist`);
+      if (ph.source && !sources.has(ph.source)) err(m.photos.file, `unknown source "${ph.source}"`);
+    }
+  }
+  const unsourced = countFacts(d).needs;
+  if (unsourced) warn(m.file, `${unsourced} fact(s) need a source`);
+}
+
+export function countFacts(d) {
+  let total = 0;
+  let needs = 0;
+  const visit = (group) => {
+    for (const f of Object.values(group || {})) {
+      if (!f || typeof f !== 'object' || !('confidence' in f)) continue;
+      total++;
+      if (f.confidence === 'needs-source') needs++;
+    }
+  };
+  visit(d.specs);
+  visit(d.electronics);
+  visit({ released: d.released, price: d.price, discontinued: d.discontinued });
+  return { total, needs, sourced: total - needs };
+}
+
+// CLI
+if (import.meta.url === `file://${process.argv[1]}`) {
+  let result;
+  try {
+    result = validate();
+  } catch (e) {
+    console.error(`${e.file ? rel(e.file) + ': ' : ''}${e.message}`);
+    process.exit(1);
+  }
+  const gh = !!process.env.GITHUB_ACTIONS;
+  for (const w of result.warnings) console.log(gh ? `::warning file=${w.file}::${w.msg}` : `warning  ${w.file}: ${w.msg}`);
+  for (const e of result.errors) console.log(gh ? `::error file=${e.file}::${e.msg}` : `error    ${e.file}: ${e.msg}`);
+  const brands = loadAll();
+  const machines = brands.reduce((n, b) => n + b.machines.length, 0);
+  console.log(`\n${result.errors.length} error(s), ${result.warnings.length} warning(s) in ${brands.length} brand(s), ${machines} machine(s).`);
+  process.exit(result.errors.length ? 1 : 0);
+}

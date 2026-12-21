@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printerdex.org/schema/brand.schema.json",
+  "title": "Brand (brands/<brand>/brand.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "status", "summary", "accent"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/slug" },
+    "name": { "type": "string" },
+    "aliases": { "type": "array", "items": { "type": "string" } },
+    "summary": { "type": "string", "maxLength": 320, "description": "One or two sentences for cards and the brand hero." },
+    "accent": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "The brand's accent colour on its pages (light theme)." },
+    "accent_dark": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "kind": { "enum": ["company", "open-design", "maker", "community"], "default": "company" },
+    "status": { "enum": ["active", "closed", "acquired", "dormant", "community"] },
+    "country": { "$ref": "common.schema.json#/$defs/fact" },
+    "city": { "$ref": "common.schema.json#/$defs/fact" },
+    "founded": { "$ref": "common.schema.json#/$defs/fact" },
+    "closed": { "$ref": "common.schema.json#/$defs/fact" },
+    "founders": { "$ref": "common.schema.json#/$defs/fact" },
+    "successor": { "$ref": "common.schema.json#/$defs/fact" },
+    "logo": { "type": "string", "description": "Path to a logo file inside the brand folder." },
+    "story": { "type": "string", "description": "Markdown." },
+    "links": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/link" } },
+    "community_repos": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/link" } },
+    "family": {
+      "description": "Every model the brand made, in order. A model with a page names its machine id.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "machine": { "$ref": "common.schema.json#/$defs/slug" },
+          "years": { "type": "string", "pattern": "^[0-9]{4}(–[0-9]{4})?$" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "mirror": {
+      "description": "A whole-site mirror kept for this brand (bytes live outside the repo, see mirrors/).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "manifest"],
+      "properties": {
+        "status": { "enum": ["planned", "running", "complete", "partial"] },
+        "manifest": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "maintainers": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/credit" } },
+    "sources": { "$ref": "common.schema.json#/$defs/sources" }
+  }
+}

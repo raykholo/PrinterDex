@@ -1,0 +1,71 @@
+id: printrbot
+name: Printrbot
+summary: >-
+  Low-cost, open-source printers from Brook Drumm's shop in Lincoln, California, from a 2011 Kickstarter
+  to the company's closure in July 2018. The machines went from laser-cut wood to folded steel and aluminium.
+accent: "#d7261e"
+accent_dark: "#ff5a4e"
+kind: company
+status: closed
+country: { value: United States, confidence: sourced, sources: [make-closes] }
+city: { value: "Lincoln, California", confidence: sourced, sources: [make-closes, hackaday-farewell] }
+founded:
+  value: 2011
+  confidence: needs-source
+  note: The Kickstarter campaign that started the company ran in late 2011. A link to the campaign page is wanted.
+closed:
+  value: 2018-07-18
+  display: 18 July 2018
+  confidence: sourced
+  sources: [make-closes, techcrunch-closes]
+  note: The notice on printrbot.com cited low sales. Some outlets dated it 19 July.
+founders: { value: Brook Drumm, confidence: sourced, sources: [make-closes] }
+successor:
+  value: Printrbot, LLC (2020)
+  confidence: needs-source
+  note: Reports say Brook Drumm revived the name in 2020. Not yet sourced here.
+story: |
+  Printrbot started in 2011 when Brook Drumm launched a Kickstarter for a cheap, easy printer kit built from
+  laser-cut plywood. The company iterated fast and in the open: the Jr, LC and Plus in wood, then the Simple,
+  the folded-steel **Simple Metal**, the **Play**, and finally the aluminium **Simple** redesign with the
+  32-bit Printrboard G2 and the Printrhub touchscreen.
+
+  Printrbot closed on 18 July 2018. Its website said only that low sales had led to hard decisions. The
+  company's cloud service went with it, which is why a stock Simple Pro can't receive a job today without a
+  replacement. Its GitHub organisation, board files and firmware stayed up, and the community kept them alive.
+links:
+  - { title: printrbot.com, url: "https://printrbot.com", kind: official }
+  - { title: Printrbot on GitHub, url: "https://github.com/Printrbot", kind: repo }
+  - { title: Printrbot talk forum (archive), url: "https://web.archive.org/web/2018/http://printrbottalk.com/", kind: forum, alive: false }
+community_repos:
+  - { title: "abdrumm/printrbot-docs: stock firmware and board docs", url: "https://github.com/abdrumm/printrbot-docs", kind: repo }
+  - { title: "Printrbot/PrintrboardG2: G2 board files and Klipper config", url: "https://github.com/Printrbot/PrintrboardG2", kind: repo }
+  - { title: "Printrbot/Printrhub: touchscreen firmware (archived)", url: "https://github.com/Printrbot/Printrhub", kind: repo }
+  - { title: "Printrbot/firmware-updater: stock Marlin images", url: "https://github.com/Printrbot/firmware-updater", kind: repo }
+family:
+  - { name: Printrbot (original) }
+  - { name: Jr }
+  - { name: LC }
+  - { name: Plus }
+  - { name: Simple }
+  - { name: Simple Metal }
+  - { name: Play }
+  - { name: Simple 2016 }
+  - { name: Simple Pro, machine: simple-pro }
+maintainers: [ray]
+sources:
+  - id: make-closes
+    title: "Make: Printrbot closes"
+    url: "https://makezine.com/2018/07/18/printrbot-closes/"
+    kind: review
+    date: 2018-07-18
+  - id: techcrunch-closes
+    title: "TechCrunch: Printrbot has shut down"
+    url: "https://techcrunch.com/2018/07/19/printrbot-has-shut-down/"
+    kind: review
+    date: 2018-07-19
+  - id: hackaday-farewell
+    title: "Hackaday: A farewell to Printrbot"
+    url: "https://hackaday.com/2018/07/19/a-farewell-to-printrbot/"
+    kind: review
+    date: 2018-07-19

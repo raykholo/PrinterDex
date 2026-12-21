@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printerdex.org/schema/photos.schema.json",
+  "title": "Photos of a machine (brands/<brand>/<machine>/photos/photos.yaml)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["photos"],
+  "properties": {
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "caption", "licence"],
+        "properties": {
+          "file": { "type": "string" },
+          "caption": { "type": "string" },
+          "alt": { "type": "string" },
+          "licence": { "type": "string" },
+          "credit": { "$ref": "common.schema.json#/$defs/credit" },
+          "stock": { "type": "boolean", "default": true, "description": "false for a photo of a modded unit; those show only in Mods." },
+          "source": { "$ref": "common.schema.json#/$defs/slug" }
+        }
+      }
+    }
+  }
+}

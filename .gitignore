@@ -1,0 +1,6 @@
+node_modules/
+site/dist/
+site/.astro/
+.cache/
+*.log
+.DS_Store

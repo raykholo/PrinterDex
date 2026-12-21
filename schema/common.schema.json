@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printerdex.org/schema/common.schema.json",
+  "title": "Shared definitions",
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "date": {
+      "description": "A full date, a year-month (quoted strings), or a bare year.",
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"
+        },
+        {
+          "type": "integer",
+          "minimum": 1900,
+          "maximum": 2100
+        }
+      ]
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https?://"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "confidence": {
+      "description": "measured: read from a real unit. sourced: a cited source says so. disputed: sources disagree, every value is listed. needs-source: help wanted.",
+      "enum": [
+        "measured",
+        "sourced",
+        "disputed",
+        "needs-source"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        },
+        "archived_url": {
+          "$ref": "#/$defs/url"
+        },
+        "kind": {
+          "enum": [
+            "manufacturer",
+            "review",
+            "listing",
+            "measured",
+            "community",
+            "archive",
+            "source-code"
+          ]
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/slug"
+      },
+      "uniqueItems": true
+    },
+    "fact": {
+      "description": "One fact with its confidence and the sources behind it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "confidence"
+      ],
+      "properties": {
+        "value": {},
+        "display": {
+          "type": "string",
+          "description": "How the value reads on the page, when the raw value is structured."
+        },
+        "unit": {
+          "type": "string"
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        },
+        "sources": {
+          "$ref": "#/$defs/sourceRefs"
+        },
+        "values": {
+          "description": "Competing values of a disputed fact, each with its own sources.",
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value",
+              "sources"
+            ],
+            "properties": {
+              "value": {},
+              "display": {
+                "type": "string"
+              },
+              "sources": {
+                "$ref": "#/$defs/sourceRefs"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "confidence": {
+                "const": "disputed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "values"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "confidence": {
+                "enum": [
+                  "measured",
+                  "sourced"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "sources"
+            ],
+            "properties": {
+              "sources": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "confidence": {
+                "not": {
+                  "const": "disputed"
+                }
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "values"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "link": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "url"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "$ref": "#/$defs/url"
+        },
+        "kind": {
+          "enum": [
+            "official",
+            "docs",
+            "community",
+            "repo",
+            "archive",
+            "store",
+            "forum"
+          ]
+        },
+        "alive": {
+          "type": "boolean",
+          "description": "false when the site is gone; then archived_url should be set."
+        },
+        "archived_url": {
+          "$ref": "#/$defs/url"
+        }
+      }
+    },
+    "credit": {
+      "description": "A handle or name the person opted in to. Never an email or address.",
+      "type": "string",
+      "minLength": 1,
+      "not": {
+        "pattern": "@[^\\s]+\\.[a-z]{2,}"
+      }
+    }
+  }
+}

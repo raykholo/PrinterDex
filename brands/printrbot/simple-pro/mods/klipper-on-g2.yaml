@@ -1,0 +1,20 @@
+id: klipper-on-g2
+title: Klipper on the G2
+author: Printrbot (config); ray (port to current Klipper)
+type: firmware
+reversible: true
+reversal: "Erase the SAM3X (1200-baud touch or the ERASE button), then: bossac -U -e -w -v -b G2core170411.bin -R"
+needs_parts: [A Linux host next to the printer (a Raspberry Pi or an old laptop)]
+status: working
+summary: >-
+  Printrbot's own Klipper config for the G2 board. Klipper's MCU firmware runs on the SAM3X8C and keeps the
+  soldered drivers. You get real temperature reporting, probing, bed mesh and SAVE_CONFIG. The touchscreen has
+  nothing to talk to under Klipper. Stock firmware returns with the rollback image.
+steps:
+  - "Build Klipper for SAM3X8C over USB (make menuconfig, then make)."
+  - "Erase the board so it enters SAM-BA (USB 03eb:6124), then bossac -U -e -w -v -b out/klipper.bin -R."
+  - "Install the config and set [mcu] serial to the new /dev/serial/by-id/usb-Klipper_sam3x8c_… path."
+files: [klipper-config-printrbot, g2core-170411]
+links:
+  - { title: "Klipper issue #1121: Klipper on the G2", url: "https://github.com/Klipper3d/klipper/issues/1121", kind: forum }
+  - { title: PrintrboardG2 repo, url: "https://github.com/Printrbot/PrintrboardG2", kind: repo }

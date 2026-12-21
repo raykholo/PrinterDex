@@ -1,0 +1,86 @@
+files:
+  - id: g2core-170411
+    name: G2core170411.bin
+    kind: firmware
+    description: "Stock mainboard firmware: the rollback image"
+    status: archived
+    sha256: db6aeb59376561c567edcbf3913accc91410efb773dbfbffc259e36f538a27c7
+    size: 169372
+    licence: GPL-2.0
+    licence_note: g2core is GPLv2, with the BeRTOS exception on its component files.
+    origin_url: "https://github.com/abdrumm/printrbot-docs/blob/4e7e9cc81dadd1a2189fb435bb57de7192b654c6/G2core170411.bin"
+    retrieved: 2026-12-20
+    verified: Same build strings as unit 2 (g2core 100.25-dirty, settings_Printrbot_Simple_1608.h).
+    storage:
+      - { type: repo, path: files/G2core170411.bin }
+      - { type: origin, url: "https://github.com/abdrumm/printrbot-docs" }
+  - id: g2-board-docs
+    name: G2-Board documentation.pdf
+    kind: manual
+    description: Board manual
+    status: archived
+    sha256: 7c8a75d6c949a518b315e20579f290e92edf01a08c569bbc955db11e7c63ef8b
+    size: 525596
+    licence: none stated
+    licence_note: Published openly with the stock firmware in abdrumm/printrbot-docs.
+    origin_url: "https://github.com/abdrumm/printrbot-docs/blob/4e7e9cc81dadd1a2189fb435bb57de7192b654c6/G2-Board%20documentation.pdf"
+    retrieved: 2026-12-20
+    storage:
+      - { type: repo, path: files/G2-Board-documentation.pdf }
+  - id: g2core-dump
+    name: g2core-dump.json
+    kind: config
+    description: Every factory setting, read from a real board
+    status: archived
+    sha256: 8c38b6fb03b9c1d5dd2eea16988f766fedb7c9745cae3548e3c0bc1c00ae54f0
+    size: 13716
+    licence: CC-BY-SA-4.0
+    retrieved: 2026-12-20
+    verified: Captured from unit 2 with queries only (nothing moved).
+    storage:
+      - { type: repo, path: files/g2core-dump.json }
+  - id: klipper-config-printrbot
+    name: printer.cfg (Printrbot's Klipper config)
+    kind: profile
+    description: Printrbot's own Klipper config for the Simple Pro on the G2 board, in 2019-era Klipper syntax
+    status: archived
+    sha256: fbcd181b55e9e31a7812dc54f647acb6884cce67a8f3dadecfb3a4ecc10cdfe6
+    size: 5431
+    licence: none stated
+    licence_note: Published by Printrbot in its PrintrboardG2 repo.
+    origin_url: "https://github.com/Printrbot/PrintrboardG2/tree/f140ca2c38f581d169d94296e030b6e51ef054ed"
+    retrieved: 2026-12-20
+    storage:
+      - { type: repo, path: files/printer.cfg.printrbot-original }
+  - id: printrhub-source
+    name: Printrhub @ c496afa
+    kind: source
+    description: Touchscreen firmware source, MK20 and ESP
+    status: pending
+    commit: c496afa6fa8e854ead3ddd5d55c963f0c0dda66b
+    licence: none stated
+    licence_note: Published by Printrbot; the repository was archived in 2023.
+    origin_url: "https://github.com/Printrbot/Printrhub"
+    storage:
+      - { type: origin, url: "https://github.com/Printrbot/Printrhub" }
+  - id: printrboard-g2-repo
+    name: PrintrboardG2 @ f140ca2
+    kind: hardware
+    description: G2 V3c schematics, Gerbers, DipTrace sources, power board docs, slicer profiles
+    status: pending
+    commit: f140ca2c38f581d169d94296e030b6e51ef054ed
+    licence: none stated
+    licence_note: Published by Printrbot as the board's open hardware files.
+    origin_url: "https://github.com/Printrbot/PrintrboardG2"
+    storage:
+      - { type: origin, url: "https://github.com/Printrbot/PrintrboardG2" }
+  - id: printrbot-docs-repo
+    name: printrbot-docs @ 4e7e9cc
+    kind: docs
+    description: Printrbot firmware table, stock images and board documentation
+    status: pending
+    commit: 4e7e9cc81dadd1a2189fb435bb57de7192b654c6
+    licence: none stated
+    origin_url: "https://github.com/abdrumm/printrbot-docs"
+    storage:
+      - { type: origin, url: "https://github.com/abdrumm/printrbot-docs" }

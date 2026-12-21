@@ -1,0 +1,13 @@
+id: octoprint-plugin
+title: OctoPrint plugin for stock g2core
+author: goofdad
+type: software
+reversible: true
+reversal: Unplug USB. Nothing on the printer changes.
+status: abandoned
+licence: BSD-2-Clause
+summary: >-
+  A community OctoPrint plugin that filters G-code for g2core and handles bed preheat, so a stock board can be
+  driven over USB. Temperatures still aren't reported while heating, and the touchscreen can fight the USB host.
+links:
+  - { title: goofdad/OctoPrint-Printrbot-Simple-Pro, url: "https://github.com/goofdad/OctoPrint-Printrbot-Simple-Pro", kind: repo }

@@ -1,0 +1,24 @@
+{
+  "name": "printerdex",
+  "private": true,
+  "type": "module",
+  "description": "An open, structured archive of 3D printers, stock first.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "node tools/validate.mjs",
+    "dev": "astro dev --root site",
+    "build": "node tools/validate.mjs && astro build --root site && pagefind --site site/dist",
+    "preview": "astro preview --root site",
+    "check-links": "node tools/check-links.mjs site/dist",
+    "new-machine": "node tools/new-machine.mjs",
+    "test": "node --test tools/test/"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "yaml": "^2.9.1"
+  }
+}

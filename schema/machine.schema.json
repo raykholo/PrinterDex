@@ -1,0 +1,390 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://printerdex.org/schema/machine.schema.json",
+  "title": "Machine, as it shipped (brands/<brand>/<machine>/machine.yaml)",
+  "description": "Everything here is stock. Mods never change these fields; they live in mods/*.yaml.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "brand",
+    "name",
+    "summary",
+    "kinematics",
+    "specs",
+    "sources"
+  ],
+  "$defs": {
+    "fact": {
+      "$ref": "common.schema.json#/$defs/fact"
+    },
+    "workflowStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step",
+        "text",
+        "alive"
+      ],
+      "properties": {
+        "step": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "alive": {
+          "type": "boolean",
+          "description": "false when the service or software died with the maker."
+        }
+      }
+    },
+    "firmware": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": [
+            "string",
+            "number"
+          ]
+        },
+        "config": {
+          "type": "string"
+        },
+        "rollback_file": {
+          "$ref": "common.schema.json#/$defs/slug",
+          "description": "A file id in files.yaml that restores this firmware."
+        },
+        "confidence": {
+          "$ref": "common.schema.json#/$defs/confidence"
+        },
+        "sources": {
+          "$ref": "common.schema.json#/$defs/sourceRefs"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "brand": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "name": {
+      "type": "string"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 600,
+      "description": "The lede: what it is and why it matters, stock."
+    },
+    "tagline": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "variants": {
+      "description": "Factory options of the same machine (kit/assembled, extended bed). Variants are stock, not mods.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "differences"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/slug"
+          },
+          "name": {
+            "type": "string"
+          },
+          "differences": {
+            "type": "string"
+          },
+          "sources": {
+            "$ref": "common.schema.json#/$defs/sourceRefs"
+          }
+        }
+      }
+    },
+    "released": {
+      "$ref": "#/$defs/fact"
+    },
+    "discontinued": {
+      "$ref": "#/$defs/fact"
+    },
+    "price": {
+      "$ref": "#/$defs/fact"
+    },
+    "predecessor": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "successor": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "successor_note": {
+      "type": "string"
+    },
+    "kinematics": {
+      "enum": [
+        "cartesian-bed-y",
+        "cartesian-bed-z",
+        "corexy",
+        "hbot",
+        "delta",
+        "polar",
+        "scara",
+        "belt",
+        "other"
+      ]
+    },
+    "frame": {
+      "type": "string"
+    },
+    "key_facts": {
+      "description": "Up to three big numbers for the hero.",
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "label"
+        ],
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "open_hardware": {
+          "enum": [
+            "full",
+            "board",
+            "partial",
+            "none",
+            "unknown"
+          ]
+        },
+        "open_hardware_note": {
+          "type": "string"
+        },
+        "cloud_dead": {
+          "type": "boolean"
+        },
+        "cloud_note": {
+          "type": "string"
+        },
+        "maker_closed": {
+          "type": "string",
+          "description": "Badge text, e.g. 'Maker closed July 2018'."
+        }
+      }
+    },
+    "specs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "build_volume": {
+          "$ref": "#/$defs/fact",
+          "description": "value: {x, y, z} in mm"
+        },
+        "bed": {
+          "$ref": "#/$defs/fact"
+        },
+        "bed_levelling": {
+          "$ref": "#/$defs/fact"
+        },
+        "nozzle": {
+          "$ref": "#/$defs/fact",
+          "description": "value: diameter in mm"
+        },
+        "filament": {
+          "$ref": "#/$defs/fact",
+          "description": "value: diameter in mm"
+        },
+        "extruder": {
+          "$ref": "#/$defs/fact"
+        },
+        "hotend": {
+          "$ref": "#/$defs/fact"
+        },
+        "max_hotend_temp": {
+          "$ref": "#/$defs/fact"
+        },
+        "max_bed_temp": {
+          "$ref": "#/$defs/fact"
+        },
+        "homing": {
+          "$ref": "#/$defs/fact"
+        },
+        "max_speed": {
+          "$ref": "#/$defs/fact"
+        },
+        "layer_height": {
+          "$ref": "#/$defs/fact"
+        },
+        "weight": {
+          "$ref": "#/$defs/fact"
+        },
+        "footprint": {
+          "$ref": "#/$defs/fact"
+        },
+        "connectivity": {
+          "$ref": "#/$defs/fact"
+        }
+      }
+    },
+    "electronics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mainboard": {
+          "$ref": "#/$defs/fact"
+        },
+        "mcu": {
+          "$ref": "#/$defs/fact"
+        },
+        "drivers": {
+          "$ref": "#/$defs/fact",
+          "description": "value: soldered | stepstick | external"
+        },
+        "display": {
+          "$ref": "#/$defs/fact"
+        },
+        "probe": {
+          "$ref": "#/$defs/fact"
+        },
+        "motion": {
+          "$ref": "#/$defs/fact"
+        },
+        "motor_current": {
+          "$ref": "#/$defs/fact"
+        },
+        "psu": {
+          "$ref": "#/$defs/fact"
+        },
+        "usb": {
+          "$ref": "#/$defs/fact"
+        }
+      }
+    },
+    "electronics_note": {
+      "type": "string"
+    },
+    "firmware": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mainboard": {
+          "$ref": "#/$defs/firmware"
+        },
+        "display": {
+          "$ref": "#/$defs/firmware"
+        }
+      }
+    },
+    "workflow": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/workflowStep"
+      }
+    },
+    "workflow_note": {
+      "type": "string"
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "wanted",
+            "in-progress",
+            "done"
+          ]
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^model/.+\\.sc$"
+        },
+        "note": {
+          "type": "string"
+        },
+        "checklist": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "part",
+              "done"
+            ],
+            "properties": {
+              "part": {
+                "type": "string"
+              },
+              "done": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "credit": {
+          "$ref": "common.schema.json#/$defs/credit"
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "done"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "file"
+        ]
+      }
+    },
+    "drawing": {
+      "type": "string",
+      "pattern": "\\.svg$",
+      "description": "An SVG drawing in the machine folder, shown when no model preview exists."
+    },
+    "sources": {
+      "$ref": "common.schema.json#/$defs/sources"
+    }
+  }
+}

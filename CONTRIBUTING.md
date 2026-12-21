@@ -34,7 +34,8 @@ Start a machine with `npm run new-machine -- <brand> <id> "<Model name>"`. The w
   (kit/assembled, an extended bed the maker sold) are `variants`. Anything else is a mod.
 - **Every fact has a confidence.** `measured` and `sourced` need source ids; `disputed` lists every value with
   its sources; `needs-source` marks help wanted. Never guess. A wrong fact is worse than a missing one.
-- **Dead links:** add `archived_url` (web.archive.org) instead of deleting the source.
+- **Dead links:** add `archived_url` (web.archive.org) instead of deleting the source. Use the capture's full
+  14-digit timestamp; a rough one (`/web/2016/…`) redirects to the nearest capture and the validator rejects it.
 - **Only archive what may be shared:** open hardware and software, or files the maker offered publicly. Anything
   else is listed with `status: link-only`. Every file states its licence.
 - **Big files** (≥ 20 MB) go to a GitHub Release asset with a copy on the Internet Archive, listed in

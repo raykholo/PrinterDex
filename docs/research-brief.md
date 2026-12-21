@@ -21,7 +21,8 @@ your job is data only. Never write HTML.
   `values:` listing each value and its sources. Never invent a value, a URL, a date or a price. A wrong fact
   is worse than a missing one.
 - Good sources: manufacturer pages and manuals (use a `web.archive.org` URL for dead sites, in `url` or
-  `archived_url`), official GitHub repos, Wikipedia (as `kind: community`, and better with the reference it cites),
+  `archived_url`; always the full 14-digit capture timestamp of the copy you read, since a rough one like
+  `/web/2016/` redirects to whichever capture is nearest), official GitHub repos, Wikipedia (as `kind: community`, and better with the reference it cites),
   RepRap wiki, reviews from Make, Hackaday, All3DP, Tom's Hardware, 3D Hubs, Fabbaloo, 3DPrintingIndustry.
 - `build_volume.value` is `{x, y, z}` in mm with a `display` string. `nozzle` and `filament` values are mm numbers.
   `released` / `discontinued` values are a year (number) or a quoted `"YYYY-MM"` / `"YYYY-MM-DD"` string.

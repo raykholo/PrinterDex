@@ -1,8 +1,18 @@
 photos:
-  - file: make-magazine-3d-printer-shootout-9437660331.jpg
-    caption: Printrbot Plus
-    alt: Printrbot Plus with laser-cut wood frame, red heated bed and LCD controller
-    licence: CC BY 2.0
-    licence_url: https://creativecommons.org/licenses/by/2.0
-    credit: John Abella from Outside Philadelphia, USA
-    origin_url: https://commons.wikimedia.org/wiki/File:Make_Magazine_3D_Printer_Shootout_(9437660331).jpg
+- file: make-magazine-3d-printer-shootout-9437660331-cutout.jpg
+  background: plain
+  caption: Printrbot Plus
+  alt: Printrbot Plus with laser-cut wood frame, red heated bed and LCD controller
+  licence: CC BY 2.0
+  licence_url: https://creativecommons.org/licenses/by/2.0
+  credit: John Abella from Outside Philadelphia, USA
+  origin_url: https://commons.wikimedia.org/wiki/File:Make_Magazine_3D_Printer_Shootout_(9437660331).jpg
+  edit: Background removed and cropped by PrinterDex from make-magazine-3d-printer-shootout-9437660331.jpg (rembg birefnet-general).
+- file: make-magazine-3d-printer-shootout-9437660331.jpg
+  background: scene
+  caption: Printrbot Plus
+  alt: Printrbot Plus with laser-cut wood frame, red heated bed and LCD controller
+  licence: CC BY 2.0
+  licence_url: https://creativecommons.org/licenses/by/2.0
+  credit: John Abella from Outside Philadelphia, USA
+  origin_url: https://commons.wikimedia.org/wiki/File:Make_Magazine_3D_Printer_Shootout_(9437660331).jpg

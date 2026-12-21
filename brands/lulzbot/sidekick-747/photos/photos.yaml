@@ -1,5 +1,6 @@
 photos:
   - file: sidekick-747-brochure.jpg
+    background: plain
     caption: LulzBot TAZ SideKick 747
     alt: Yellow-green and black LulzBot TAZ SideKick 747 printer with a grey milk-jug model on the bed
     licence: CC BY-SA 4.0

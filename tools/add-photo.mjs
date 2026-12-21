@@ -3,10 +3,10 @@
 // For Wikimedia Commons use tools/commons-photo.mjs, which reads the licence and author for you.
 //
 //   node tools/add-photo.mjs <machine or brand dir> <url or file> --caption "…" --licence "CC BY-SA 4.0"
-//        --credit "…" [--origin-url <page or file URL>] [--licence-url <url>] [--alt "…"] [--not-stock] [--first]
+//        --credit "…" [--origin-url <page or file URL>] [--licence-url <url>] [--alt "…"] [--plain] [--not-stock] [--first]
 //
 // The copy is resized to at most 1200 px wide, re-encoded as JPEG and stripped of metadata (EXIF, GPS), so it
-// stays small and carries nothing personal. Needs ImageMagick (`magick`).
+// stays small and carries nothing personal. --plain marks a catalog-style shot (only those become card pictures). Needs ImageMagick (`magick`).
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -22,6 +22,7 @@ function args(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--not-stock') out.stock = false;
+    else if (a === '--plain') out.plain = true;
     else if (a === '--first') out.first = true;
     else if (a.startsWith('--')) out[a.slice(2)] = argv[++i];
     else out._.push(a);
@@ -35,7 +36,7 @@ async function main() {
   const a = args(process.argv.slice(2));
   const [dir, src] = a._;
   if (!dir || !src || !a.caption || !a.licence || !a.credit) {
-    console.error('usage: node tools/add-photo.mjs <dir> <url or file> --caption "…" --licence "…" --credit "…" [--origin-url …] [--licence-url …] [--alt "…"] [--not-stock] [--first]');
+    console.error('usage: node tools/add-photo.mjs <dir> <url or file> --caption "…" --licence "…" --credit "…" [--origin-url …] [--licence-url …] [--alt "…"] [--plain] [--not-stock] [--first]');
     process.exit(2);
   }
   if (NOT_FREE.test(a.licence)) throw new Error(`licence "${a.licence}" is not free enough (need CC0, public domain, CC BY or CC BY-SA)`);

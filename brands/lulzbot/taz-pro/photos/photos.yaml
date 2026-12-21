@@ -1,5 +1,6 @@
 photos:
   - file: taz-pro-qsg.jpg
+    background: plain
     caption: LulzBot TAZ Pro
     alt: Black LulzBot TAZ Pro printer with side tower and touchscreen, printing a green cordless drill, with filament spool
       on the right, on a white background

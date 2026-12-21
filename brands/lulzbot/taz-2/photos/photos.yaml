@@ -1,5 +1,6 @@
 photos:
   - file: taz.jpg
+    background: plain
     caption: LulzBot TAZ 2
     alt: LulzBot TAZ 2 on a white background with LCD controller, black filament spool and a printed vase on the bed
     licence: CC BY-SA 4.0

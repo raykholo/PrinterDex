@@ -1,5 +1,6 @@
 photos:
   - file: taz-pro-xt-qsg.jpg
+    background: plain
     caption: LulzBot TAZ Pro XT
     alt: Tall black LulzBot TAZ Pro XT printer with side tower, printing a green spiral vase, filament spool on the right,
       on a white background

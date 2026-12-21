@@ -1,5 +1,6 @@
 photos:
   - file: taz-4-3d-printer-14212758178.jpg
+    background: plain
     caption: LulzBot TAZ 4
     alt: LulzBot TAZ 4 3D printer
     licence: CC BY 2.0

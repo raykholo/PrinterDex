@@ -1,5 +1,6 @@
 photos:
   - file: mini2-straighton-fullres.jpg
+    background: plain
     caption: LulzBot Mini 2
     alt: LulzBot Mini 2 seen straight on against white, with green filament spool on top and an octopus print on the bed
     licence: CC BY-SA 4.0

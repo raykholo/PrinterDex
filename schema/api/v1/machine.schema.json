@@ -230,7 +230,8 @@
           "caption",
           "licence",
           "src",
-          "stock"
+          "stock",
+          "background"
         ]
       }
     },

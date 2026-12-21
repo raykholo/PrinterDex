@@ -1,8 +1,9 @@
 photos:
-  - file: printrbot-jr.jpg
-    caption: Printrbot Jr.
-    alt: Printrbot Jr.
-    licence: CC BY 2.0
-    licence_url: https://creativecommons.org/licenses/by/2.0
-    credit: jabella
-    origin_url: https://commons.wikimedia.org/wiki/File:Printrbot_Jr.jpg
+- file: printrbot-jr.jpg
+  background: scene
+  caption: Printrbot Jr.
+  alt: Printrbot Jr.
+  licence: CC BY 2.0
+  licence_url: https://creativecommons.org/licenses/by/2.0
+  credit: jabella
+  origin_url: https://commons.wikimedia.org/wiki/File:Printrbot_Jr.jpg

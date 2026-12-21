@@ -1,5 +1,6 @@
 photos:
   - file: taz-workhorse-manual.jpg
+    background: plain
     caption: LulzBot TAZ Workhorse
     alt: Black LulzBot TAZ Workhorse printer with side electronics tower, printing a green drill, green filament spool on
       the right, on a white background

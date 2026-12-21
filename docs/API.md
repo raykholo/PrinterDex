@@ -37,7 +37,7 @@ when the export knows the site and repo URLs (it does on Pages).
 ## Pictures
 
 Brand and machine summaries carry `picture`: `{src, alt, caption, licence, licence_url, credit, origin_url}` or
-null. A machine's picture is its first stock photo. A brand's is its own photo, else its `cover` machine's, else the
+null. A machine's picture is its first stock photo with `background: plain` (a catalog-style shot or a cut-out; photos have `background` plain|scene and, when edited, `edit`). A brand's is its own photo, else its `cover` machine's, else the
 first machine in family order that has one. Family and series entries carry the model's `picture` and `thumbnail`
 (the page's model render, photo or drawing). Anything that shows a picture must show its credit and licence.
 

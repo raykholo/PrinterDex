@@ -1,5 +1,6 @@
 photos:
   - file: makerbot-replicator-2-3d-printer-8544475035.jpg
+    background: plain
     caption: MakerBot Replicator 2
     alt: MakerBot Replicator 2 3D printer
     licence: CC BY 2.0

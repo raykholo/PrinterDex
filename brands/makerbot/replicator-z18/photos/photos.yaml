@@ -1,5 +1,6 @@
 photos:
   - file: makerbot-repl-z18-front-6143x3456-14978008304.jpg
+    background: plain
     caption: MakerBot Replicator Z18
     alt: Front view of a MakerBot Replicator Z18
     licence: CC BY 2.0

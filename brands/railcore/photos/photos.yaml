@@ -1,5 +1,6 @@
 photos:
   - file: railcore-ii-300zl.jpg
+    background: plain
     caption: RailCore II 300ZL (render from the project)
     alt: A RailCore II 300ZL 3D printer
     licence: CC BY-SA 4.0

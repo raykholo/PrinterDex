@@ -58,10 +58,14 @@ Data: CC BY-SA 4.0 (`LICENSE-DATA.md`). Code: MIT (`LICENSE`). Each archived fil
 ## Photos
 
 Photos must be free to reuse: CC0, public domain, CC BY or CC BY-SA (never NC or ND), and show the stock machine.
+Cards only use catalog-style shots: the whole machine on a white, light or seamless background (`--plain`).
+Anything else (a room, a bench, an event) still shows on the machine page. A good scene photo can become a card
+picture with `python3 tools/cutout-photo.py brands/<brand>/<machine> <photo file>` (needs `pip install "rembg[cpu]"`):
+it cuts the machine out onto white, keeps the licence and credit, and records the edit. Check the result by eye.
 
 ```
-node tools/commons-photo.mjs brands/<brand>/<machine> "File:<Commons file>.jpg" --caption "<Brand Model>" --alt "<what's visible>"
-node tools/add-photo.mjs brands/<brand>/<machine> <url or file> --caption "…" --licence "CC BY-SA 4.0" --credit "…" --origin-url <page>
+node tools/commons-photo.mjs brands/<brand>/<machine> "File:<Commons file>.jpg" [--plain] --caption "<Brand Model>" --alt "<what's visible>"
+node tools/add-photo.mjs brands/<brand>/<machine> <url or file> [--plain] --caption "…" --licence "CC BY-SA 4.0" --credit "…" --origin-url <page>
 ```
 
 Both resize the photo, record its licence, author and source, and add it to `photos.yaml`. `add-photo` also strips

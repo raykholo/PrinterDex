@@ -1,5 +1,6 @@
 photos:
   - file: taz-pro-s-qsg.jpg
+    background: plain
     caption: LulzBot TAZ Pro S
     alt: Black LulzBot TAZ Pro S printer with side tower and touchscreen, bed forward, filament spool mounted on the right,
       on a white background

@@ -16,9 +16,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .btn{display:inline-block;padding:8px 14px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
 code{overflow-wrap:anywhere;font-size:13px}
 .card{display:flex;flex-direction:column;gap:2px}.card .pic{margin:-12px -12px 10px;border-radius:11px 11px 0 0}
-.pic{aspect-ratio:4/3;background:var(--soft);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pic{aspect-ratio:4/3;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .pic img{width:100%;height:100%;object-fit:contain;display:block}
-.pic.none{color:var(--accent);opacity:.55;font-weight:800;font-size:34px;letter-spacing:.04em}
+.pic.none{background:var(--soft);color:var(--accent);opacity:.55;font-weight:800;font-size:34px;letter-spacing:.04em}
 .card.wanted{opacity:.75;border-style:dashed}
 .series h3{font-size:20px;margin:1.2em 0 .2em;padding-bottom:4px;border-bottom:2px solid var(--accent)}.series h4{margin:.9em 0 .4em;font-size:16px}
 .hero .pic{max-width:560px;border-radius:12px;margin:8px 0}

@@ -1,5 +1,6 @@
 photos:
   - file: printrbot-simple-metal-personal-3d-printer-14164937223.jpg
+    background: plain
     caption: Printrbot Simple Metal
     alt: A Printrbot Simple Metal 3D printer
     licence: CC BY 2.0

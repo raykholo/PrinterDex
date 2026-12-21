@@ -1,8 +1,18 @@
 photos:
-  - file: makerbot-glamour-shot-flickr-bre-pettis.jpg
-    caption: MakerBot Cupcake CNC
-    alt: MakerBot Cupcake CNC
-    licence: CC BY 2.0
-    licence_url: https://creativecommons.org/licenses/by/2.0
-    credit: Bre Pettis from NYC
-    origin_url: https://commons.wikimedia.org/wiki/File:MakerBot_Glamour_Shot_-_Flickr_-_bre_pettis.jpg
+- file: makerbot-glamour-shot-flickr-bre-pettis-cutout.jpg
+  background: plain
+  caption: MakerBot Cupcake CNC
+  alt: MakerBot Cupcake CNC
+  licence: CC BY 2.0
+  licence_url: https://creativecommons.org/licenses/by/2.0
+  credit: Bre Pettis from NYC
+  origin_url: https://commons.wikimedia.org/wiki/File:MakerBot_Glamour_Shot_-_Flickr_-_bre_pettis.jpg
+  edit: Background removed and cropped by PrinterDex from makerbot-glamour-shot-flickr-bre-pettis.jpg (rembg birefnet-general).
+- file: makerbot-glamour-shot-flickr-bre-pettis.jpg
+  background: scene
+  caption: MakerBot Cupcake CNC
+  alt: MakerBot Cupcake CNC
+  licence: CC BY 2.0
+  licence_url: https://creativecommons.org/licenses/by/2.0
+  credit: Bre Pettis from NYC
+  origin_url: https://commons.wikimedia.org/wiki/File:MakerBot_Glamour_Shot_-_Flickr_-_bre_pettis.jpg

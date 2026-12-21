@@ -43,7 +43,7 @@ export function buildApi({ brands = loadAll(), siteUrl = env('PRINTERDEX_SITE_UR
 
   // A card picture: the photo and everything needed to credit it.
   const picture = (ph) => (ph ? { src: ph.src, alt: ph.alt || ph.caption, caption: ph.caption, licence: ph.licence, licence_url: ph.licence_url || null, credit: ph.credit || null, origin_url: ph.origin_url || null } : null);
-  const photoList = (photosDoc, dir) => (photosDoc?.data.photos || []).map((ph) => ({ ...ph, src: addAsset(path.join(dir, 'photos', ph.file)), stock: ph.stock !== false }));
+  const photoList = (photosDoc, dir) => (photosDoc?.data.photos || []).map((ph) => ({ ...ph, src: addAsset(path.join(dir, 'photos', ph.file)), stock: ph.stock !== false, background: ph.background || 'scene' }));
 
   const out = { files: new Map() };
   const put = (p, data) => out.files.set(p, data);
@@ -118,8 +118,8 @@ export function buildApi({ brands = loadAll(), siteUrl = env('PRINTERDEX_SITE_UR
         flags: md.flags || {},
         model_status: model.status,
         drawing,
-        picture: picture(photos.find((p) => p.stock)),
-        thumbnail: model.preview || photos.find((p) => p.stock)?.src || drawing,
+        picture: picture(photos.find((p) => p.stock && p.background === 'plain')),
+        thumbnail: model.preview || photos.find((p) => p.stock && p.background === 'plain')?.src || drawing,
         health,
         url: `machines/${key}.json`,
         added: history ? (gitFolderHistory(m.dir).at(-1)?.date ?? null) : null,
@@ -181,7 +181,7 @@ export function buildApi({ brands = loadAll(), siteUrl = env('PRINTERDEX_SITE_UR
       family_count: (bd.family || []).length,
       years: years.length ? [Math.min(...years), Math.max(...years)] : null,
       logo: bd.logo ? addAsset(path.join(b.dir, bd.logo)) : null,
-      picture: picture(brandPhotos.find((p) => p.stock)) || coverMachine?.picture || null,
+      picture: picture(brandPhotos.find((p) => p.stock && p.background === 'plain')) || coverMachine?.picture || null,
       url: `brands/${b.id}.json`,
     };
     brandSummaries.push(bsum);

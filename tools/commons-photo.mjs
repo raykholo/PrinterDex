@@ -2,10 +2,11 @@
 // Adds a Wikimedia Commons photo to a machine or brand, with its licence, author and source page.
 //
 //   node tools/commons-photo.mjs <machine or brand dir> "File:Some photo.jpg" --caption "…" [--alt "…"]
-//        [--not-stock] [--width 1200] [--first]
+//        [--plain] [--not-stock] [--width 1200] [--first]
 //
 // It downloads a resized copy (JPEG, ≤ 1.5 MB) into <dir>/photos/ and adds an entry to <dir>/photos/photos.yaml.
 // Only free licences are accepted (CC0, public domain, CC BY, CC BY-SA); NC and ND licences are refused.
+// --plain marks a catalog-style shot (white, light or seamless background); only those become card pictures.
 // --first puts the photo first, which makes it the card picture.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,6 +21,7 @@ function args(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--not-stock') out.stock = false;
+    else if (a === '--plain') out.plain = true;
     else if (a === '--first') out.first = true;
     else if (a.startsWith('--')) out[a.slice(2)] = argv[++i];
     else out._.push(a);
@@ -57,7 +59,7 @@ async function main() {
   const a = args(process.argv.slice(2));
   const [dir, title] = a._;
   if (!dir || !title || !a.caption) {
-    console.error('usage: node tools/commons-photo.mjs <dir> "File:…" --caption "…" [--alt "…"] [--not-stock] [--width 1200] [--first]');
+    console.error('usage: node tools/commons-photo.mjs <dir> "File:…" --caption "…" [--alt "…"] [--plain] [--not-stock] [--width 1200] [--first]');
     process.exit(2);
   }
   let width = Number(a.width || 1200);
@@ -82,6 +84,7 @@ async function main() {
   doc.photos = doc.photos.filter((p) => p.file !== file);
   const entry = {
     file,
+    background: a.plain ? 'plain' : 'scene',
     caption: a.caption,
     alt: a.alt || a.caption,
     licence: info.licence,

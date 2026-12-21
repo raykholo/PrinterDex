@@ -1,5 +1,14 @@
 photos:
+  - file: makerbot-thing-o-matic-assembled-printing-blue-rabbit.jpg
+    background: plain
+    caption: MakerBot Thing-O-Matic
+    alt: MakerBot Thing-O-Matic with a plywood frame printing a blue Stanford bunny, on a white background
+    licence: CC BY 2.0
+    licence_url: https://creativecommons.org/licenses/by/2.0
+    credit: Makerbot Industries
+    origin_url: https://commons.wikimedia.org/wiki/File:Makerbot_Thing-O-Matic_Assembled_Printing_Blue_Rabbit.jpg
   - file: thing-o-matic-3d-printer-v-a-museum.jpg
+    background: scene
     caption: MakerBot Thing-O-Matic
     alt: MakerBot Thing-O-Matic 3D printer on display
     licence: CC0

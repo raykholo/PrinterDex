@@ -1,8 +1,18 @@
 photos:
-  - file: printrbot.jpg
-    caption: Printrbot (original)
-    alt: Original Printrbot
-    licence: CC BY 2.0
-    licence_url: https://creativecommons.org/licenses/by/2.0
-    credit: Gordon Wrigley
-    origin_url: https://commons.wikimedia.org/wiki/File:Printrbot.jpg
+- file: printrbot-cutout.jpg
+  background: plain
+  caption: Printrbot (original)
+  alt: Original Printrbot
+  licence: CC BY 2.0
+  licence_url: https://creativecommons.org/licenses/by/2.0
+  credit: Gordon Wrigley
+  origin_url: https://commons.wikimedia.org/wiki/File:Printrbot.jpg
+  edit: Background removed and cropped by PrinterDex from printrbot.jpg (rembg birefnet-general).
+- file: printrbot.jpg
+  background: scene
+  caption: Printrbot (original)
+  alt: Original Printrbot
+  licence: CC BY 2.0
+  licence_url: https://creativecommons.org/licenses/by/2.0
+  credit: Gordon Wrigley
+  origin_url: https://commons.wikimedia.org/wiki/File:Printrbot.jpg

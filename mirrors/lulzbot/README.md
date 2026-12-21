@@ -65,25 +65,34 @@ The thread's posters mention private backups; no public complete mirror was foun
 
 ## Plan
 
-1. Take a full directory listing of each server first (paths and sizes, no bytes) into the manifests, status `listed`.
-2. Fetch files with a resumable client at a low request rate, `download` first, then `devel`. Skip nothing; large
-   binary folders are fetched last.
-3. Hash each file with SHA-256 as it lands, set `retrieved` to that day's date and status to `ok`.
-4. Re-run the listing monthly and diff it against the manifest.
-5. Bytes live on our storage and the Internet Archive; only the manifests live in this repo.
+1. **List** each server (paths and index sizes, no bytes) into its manifest, status `listed`. This needs no storage
+   and can run now; it turns "about 330 GB" into an exact number:
+   `node tools/list-remote.mjs https://download.lulzbot.com/ mirrors/lulzbot/manifest-download.lulzbot.com.tsv`
+   (one request a second, resumable). A test run on `AO-101/` alone found 885 files, about 1.4 GB.
+2. **Fetch** once Ray picks the storage: `MIRROR_ROOT=<storage> tools/mirror.sh lulzbot-download
+   https://download.lulzbot.com/ lulzbot`, then the same for `devel.lulzbot.com`. Polite (2 MB/s, 1 s between
+   requests), resumable, never deletes. At 2 MB/s, 330 GB takes about 46 hours.
+3. **Hash**: `mirror.sh` ends with `tools/manifest.mjs`, which fills in `sha256` and `retrieved` and sets `ok`.
+   Many folders also carry LulzBot's own `SHA1SUM` files; those get checked against the bytes too.
+4. **Re-run** the listing and the mirror monthly; the manifest diff shows what changed upstream.
+5. **Internet Archive:** one item per top-level folder, URLs recorded here. Bytes live on our storage and IA; only
+   the manifests live in this repo.
 
 ## Manifest format
 
-One tab-separated file per server: `mirrors/lulzbot/manifest-download.tsv` and
-`mirrors/lulzbot/manifest-devel.tsv`. UTF-8, LF line endings, one line per file, a header line, sorted by `path`.
+One tab-separated file per server: `mirrors/lulzbot/manifest-download.lulzbot.com.tsv` and
+`mirrors/lulzbot/manifest-devel.lulzbot.com.tsv`. UTF-8, LF line endings, a header line, one line per file,
+sorted by `path`. Written by `tools/list-remote.mjs` and `tools/manifest.mjs`.
 
 | Column | Meaning |
 |---|---|
-| `path` | Path from the server root with no leading slash, as the server serves it, percent-decoded |
-| `size` | Size in bytes (integer) |
+| `path` | Path from the server root with no leading slash, percent-decoded |
+| `size` | Size in bytes. From the index page while `listed` (rounded, e.g. "232K"), exact once fetched |
 | `sha256` | Lowercase hex SHA-256 of the bytes, empty until fetched |
 | `retrieved` | ISO date (`YYYY-MM-DD`) the bytes were fetched, empty until fetched |
-| `status` | One of `listed`, `ok`, `changed`, `missing`, `failed` |
+| `status` | `listed`, `ok`, `changed`, `missing` or `removed` |
+| `mtime` | The local copy's modification time (Unix seconds), so re-runs hash only new or changed files |
 
-Status meanings: `listed` is seen but not fetched; `ok` is fetched and hashed; `changed` is the server now differs
-from the hashed copy; `missing` is gone from the server (the fetched copy is kept); `failed` is fetch failed, retry.
+Status meanings: `listed` is seen in a listing but not fetched; `ok` is fetched and hashed; `changed` is a fetched
+file whose bytes differ from our earlier copy; `missing` is gone from the server (our copy is kept); `removed` is
+taken down on request (see `TAKEDOWN.md`; the row and its sha256 stay).

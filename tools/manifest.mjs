@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Builds or updates a mirror manifest: one TSV line per file with path, size, sha256, retrieved, status.
+// Builds or updates a mirror manifest: one TSV line per file with path, size, sha256, retrieved, status, mtime.
+// Statuses: listed (seen in a listing, not fetched), ok, changed (differs from our earlier copy), missing, removed.
 // Resumable: a file whose size and mtime haven't changed since the last run keeps its line, so re-running
 // on a 300 GB tree only hashes what's new. Files that vanished are kept, marked "missing".
 //   node tools/manifest.mjs MIRROR_DIR mirrors/<name>/manifest-<server>.tsv
@@ -51,10 +52,13 @@ for (const abs of walk(dir)) {
   const sha256 = await hashFile(abs);
   hashed++;
   bytes += st.size;
-  rows.set(p, { size: st.size, sha256, retrieved: prev?.sha256 === sha256 ? prev.retrieved : today, status: 'ok', mtime });
+  // "changed": we held a different copy before, so upstream replaced the file.
+  const status = prev?.sha256 && prev.sha256 !== sha256 ? 'changed' : 'ok';
+  rows.set(p, { size: st.size, sha256, retrieved: prev?.sha256 === sha256 ? prev.retrieved : today, status, mtime });
   if (hashed % 500 === 0) console.error(`… ${hashed} files hashed (${(bytes / 1e9).toFixed(1)} GB)`);
 }
-for (const [p, prev] of old) if (!rows.has(p)) rows.set(p, { ...prev, status: prev.status === 'removed' ? 'removed' : 'missing' });
+// Not on disk: still "listed" if we never fetched it, otherwise "missing" (or "removed" after a takedown).
+for (const [p, prev] of old) if (!rows.has(p)) rows.set(p, { ...prev, status: ['removed', 'listed'].includes(prev.status) ? prev.status : 'missing' });
 
 const lines = [HEADER.join('\t')];
 for (const p of [...rows.keys()].sort()) {
@@ -63,5 +67,5 @@ for (const p of [...rows.keys()].sort()) {
 }
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, lines.join('\n') + '\n');
-const total = [...rows.values()].reduce((n, r) => n + (r.status === 'ok' ? r.size : 0), 0);
+const total = [...rows.values()].reduce((n, r) => n + (['ok', 'changed'].includes(r.status) ? r.size : 0), 0);
 console.log(`${rows.size} files (${(total / 1e9).toFixed(2)} GB) in ${out}; ${hashed} hashed this run.`);

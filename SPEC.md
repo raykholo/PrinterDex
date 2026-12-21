@@ -1,8 +1,8 @@
 # PrinterDex: 3D Printer Archives (spec)
 
 Name (Ray, 2026-12-20): site title **PrinterDex: 3D Printer Archives**, GitHub repo **`PrinterDex`** (local folder
-`~/Documents/GitHub/printerdex`). Session: **printer archives**. Private GitHub repo `raykholo/PrinterDex` since
-2026-12-21 (Ray's go). Going public, and with it the Pages site, needs his separate go.
+`~/Documents/GitHub/printerdex`). Session: **printer archives**. GitHub repo `raykholo/PrinterDex`, public
+with its Pages site since 2026-12-21 (Ray's go, to use the free Actions minutes).
 Started 2026-12-20 from Ray's request in the 3d-printers session. Prototype machine page: `prototype/printrbot-simple-pro.html`.
 
 ## 1. What it is
@@ -32,7 +32,6 @@ A shiny, fast, structured website (not a plaintext wiki) built from a GitHub rep
    - **New brand.**
    - **Fix a fact:** page, field, new value, source.
    - **Add files:** what, licence, where from.
-   - **Add your unit:** serial, board revision, condition, photos. Units are the evidence behind "measured" values.
    - **Add a mod.**
 2. **Iterate in the issue** until the data is right. A bot comment shows the parsed fields and what's still missing.
 3. **Pull request** adds or changes files under `brands/`. CI runs schema validation, the link check, checksum
@@ -52,7 +51,6 @@ brands/
       machine.yaml             # the stock machine: specs, electronics, firmware, workflow, sources
       model/simple-pro.sc      # SolidCraft model of the stock machine (+ preview.png, rendered in CI)
       files.yaml               # archived files: path or release asset, sha256, size, licence, origin URL, mirrors
-      units/*.yaml             # documented real units (owner credit optional, never personal data)
       mods/klipper-on-g2.yaml  # one file per mod: author, type, reversible, files, steps
       photos/                  # stock photos, licence per photo in photos.yaml
   lulzbot/ …
@@ -83,8 +81,10 @@ docs/                          # API.md (the contract), research-brief.md (data 
   - Status flags: open hardware, cloud dead. Plus a model ref.
   - **Everything is stock.** Mods never change these fields.
 - **Variant:** the same machine with factory options (kit/assembled, extended bed). Variants are stock, not mods.
-- **Mod:** id, title, author, type (hardware/firmware/software), reversible, needs parts, files, instructions,
-  tested-on units.
+- **Mod:** id, title, author, type (hardware/firmware/software), reversible, needs parts, files, instructions.
+- **No per-unit records (Ray, 2026-12-21):** the site is about the stock machine and its possible mods, never one
+  owner's machine and its state. A reading from a stock machine is cited as a `measured` source; serial numbers,
+  board IDs, condition and live readings stay out. The validator rejects a `units/` folder.
 - **File:** name, kind (firmware/source/hardware/docs/profile/cad/manual), sha256, size, licence, origin URL,
   retrieved date, storage (repo/LFS/release asset/IA), mirrors.
 - **Unit:** serial, board revision, firmware found, condition, photos, contributed by (handle or name, opt-in).
@@ -157,8 +157,7 @@ Jeff has many wooden printer models to contribute.
 ## 10. First milestones
 
 1. **Repo skeleton:** schema, validation, JSON API export, issue forms and bot, CI (data diff on PRs),
-   Pages deploy. **Done 2026-12-20; pushed to the private GitHub repo 2026-12-21.** Pages builds on every push but
-   deploys only once the repo is public.
+   Pages deploy. **Done 2026-12-20; on GitHub, public with Pages, 2026-12-21.**
 2. **Printrbot brand + Simple Pro page.** All the data is in the 3d-printers repo, `printers/printrbot-simple-pro-2/`.
    Then the Play (Play #3 Extended is a variant: the official extended heated bed).
 3. **LulzBot mirror:** start once Ray picks storage. Then LulzBot machine pages.
@@ -172,4 +171,4 @@ Jeff has many wooden printer models to contribute.
   Creality (10 machines, 41-model family), LulzBot (in progress), RailCore stub.
 - **Silent revisions** (a board changed mid-production without a new model name, e.g. Ender 3 Pro) are recorded
   as `disputed` with every board and its source for now. A first-class `revisions` list may replace that.
-- **Waiting on Ray:** where the LulzBot mirror (~330 GB) is stored; the go to make the repo (and the Pages site) public.
+- **Waiting on Ray:** where the LulzBot mirror (~330 GB) is stored.

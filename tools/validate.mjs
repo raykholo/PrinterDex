@@ -194,19 +194,13 @@ function validateMachine(b, m, { check, err, warn, checkFiles, machineIndex }) {
   }
   if (d.firmware) for (const fw of Object.values(d.firmware)) if (fw.rollback_file && !fileIds.has(fw.rollback_file)) err(m.file, `rollback_file "${fw.rollback_file}" is not in files.yaml`);
 
-  // Units
-  const unitIds = new Set();
-  for (const u of m.units) {
-    check('unit', u.data, u.file);
-    if (`${u.data.id}.yaml` !== path.basename(u.file) && `${u.data.id}.yml` !== path.basename(u.file)) err(u.file, `id "${u.data.id}" must match the file name`);
-    unitIds.add(u.data.id);
-  }
+  // A page describes the stock machine and its mods, never one owner's machine and its state.
+  if (fs.existsSync(path.join(m.dir, 'units'))) err(path.join(m.dir, 'units'), 'units/ is not part of PrinterDex: cite what a stock machine measured as a "measured" source instead');
   // Mods
   for (const mod of m.mods) {
     check('mod', mod.data, mod.file);
     if (`${mod.data.id}.yaml` !== path.basename(mod.file) && `${mod.data.id}.yml` !== path.basename(mod.file)) err(mod.file, `id "${mod.data.id}" must match the file name`);
     for (const f of mod.data.files || []) if (!fileIds.has(f)) err(mod.file, `file "${f}" is not in files.yaml`);
-    for (const t of mod.data.tested_on || []) if (!unitIds.has(t)) err(mod.file, `tested_on "${t}" is not a unit of this machine`);
   }
   // Photos
   if (m.photos) {

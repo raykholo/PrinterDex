@@ -49,19 +49,24 @@ test('an email address in a data file is an error', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pdx-'));
   try {
     const brands = printrbot();
-    brands[0].machines.find((m) => m.id === 'simple-pro').units[0].data.contributed_by = 'someone@example.com';
+    brands[0].machines.find((m) => m.id === 'simple-pro').mods[0].data.author = 'someone@example.com';
     const { errors } = validate({ brands, checkFiles: false });
-    assert.ok(errors.some((e) => /contributed_by/.test(e.msg)), JSON.stringify(errors));
+    assert.ok(errors.some((e) => /author/.test(e.msg)), JSON.stringify(errors));
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
 
-test('a mod cannot claim a unit that does not exist', () => {
+test('a units/ folder is an error: pages describe the stock machine, not one owner\'s unit', () => {
   const brands = printrbot();
-  brands[0].machines.find((m) => m.id === 'simple-pro').mods[0].data.tested_on = ['unit-99'];
-  const { errors } = validate({ brands, checkFiles: false });
-  assert.ok(errors.some((e) => /unit-99/.test(e.msg)), JSON.stringify(errors));
+  const m = brands[0].machines.find((x) => x.id === 'simple-pro');
+  fs.mkdirSync(path.join(m.dir, 'units'), { recursive: true });
+  try {
+    const { errors } = validate({ brands, checkFiles: false });
+    assert.ok(errors.some((e) => /units\//.test(e.msg)), JSON.stringify(errors));
+  } finally {
+    fs.rmSync(path.join(m.dir, 'units'), { recursive: true, force: true });
+  }
 });
 
 test('the export matches the v1 API contract', () => {

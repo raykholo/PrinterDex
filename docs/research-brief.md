@@ -30,7 +30,7 @@ your job is data only. Never write HTML.
 - `kinematics` is one of the enum values in the schema. `frame` is short free text ("laser-cut plywood").
 - Keep `summary` to 2-3 plain sentences: what it is and why it matters. No marketing language.
 - `key_facts`: up to 3 short hero numbers, only from facts you sourced.
-- `model: { status: wanted }` unless told otherwise. No `drawing`, no files, units or mods unless you have them.
+- `model: { status: wanted }` unless told otherwise. No `drawing`, no files or mods unless you have them.
 - No personal data (no emails, no private people). Founders and public figures by name are fine.
 - Folder and `id` names: lowercase slugs, e.g. `brands/makerbot/replicator-2/machine.yaml`, id `replicator-2`.
 - Update the brand's `family:` list so it names every model in release order, with `machine: <id>` for each one

@@ -1,9 +1,0 @@
-id: unit-3
-label: Unit 3 (extended heated bed)
-board_revision: not yet read (Rev F5 or F6 matters for pins)
-firmware_found: PB Marlin Rev F v5 (M115), Printrbot/Marlin
-condition: Complete, with Printrbot's extended heated bed. Powers on; not yet printed. The bed thermistor reads open (B:0.0).
-documented: 2026-12-20
-contributed_by: ray
-evidence:
-  - "unit-3-first-contact: M115, M503 (steps/mm, feed rates, PID, probe offset), endstops, temperatures (file unit-3-first-contact)"

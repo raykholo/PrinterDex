@@ -10,17 +10,17 @@ files:
     licence_note: A Marlin build (Printrbot's fork, github.com/Printrbot/Marlin); the updater repo itself is MIT.
     origin_url: "https://github.com/Printrbot/firmware-updater/tree/gh-pages"
     retrieved: 2026-12-20
-    verified: Strings read from the image name Marlin V1 and "Printrbot Play". Unit 3 runs a different build (PB Marlin Rev F v5).
+    verified: Strings read from the image name Marlin V1 and "Printrbot Play". A stock heated-bed Play runs a different build (PB Marlin Rev F v5).
     storage:
       - { type: repo, path: files/play-0.6.hex }
-  - id: unit-3-first-contact
-    name: unit-3-first-contact.txt
+  - id: play-stock-settings
+    name: play-stock-settings.txt
     kind: config
-    description: "Read-only first contact with unit 3: M115, M503, M119, M105, M114"
+    description: "Stock firmware and settings of a heated-bed Play: M115 and M503"
     status: archived
-    sha256: 1f836f3e2395278f7cbd854fd6b09f443ec93c555f1aa0288827878f949548e4
-    size: 2107
+    sha256: 6b52c587f08b24bab00e9fdba15202a11caad1a3f55cdc3a9c4015d4fc3fc745
+    size: 1012
     licence: CC-BY-SA-4.0
     retrieved: 2026-12-20
     storage:
-      - { type: repo, path: files/unit-3-first-contact.txt }
+      - { type: repo, path: files/play-stock-settings.txt }

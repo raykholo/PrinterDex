@@ -50,9 +50,6 @@
         "files_total": {
           "type": "integer"
         },
-        "units": {
-          "type": "integer"
-        },
         "model": {
           "enum": [
             "wanted",
@@ -71,7 +68,6 @@
         "facts_sourced",
         "files_archived",
         "files_total",
-        "units",
         "model",
         "score"
       ]

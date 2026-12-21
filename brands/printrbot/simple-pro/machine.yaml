@@ -43,17 +43,17 @@ specs:
     display: "200 × 150 × 200 mm usable (axis travel 215 × 152.4 × 215)"
     unit: mm
     confidence: measured
-    sources: [ unit-2, g2core-dump, simple-pro-page-2017 ]
+    sources: [ stock-simple-pro, g2core-dump, simple-pro-page-2017 ]
     note: Printrbot listed 200 × 150 × 200 mm in 2017 and 203 × 150 × 203 mm in 2016.
-  bed: { value: "Heated, 100K EPCOS thermistor", confidence: measured, sources: [ unit-2 ] }
+  bed: { value: "Heated, 100K EPCOS thermistor", confidence: measured, sources: [ stock-simple-pro ] }
   bed_levelling: { value: 3-point probe before each job, confidence: sourced, sources: [ printrhub-src ] }
-  nozzle: { value: 0.4, display: 0.4 mm, unit: mm, confidence: measured, sources: [ unit-2 ] }
-  filament: { value: 1.75, display: 1.75 mm, unit: mm, confidence: measured, sources: [ unit-2 ] }
+  nozzle: { value: 0.4, display: 0.4 mm, unit: mm, confidence: measured, sources: [ stock-simple-pro ] }
+  filament: { value: 1.75, display: 1.75 mm, unit: mm, confidence: measured, sources: [ stock-simple-pro ] }
   connectivity:
     {
       value: "WiFi (ESP-12E) on the touchscreen, USB to the mainboard",
       confidence: measured,
-      sources: [ unit-2, printrhub-src, simple-2016-page ]
+      sources: [ stock-simple-pro, printrhub-src, simple-2016-page ]
     }
   homing: { value: "X to min, Y to max (back), Z on the probe", confidence: measured, sources: [ g2core-dump ] }
   max_speed: { value: 15000, display: "15,000 mm/min on X/Y (vm)", unit: mm/min, confidence: measured, sources: [ g2core-dump ] }
@@ -65,9 +65,9 @@ electronics:
     display: "Printrboard G2 (with Printrbot's Powrboard): hardware platform 3. USB ID 1d50:606d, which shows up as
       \"Synthetos TinyG v2\"."
     confidence: measured
-    sources: [ unit-2, printrboard-g2, simple-2016-page ]
-  mcu: { value: Atmel SAM3X8C, confidence: measured, sources: [ unit-2, printrboard-g2 ] }
-  drivers: { value: soldered, display: Soldered on the board, confidence: measured, sources: [ unit-2 ] }
+    sources: [ stock-simple-pro, printrboard-g2, simple-2016-page ]
+  mcu: { value: Atmel SAM3X8C, confidence: measured, sources: [ stock-simple-pro, printrboard-g2 ] }
+  drivers: { value: soldered, display: Soldered on the board, confidence: measured, sources: [ stock-simple-pro ] }
   display:
     value: Printrhub
     display: >-
@@ -75,7 +75,7 @@ electronics:
       streams G-code to the mainboard itself.
     confidence: sourced
     sources: [ printrhub-src, hackaday-printrhub ]
-  probe: { value: "Inductive, 20 mm right of the nozzle", confidence: measured, sources: [ unit-2, printrboard-g2 ] }
+  probe: { value: "Inductive, 20 mm right of the nozzle", confidence: measured, sources: [ stock-simple-pro, printrboard-g2 ] }
   motion:
     value: "32× microstepping. X/Y 40.0116 mm per motor turn, Z 8 mm per turn, extruder 26.917 mm per turn."
     confidence: measured
@@ -123,13 +123,13 @@ model:
     - { part: Fasteners, done: false }
 drawing: drawing.svg
 sources:
-  - id: unit-2
-    title: "Measured: unit 2, 2026"
+  - id: stock-simple-pro
+    title: "Measured on a stock Simple Pro, 2026"
     kind: measured
     date: 2026-12-20
-    note: See units/unit-2.yaml.
+    note: Read from a machine in its factory state (board, firmware and settings unchanged).
   - id: g2core-dump
-    title: g2core settings dump from unit 2
+    title: g2core settings dump from a stock Simple Pro
     kind: measured
     date: 2026-12-20
     note: Archived as files/g2core-dump.json.

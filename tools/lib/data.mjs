@@ -1,4 +1,4 @@
-// Loads every brand, machine, file list, unit, mod and photo list under brands/.
+// Loads every brand, machine, file list, mod and photo list under brands/.
 // Shared by the validator (tools/validate.mjs) and the site build (site/src/lib/data.ts).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -61,7 +61,6 @@ export function loadAll() {
         data: readYaml(mfile),
         files: fs.existsSync(filesFile) ? { file: filesFile, data: readYaml(filesFile) } : null,
         photos: fs.existsSync(photosFile) ? { file: photosFile, data: readYaml(photosFile) } : null,
-        units: readYamlDir(path.join(mdir, 'units')),
         mods: readYamlDir(path.join(mdir, 'mods')),
       });
     }

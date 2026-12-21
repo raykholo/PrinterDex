@@ -18,7 +18,6 @@
     "links": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/link" } },
     "files": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/slug" }, "description": "File ids in files.yaml." },
     "steps": { "type": "array", "items": { "type": "string" } },
-    "tested_on": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/slug" }, "description": "Unit ids." },
     "licence": { "type": "string" }
   }
 }

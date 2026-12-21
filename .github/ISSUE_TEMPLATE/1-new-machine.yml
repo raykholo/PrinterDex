@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Describe the machine **as it shipped** (stock). Upgrades go in a separate "Add a mod" issue.
-        Every fact needs a source: a link, a manual, or a real unit you measured. We iterate here until the data
+        Every fact needs a source: a link, a manual, or a stock machine you measured. We iterate here until the data
         is right, then it goes in as a pull request. A bot replies with what it parsed and what is still missing.
   - type: input
     id: brand

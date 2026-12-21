@@ -68,7 +68,6 @@ export function buildApi({ brands = loadAll(), siteUrl = env('PRINTERDEX_SITE_UR
         allFiles.push(file);
         return file;
       });
-      const units = m.units.map((u) => u.data);
       const mods = m.mods.map((x) => {
         const mod = { ...x.data, machine: key, edit_url: editUrl(x.file) };
         allMods.push(mod);
@@ -96,7 +95,6 @@ export function buildApi({ brands = loadAll(), siteUrl = env('PRINTERDEX_SITE_UR
         facts_sourced: counts.sourced,
         files_archived: archived,
         files_total: files.length,
-        units: units.length,
         model: model.status,
         score: score(counts, archived, files.length, model.status),
       };
@@ -143,7 +141,6 @@ export function buildApi({ brands = loadAll(), siteUrl = env('PRINTERDEX_SITE_UR
         workflow_note: md.workflow_note || null,
         model,
         files,
-        units,
         mods,
         photos,
         sources: md.sources || [],

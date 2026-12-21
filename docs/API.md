@@ -40,10 +40,10 @@ Every fact has the same shape everywhere:
 
 ```json
 { "value": { "x": 200, "y": 150, "z": 200 }, "display": "200 × 150 × 200 mm usable", "unit": "mm",
-  "confidence": "measured", "sources": ["unit-2", "g2core-dump"], "note": "…" }
+  "confidence": "measured", "sources": ["stock-simple-pro", "g2core-dump"], "note": "…" }
 ```
 
-- `confidence`: `measured` (read from a real unit), `sourced`, `disputed`, `needs-source`. Labels and help text
+- `confidence`: `measured` (read from a stock machine), `sourced`, `disputed`, `needs-source`. Labels and help text
   are in `index.json` → `fields.confidence`.
 - A `disputed` fact has `values: [{value, display, sources}]` with every competing value.
 - `sources` are ids into the same document's `sources` list (`{id, title, url, archived_url, kind, date}`).

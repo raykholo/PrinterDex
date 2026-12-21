@@ -3,7 +3,6 @@
 - { name: new-brand, color: d7261e, description: A brand to add }
 - { name: fix-fact, color: fbca04, description: A value is wrong or unsourced }
 - { name: add-files, color: 0e8a16, description: Files to archive }
-- { name: add-unit, color: 1d76db, description: A real unit as evidence }
 - { name: add-mod, color: 5319e7, description: A mod for a machine }
 - { name: needs-data, color: eeeeee, description: The bot found required fields missing }
 - { name: ready-for-pr, color: 0e8a16, description: Everything required is in the issue }

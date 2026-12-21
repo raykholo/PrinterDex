@@ -10,7 +10,7 @@ files:
     licence_note: g2core is GPLv2, with the BeRTOS exception on its component files.
     origin_url: "https://github.com/abdrumm/printrbot-docs/blob/4e7e9cc81dadd1a2189fb435bb57de7192b654c6/G2core170411.bin"
     retrieved: 2026-12-20
-    verified: Same build strings as unit 2 (g2core 100.25-dirty, settings_Printrbot_Simple_1608.h).
+    verified: Same build strings as the firmware on a stock Simple Pro (g2core 100.25-dirty, settings_Printrbot_Simple_1608.h).
     storage:
       - { type: repo, path: files/G2core170411.bin }
       - { type: origin, url: "https://github.com/abdrumm/printrbot-docs" }
@@ -32,11 +32,11 @@ files:
     kind: config
     description: Every factory setting, read from a real board
     status: archived
-    sha256: 8c38b6fb03b9c1d5dd2eea16988f766fedb7c9745cae3548e3c0bc1c00ae54f0
-    size: 13716
+    sha256: c9f37d4619565003b4e70b2cef4812045d45791764f246901d6a0889d3691c1a
+    size: 13179
     licence: CC-BY-SA-4.0
     retrieved: 2026-12-20
-    verified: Captured from unit 2 with queries only (nothing moved).
+    verified: Captured from a stock Simple Pro with queries only (nothing moved). The board's serial number and live readings (temperatures, status) are removed.
     storage:
       - { type: repo, path: files/g2core-dump.json }
   - id: klipper-config-printrbot

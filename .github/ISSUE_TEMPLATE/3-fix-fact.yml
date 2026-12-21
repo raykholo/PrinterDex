@@ -22,9 +22,9 @@ body:
     id: source
     attributes:
       label: Source
-      description: A link, a manual page, or "measured on my unit" (then please also open an "Add your unit" issue).
+      description: A link, a manual page, or "measured on a stock machine" (say what you read and how; leave out serial numbers).
     validations: { required: true }
   - type: dropdown
     id: confidence
-    attributes: { label: How sure?, options: [Measured on a real unit, A source says so, Sources disagree (list both), Not sure] }
+    attributes: { label: How sure?, options: [Measured on a stock machine, A source says so, Sources disagree (list both), Not sure] }
     validations: { required: true }

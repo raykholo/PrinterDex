@@ -45,7 +45,7 @@ for (const m of hi.machines) {
     for (const k of ks) if (!same(a[group]?.[k], b[group]?.[k])) rows.push(`| ${m.full_name} | ${group}.${k} | ${show(a[group]?.[k])} | ${show(b[group]?.[k])} |`);
   }
   for (const k of ['released', 'discontinued', 'price', 'summary', 'kinematics', 'frame']) if (!same(a[k], b[k])) rows.push(`| ${m.full_name} | ${k} | ${show(a[k])} | ${show(b[k])} |`);
-  for (const k of ['files', 'mods', 'units', 'sources', 'photos']) {
+  for (const k of ['files', 'mods', 'sources', 'photos']) {
     const n = (x) => (x[k] || []).length;
     if (!same(a[k], b[k])) rows.push(`| ${m.full_name} | ${k} | ${n(a)} | ${n(b)}${n(a) === n(b) ? ' (edited)' : ''} |`);
   }

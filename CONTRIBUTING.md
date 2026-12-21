@@ -5,7 +5,7 @@ CI checks it, and the site is built from it.
 
 ## The flow
 
-1. **Open an issue** with the right form: New machine, New brand, Fix a fact, Add files, Add your unit, Add a mod.
+1. **Open an issue** with the right form: New machine, New brand, Fix a fact, Add files, Add a mod.
    A bot replies with what it parsed, what's missing and (for a machine) a draft `machine.yaml`.
 2. **Iterate in the issue** until the data is right.
 3. **Pull request** adding or changing files under `brands/`. CI validates the schema, sources, checksums,
@@ -19,7 +19,6 @@ brands/<brand>/brand.yaml
 brands/<brand>/<machine>/machine.yaml       stock data only
 brands/<brand>/<machine>/files.yaml         archived files: sha256, size, licence, origin, where stored
 brands/<brand>/<machine>/files/             small files (< 20 MB) stored in the repo
-brands/<brand>/<machine>/units/<id>.yaml    real units: the evidence behind "measured"
 brands/<brand>/<machine>/mods/<id>.yaml     changes to the machine, kept apart from stock
 brands/<brand>/<machine>/photos/photos.yaml + images (≤ 1.5 MB each, licence per photo)
 brands/<brand>/<machine>/model/<id>.sc      SolidCraft model of the stock machine

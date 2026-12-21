@@ -215,9 +215,6 @@
         "$ref": "https://printerdex.org/schema/api/v1/defs.schema.json#/$defs/file"
       }
     },
-    "units": {
-      "type": "array"
-    },
     "mods": {
       "type": "array",
       "items": {
@@ -329,7 +326,6 @@
     "workflow_note",
     "model",
     "files",
-    "units",
     "mods",
     "photos",
     "sources",

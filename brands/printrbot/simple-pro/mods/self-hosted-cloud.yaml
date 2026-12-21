@@ -14,6 +14,5 @@ steps:
   - "Upload G-code. The server writes a project file: a 299-byte header Project{index[9], rev, title[32], jobs} and a 270 × 240 RGB565 picture, then one 129,899-byte block per job."
   - "The server calls the hub's GET /fetch?type=project&url=…&id=…, and the hub downloads the project, then each job's G-code at print time, over plain HTTP."
   - "Start the job from Projects on the touchscreen."
-tested_on: [unit-2]
 links:
   - { title: "Printrhub web server: the /fetch handler", url: "https://github.com/Printrbot/Printrhub/blob/c496afa6fa8e854ead3ddd5d55c963f0c0dda66b/esp/src/web_server.cpp", kind: repo }

@@ -1,0 +1,40 @@
+# main → GitHub Pages: the JSON API under /api/v1/ and the UI (ui/) at the root.
+# The UI reads only the API, so either side can change without touching the other.
+name: Pages
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 } # page history comes from git
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - id: pages
+        uses: actions/configure-pages@v5
+      - uses: ./.github/actions/solidcraft-cli
+      - name: Render SolidCraft models (preview.png, STEP, 3MF)
+        run: node tools/render-cad.mjs
+      - name: Export the API
+        env:
+          PRINTERDEX_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          PRINTERDEX_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: node tools/export.mjs _site/api/v1
+      - name: Add the UI
+        run: cp -r ui/. _site/ && touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.deployment.outputs.page_url }}" }
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

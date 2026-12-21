@@ -1,0 +1,85 @@
+id: sketch-large
+brand: makerbot
+name: Sketch Large
+tagline: Bigger Sketch, announced October 2022
+summary: A larger version of the Sketch announced by UltiMaker in October 2022, fitting up to ten student projects
+  on a plate. It is among the first printers sold under the MakerBot brand after the Ultimaker merger.
+released:
+  value: 2022-10
+  display: announced 24 October 2022; shipping December 2022
+  confidence: sourced
+  sources:
+  - tpi-sketch-large
+price:
+  value: 2399
+  display: US$2,399
+  unit: USD
+  confidence: sourced
+  sources:
+  - tpi-sketch-large
+predecessor: sketch
+kinematics: other
+kinematics_note: Unconfirmed. A source for the motion system is wanted.
+key_facts:
+- value: 220 × 200 × 250
+  label: build volume, mm
+- value: $2,399
+  label: launch price
+flags:
+  open_hardware: unknown
+  open_hardware_note: No source read states this model's status.
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 200
+      z: 250
+    display: 220 × 200 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - tpi-sketch-large
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - tpi-sketch-large
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - tpi-sketch-large
+  layer_height:
+    value: 100–400 micron
+    confidence: sourced
+    sources:
+    - tpi-sketch-large
+  bed:
+    value: Heated, flexible print surface; fully enclosed chamber with particulate filter
+    confidence: sourced
+    sources:
+    - tpi-sketch-large
+  connectivity:
+    value: USB, Ethernet, Wi-Fi
+    confidence: sourced
+    sources:
+    - tpi-sketch-large
+  weight:
+    value: 23.2
+    display: 23.2 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - tpi-sketch-large
+model:
+  status: wanted
+sources:
+- id: tpi-sketch-large
+  title: '3D Printing Industry: MakerBot SKETCH Large announcement'
+  url: https://3dprintingindustry.com/?p=216130
+  kind: review
+  date: '2022-10-24'

@@ -1,0 +1,70 @@
+name: New machine
+description: Add a printer model to the archive, as it shipped from the factory.
+title: "[machine] <Brand> <Model>"
+labels: [new-machine, needs-data]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the machine **as it shipped** (stock). Upgrades go in a separate "Add a mod" issue.
+        Every fact needs a source: a link, a manual, or a real unit you measured. We iterate here until the data
+        is right, then it goes in as a pull request. A bot replies with what it parsed and what is still missing.
+  - type: input
+    id: brand
+    attributes: { label: Brand, description: "As the maker wrote it, e.g. Printrbot. If the brand is new, also open a New brand issue.", placeholder: Printrbot }
+    validations: { required: true }
+  - type: input
+    id: model
+    attributes: { label: Model, placeholder: Simple Metal }
+    validations: { required: true }
+  - type: input
+    id: aliases
+    attributes: { label: Other names, description: 'Comma-separated.' }
+  - type: input
+    id: released
+    attributes: { label: Released, description: "Year or YYYY-MM, with a source below.", placeholder: "2014" }
+  - type: input
+    id: discontinued
+    attributes: { label: Discontinued }
+  - type: dropdown
+    id: kinematics
+    attributes:
+      label: Kinematics
+      options: [Cartesian, bed on Y, "Cartesian, bed on Z", CoreXY, H-bot, Delta, Polar, SCARA, Belt (infinite Z), Other, Don't know]
+    validations: { required: true }
+  - type: input
+    id: build_volume
+    attributes: { label: Build volume (mm), placeholder: 150 × 150 × 150 }
+  - type: textarea
+    id: specs
+    attributes:
+      label: Other stock specs
+      description: 'One per line, as "field: value [source]". Fields include bed, nozzle, filament, extruder, hotend, mainboard, MCU, drivers, display, probe, PSU, price.'
+      placeholder: |
+        bed: unheated, 150 × 150 [manual p.3]
+        mainboard: Printrboard rev D [my unit]
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: One per line. Manufacturer pages (or web.archive.org copies), manuals, reviews, repos.
+    validations: { required: true }
+  - type: textarea
+    id: files
+    attributes:
+      label: Files you have
+      description: Firmware, source, board files, manuals, slicer profiles, CAD. Say where each came from and its licence if known.
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos
+      description: Drag stock photos here. Say who took them and that they may be shared under CC BY-SA 4.0.
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Checks
+      options:
+        - label: The data describes the machine as it shipped (stock), not a modded unit.
+          required: true
+        - label: I included no personal data (no emails or home addresses).
+          required: true

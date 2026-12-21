@@ -1,0 +1,23 @@
+# A pull request that adds or changes a SolidCraft model: render it, so reviewers can see it before merge.
+name: CAD
+on:
+  pull_request:
+    paths: ["brands/**/model/**"]
+permissions: { contents: read }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: ./.github/actions/solidcraft-cli
+      - run: node tools/render-cad.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cad-renders
+          path: |
+            brands/**/model/preview.png
+            brands/**/model/*.step
+            brands/**/model/*.3mf

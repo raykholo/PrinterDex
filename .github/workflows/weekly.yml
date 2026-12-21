@@ -1,0 +1,36 @@
+# Weekly: every URL in the data, and every off-repo file copy against its sha256.
+# Problems go to one tracking issue instead of failing someone's PR.
+name: Weekly checks
+on:
+  schedule: [{ cron: "17 6 * * 1" }]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - id: links
+        run: node tools/check-links.mjs | tee links.txt
+      - id: remote
+        continue-on-error: true
+        run: node tools/verify-remote.mjs | tee remote.txt
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const links = fs.readFileSync('links.txt', 'utf8');
+            const remote = fs.readFileSync('remote.txt', 'utf8');
+            const bad = /[1-9]\d* dead/.test(links) || /[1-9]\d* problem/.test(remote);
+            const title = 'Weekly check: dead links or bad file copies';
+            const { owner, repo } = context.repo;
+            const open = (await github.rest.issues.listForRepo({ owner, repo, state: 'open', labels: 'weekly-check' })).data[0];
+            const body = `Run ${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}\n\n### Links\n\`\`\`\n${links.slice(-6000)}\n\`\`\`\n### Off-repo files\n\`\`\`\n${remote.slice(-6000)}\n\`\`\`\nA dead source gets an \`archived_url\` (web.archive.org), not deleted.`;
+            if (bad && open) await github.rest.issues.update({ owner, repo, issue_number: open.number, body });
+            else if (bad) await github.rest.issues.create({ owner, repo, title, body, labels: ['weekly-check'] });
+            else if (open) await github.rest.issues.update({ owner, repo, issue_number: open.number, state: 'closed' });

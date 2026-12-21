@@ -5,3 +5,6 @@ site/.astro/
 *.log
 .DS_Store
 build/
+brands/**/model/preview.png
+brands/**/model/*.step
+brands/**/model/*.3mf

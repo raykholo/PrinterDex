@@ -1,0 +1,78 @@
+id: replicator-2
+brand: makerbot
+name: Replicator 2
+tagline: Closed design, PLA only, sold assembled
+summary: 'MakerBot''s September 2012 desktop printer: a larger, single-extruder, PLA-only machine with an LCD and
+  gamepad. It was the first MakerBot whose design and GUI the company declined to open, which drew lasting criticism
+  from the community it grew out of.'
+released:
+  value: 2012-09
+  display: September 2012
+  confidence: sourced
+  sources:
+  - wp-models
+price:
+  value: 2199
+  display: US$2,199 as tested by Make
+  unit: USD
+  confidence: sourced
+  sources:
+  - make-r2
+predecessor: replicator
+kinematics: cartesian-bed-z
+key_facts:
+- value: 285 × 153 × 155
+  label: build volume, mm
+- value: PLA only
+  label: stock filament
+- value: $2,199
+  label: price as tested
+flags:
+  open_hardware: none
+  open_hardware_note: 'Wikipedia: introduced with the company declining to share its machine design or GUI. Make:
+    the machine and software are closed source; some firmware improvements came from the open-source Sailfish project.'
+specs:
+  build_volume:
+    value:
+      x: 285
+      y: 153
+      z: 155
+    display: 285 × 153 × 155 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wp-models
+  bed:
+    value: Not heated
+    confidence: sourced
+    sources:
+    - make-r2
+  layer_height:
+    value: 0.10–0.34 mm
+    confidence: sourced
+    sources:
+    - make-r2
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: needs-source
+    note: 1.75 mm recalled from general knowledge, not opened.
+  connectivity:
+    value: LCD and gamepad, SD card printing; USB to a computer
+    confidence: sourced
+    sources:
+    - make-r2
+    note: Make confirms the LCD controls and SD card printing. USB is assumed from the MakerWare workflow and not
+      confirmed.
+model:
+  status: wanted
+sources:
+- id: wp-models
+  title: 'Wikipedia: Cupcake CNC (MakerBot model table)'
+  url: https://en.wikipedia.org/wiki/Cupcake_CNC
+  kind: community
+- id: make-r2
+  title: 'Make: MakerBot Replicator 2'
+  url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/replicator-2
+  kind: review

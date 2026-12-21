@@ -1,0 +1,66 @@
+id: replicator
+brand: makerbot
+name: Replicator
+aliases:
+- Replicator 1
+- Replicator (2012)
+tagline: Dual-extruder printer shown in January 2012
+summary: The first MakerBot sold as an assembled printer rather than a kit, shown in January 2012 with an optional
+  second extruder for two-colour prints. It is the last Replicator that MakerBot's community treats as open; the
+  Replicator 2 that followed was closed.
+variants:
+- id: dual
+  name: Dual extruder
+  differences: Adds a second Mk. 8 extruder for two-colour prints, at US$250 extra over the US$1,750 single-extruder
+    price.
+  sources:
+  - hackaday-replicator
+released:
+  value: 2012-01
+  display: January 2012
+  confidence: sourced
+  sources:
+  - hackaday-replicator
+  note: Hackaday reported it on 9 January 2012.
+price:
+  value: 1750
+  display: US$1,750 (single extruder); dual extruder US$250 more
+  unit: USD
+  confidence: sourced
+  sources:
+  - hackaday-replicator
+predecessor: thing-o-matic
+successor: replicator-2
+kinematics: cartesian-bed-z
+key_facts:
+- value: $1,750
+  label: single-extruder price
+flags:
+  open_hardware: unknown
+  open_hardware_note: MakerBot is widely described as having published this design, but no page opened for this
+    entry says so. Wikipedia places the shift to closed designs at the Replicator 2. A source is wanted.
+specs:
+  build_volume:
+    value:
+      x: 226
+      y: 145
+      z: 150
+    display: about 9 × 6 × 6 in
+    unit: mm
+    confidence: needs-source
+    note: Hackaday gives "about 9x6x6 inches". One search result put it at 22.6 × 14.5 × 15.0 cm; that page was
+      not opened.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: needs-source
+    note: 1.75 mm recalled from general knowledge, not opened.
+model:
+  status: wanted
+sources:
+- id: hackaday-replicator
+  title: 'Hackaday: Print huge stuff with the MakerBot Replicator'
+  url: https://hackaday.com/2012/01/09/print-huge-stuff-with-the-makerbot-replicator
+  kind: review
+  date: '2012-01-09'

@@ -1,0 +1,47 @@
+id: replicator-z18
+brand: makerbot
+name: Replicator Z18
+tagline: MakerBot's big-format Replicator
+summary: A large-format single-extruder Replicator announced in January 2014 alongside the 5th Generation Replicator.
+  At 300 × 305 × 475 mm it was MakerBot's tallest printer of that era; TechCrunch reported pre-orders in March 2014.
+released:
+  value: 2014-01
+  display: announced January 2014
+  confidence: sourced
+  sources:
+  - wp-models
+  note: TechCrunch (March 2014) reported pre-orders. One 2016 review said it launched in 2015, so shipping date
+    is uncertain.
+price:
+  value: 6499
+  display: US$6,499 (unconfirmed)
+  unit: USD
+  confidence: needs-source
+  note: A 2016 review snippet (not opened) calls it a "$6,499" printer.
+kinematics: cartesian-bed-z
+key_facts:
+- value: 300 × 305 × 475
+  label: build volume, mm
+flags:
+  open_hardware: none
+  open_hardware_note: Wikipedia groups the Z18 with the 5th-generation line, which moved to proprietary firmware
+    and file format.
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 305
+      z: 475
+    display: 300 × 305 × 475 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wp-models
+    note: Wikipedia notes its own dimension labels for this row are inconsistent.
+model:
+  status: wanted
+sources:
+- id: wp-models
+  title: 'Wikipedia: Cupcake CNC (MakerBot model table)'
+  url: https://en.wikipedia.org/wiki/Cupcake_CNC
+  kind: community

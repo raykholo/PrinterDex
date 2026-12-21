@@ -1,0 +1,66 @@
+id: method
+brand: makerbot
+name: Method
+tagline: MakerBot's industrial-oriented performance printer
+summary: 'MakerBot''s December 2018 move upmarket: a dual-extruder printer with a circulated heated chamber, aimed
+  at engineers rather than classrooms.'
+released:
+  value: 2018-12
+  display: December 2018
+  confidence: sourced
+  sources:
+  - wp-models
+price:
+  confidence: needs-source
+  note: MatterHackers shows a list price of US$5,262.11, a reseller price rather than a launch price. Launch MSRP
+    not confirmed.
+successor: method-x
+kinematics: other
+kinematics_note: Unconfirmed. A source for the motion system is wanted.
+key_facts:
+- value: 190 × 190 × 196
+  label: build volume, mm (single extrusion)
+- value: 60 °C
+  label: circulated heated chamber
+flags:
+  open_hardware: unknown
+  open_hardware_note: No source read states this model's status.
+specs:
+  build_volume:
+    value:
+      x: 190
+      y: 190
+      z: 196
+    display: 190 × 190 × 196 mm single extrusion; 152 × 190 × 196 mm dual extrusion
+    unit: mm
+    confidence: sourced
+    sources:
+    - matterhackers-method
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - matterhackers-method
+  layer_height:
+    value: 20–400 micron
+    confidence: sourced
+    sources:
+    - matterhackers-method
+  connectivity:
+    value: USB drive, USB, Ethernet, Wi-Fi
+    confidence: sourced
+    sources:
+    - matterhackers-method
+model:
+  status: wanted
+sources:
+- id: wp-models
+  title: 'Wikipedia: Cupcake CNC (MakerBot model table)'
+  url: https://en.wikipedia.org/wiki/Cupcake_CNC
+  kind: community
+- id: matterhackers-method
+  title: 'MatterHackers: MakerBot Method listing'
+  url: https://www.matterhackers.com/store/l/makerbot-method-3d-printer/sk/ME8144UE
+  kind: listing

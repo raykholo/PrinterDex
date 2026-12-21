@@ -1,0 +1,6 @@
+# Reviewers per area. Brand maintainers are added per brand folder as they join.
+*                     @raykholo
+/schema/              @raykholo
+/tools/               @raykholo
+# Wooden printers: Jeff (jeottesen) owns the wooden makers' brand folders once they exist, e.g.
+# /brands/<wooden-maker>/   @jeottesen @raykholo

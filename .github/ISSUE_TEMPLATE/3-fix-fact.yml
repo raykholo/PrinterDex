@@ -1,0 +1,30 @@
+name: Fix a fact
+description: A value on a page is wrong, missing or needs a source.
+title: "[fix] <Machine>: <field>"
+labels: [fix-fact]
+body:
+  - type: input
+    id: page
+    attributes: { label: Page, description: 'The page URL, or brand/machine like printrbot/simple-pro.' }
+    validations: { required: true }
+  - type: input
+    id: field
+    attributes: { label: Field, placeholder: Build volume }
+    validations: { required: true }
+  - type: input
+    id: current
+    attributes: { label: What the page says now }
+  - type: input
+    id: value
+    attributes: { label: Correct value }
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: A link, a manual page, or "measured on my unit" (then please also open an "Add your unit" issue).
+    validations: { required: true }
+  - type: dropdown
+    id: confidence
+    attributes: { label: How sure?, options: [Measured on a real unit, A source says so, Sources disagree (list both), Not sure] }
+    validations: { required: true }

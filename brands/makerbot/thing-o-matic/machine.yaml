@@ -1,0 +1,63 @@
+id: thing-o-matic
+brand: makerbot
+name: Thing-O-Matic
+aliases:
+- TOM
+tagline: The open-source kit that followed the Cupcake
+summary: MakerBot's second kit printer, released in 2010 and licensed as open-source hardware under GPLv3. It had
+  upgraded electronics, an MK5 plastruder and an optional heated platform. It was discontinued in spring 2012 when
+  the closed-design Replicator line took over.
+released:
+  value: 2010-09
+  display: September 2010
+  confidence: sourced
+  sources:
+  - wp-tom
+discontinued:
+  value: 2012
+  display: spring 2012
+  confidence: sourced
+  sources:
+  - wp-tom
+price:
+  confidence: needs-source
+  note: No launch price in the sources read.
+predecessor: cupcake-cnc
+successor: replicator
+kinematics: other
+kinematics_note: Unconfirmed. A source for the motion system is wanted.
+frame: laser-cut plywood
+key_facts:
+- value: 100 × 100 × 100
+  label: build volume, mm
+- value: GPLv3
+  label: open-source hardware
+flags:
+  open_hardware: full
+  open_hardware_note: 'Wikipedia: open-source hardware licensed under the GNU GPLv3.'
+specs:
+  build_volume:
+    value:
+      x: 100
+      y: 100
+      z: 100
+    display: 100 × 100 × 100 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wp-tom
+  filament:
+    value: 3
+    display: 3 mm
+    unit: mm
+    confidence: needs-source
+    note: Thing-O-Matic used 3 mm filament; recalled from general knowledge, not opened.
+electronics_note: Wikipedia describes upgraded electronics, an MK5 plastruder and a heated, automated build platform.
+  Whether the heated platform was standard or an option is not confirmed here.
+model:
+  status: wanted
+sources:
+- id: wp-tom
+  title: 'Wikipedia: Thing-O-Matic (MakerBot model table)'
+  url: https://en.wikipedia.org/wiki/Thing-O-Matic
+  kind: community

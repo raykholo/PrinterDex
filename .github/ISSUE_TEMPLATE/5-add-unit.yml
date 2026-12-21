@@ -1,0 +1,41 @@
+name: Add your unit
+description: Document a real machine you own. Units are the evidence behind "measured" values.
+title: "[unit] <Machine>"
+labels: [add-unit]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No personal data: we never publish your address or email. Credit is a handle or name, and only if you say so.
+  - type: input
+    id: machine
+    attributes: { label: Machine, placeholder: printrbot/simple-pro }
+    validations: { required: true }
+  - type: input
+    id: serial
+    attributes: { label: Serial number (optional) }
+  - type: input
+    id: board_revision
+    attributes: { label: Board revision, description: 'Usually printed on the PCB.' }
+  - type: input
+    id: firmware_found
+    attributes: { label: Firmware found on it, description: "e.g. the version line from M115 or the boot screen." }
+  - type: input
+    id: condition
+    attributes: { label: Condition, placeholder: "Complete, prints; original hotend" }
+    validations: { required: true }
+  - type: textarea
+    id: measurements
+    attributes: { label: What you measured, description: "Facts you read from the unit, one per line: field: value (how)." }
+  - type: textarea
+    id: photos
+    attributes: { label: Photos, description: 'Drag them here. They are published under CC BY-SA 4.0.' }
+  - type: input
+    id: credit
+    attributes: { label: Credit as, description: "A handle or name to show, or leave empty for none." }
+  - type: checkboxes
+    id: stock
+    attributes:
+      label: Stock?
+      options:
+        - label: My unit has been modified (say how in Condition; modified parts don't count as stock evidence).

@@ -157,6 +157,10 @@
         "other"
       ]
     },
+    "kinematics_note": {
+      "type": "string",
+      "description": "Use when the kinematics is unconfirmed or unusual."
+    },
     "frame": {
       "type": "string"
     },

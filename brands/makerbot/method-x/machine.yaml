@@ -1,0 +1,38 @@
+id: method-x
+brand: makerbot
+name: Method X
+tagline: Method with a 100 °C chamber for real ABS
+summary: The August 2019 Method variant with a heated chamber up to 100 °C and SR-30 soluble support, for ABS and
+  engineering plastics.
+released:
+  value: 2019-08
+  display: August 2019
+  confidence: sourced
+  sources:
+  - wp-models
+price:
+  confidence: needs-source
+  note: Launch MSRP not confirmed; one retailer showed US$4,499.10 in search results.
+predecessor: method
+kinematics: other
+kinematics_note: Unconfirmed. A source for the motion system is wanted.
+key_facts:
+- value: 100 °C
+  label: heated chamber
+flags:
+  open_hardware: unknown
+  open_hardware_note: No source read states this model's status.
+specs:
+  build_volume:
+    confidence: needs-source
+    note: Not read for the Method X specifically; the Method is 190 × 190 × 196 mm single extrusion.
+  max_bed_temp:
+    confidence: needs-source
+    note: Not confirmed.
+model:
+  status: wanted
+sources:
+- id: wp-models
+  title: 'Wikipedia: Cupcake CNC (MakerBot model table)'
+  url: https://en.wikipedia.org/wiki/Cupcake_CNC
+  kind: community

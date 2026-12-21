@@ -1,0 +1,53 @@
+id: replicator-mini
+brand: makerbot
+name: Replicator Mini
+tagline: Compact 5th-generation-era printer, January 2014
+summary: A small desktop printer MakerBot announced alongside the 5th Generation Replicator in January 2014. Wikipedia
+  lists it as part of the shift to closed hardware.
+released:
+  value: 2014-01
+  display: January 2014
+  confidence: sourced
+  sources:
+  - wp-models
+  - engadget-5th
+price:
+  confidence: needs-source
+  note: Launch price not confirmed from a page opened for this entry.
+successor: replicator-mini-plus
+kinematics: cartesian-bed-z
+key_facts:
+- value: 100 × 100 × 125
+  label: build volume, mm
+flags:
+  open_hardware: none
+  open_hardware_note: Wikipedia groups the Mini with the 5th-generation line, which moved to proprietary firmware
+    and file format.
+specs:
+  build_volume:
+    value:
+      x: 100
+      y: 100
+      z: 125
+    display: 100 × 100 × 125 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wp-models
+  layer_height:
+    display: 200 micron
+    unit: mm
+    confidence: needs-source
+    note: Wikipedia (as summarised) gives 200 micron resolution; page value not re-checked.
+model:
+  status: wanted
+sources:
+- id: wp-models
+  title: 'Wikipedia: Cupcake CNC (MakerBot model table)'
+  url: https://en.wikipedia.org/wiki/Cupcake_CNC
+  kind: community
+- id: engadget-5th
+  title: 'Engadget: MakerBot announces a new Replicator, a connected 3D printer for $2,899'
+  url: https://www.engadget.com/2014-01-06-makerbot-replicator.html
+  kind: review
+  date: '2014-01-06'

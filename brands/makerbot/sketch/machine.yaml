@@ -1,0 +1,83 @@
+id: sketch
+brand: makerbot
+name: Sketch
+aliases:
+- Sketch Classroom
+tagline: Enclosed classroom printer, now an UltiMaker-era MakerBot
+summary: The entry-level enclosed classroom printer MakerBot sold as SKETCH, later under UltiMaker ownership after
+  the 2022 merger. It has a heated, flexible build plate and a particulate filter.
+released:
+  confidence: needs-source
+  note: Launch date not confirmed; it predates the Sketch Large (October 2022).
+price:
+  value: 1299
+  display: US$1,299 (SKETCH Classroom, October 2022)
+  unit: USD
+  confidence: sourced
+  sources:
+  - tpi-sketch-large
+kinematics: other
+kinematics_note: Unconfirmed. A source for the motion system is wanted.
+key_facts:
+- value: 150 × 150 × 150
+  label: build volume, mm
+- value: $1,299
+  label: Classroom price (2022)
+flags:
+  open_hardware: unknown
+  open_hardware_note: No source read states this model's status.
+specs:
+  build_volume:
+    value:
+      x: 150
+      y: 150
+      z: 150
+    display: 150 × 150 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - tpi-sketch-large
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - tpi-sketch-large
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - tpi-sketch-large
+  layer_height:
+    value: 100–400 micron
+    confidence: sourced
+    sources:
+    - tpi-sketch-large
+  bed:
+    value: Heated, flexible print surface; fully enclosed chamber with particulate filter
+    confidence: sourced
+    sources:
+    - tpi-sketch-large
+  connectivity:
+    value: USB, Ethernet, Wi-Fi
+    confidence: sourced
+    sources:
+    - tpi-sketch-large
+  weight:
+    value: 11.8
+    display: 11.8 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - tpi-sketch-large
+model:
+  status: wanted
+sources:
+- id: tpi-sketch-large
+  title: '3D Printing Industry: MakerBot SKETCH Large announcement'
+  url: https://3dprintingindustry.com/?p=216130
+  kind: review
+  date: '2022-10-24'

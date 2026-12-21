@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How to contribute
+    url: https://github.com/raykholo/PrinterDex/blob/main/CONTRIBUTING.md
+    about: The issue → pull request → merge flow, the data files and the rules (stock first, sources, licences).
+  - name: Takedown request
+    url: https://github.com/raykholo/PrinterDex/blob/main/TAKEDOWN.md
+    about: You hold rights to a file we archive and want it removed.

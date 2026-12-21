@@ -1,0 +1,35 @@
+name: Add files
+description: Firmware, source, board files, manuals, slicer profiles or CAD for a machine.
+title: "[files] <Machine>: <what>"
+labels: [add-files]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We only re-host files that may be shared: open hardware and software, or downloads the maker offered
+        publicly. Anything else is listed as a link. Large files (over 20 MB) are stored as release assets with a
+        copy on the Internet Archive.
+  - type: input
+    id: machine
+    attributes: { label: Machine, placeholder: printrbot/simple-pro }
+    validations: { required: true }
+  - type: textarea
+    id: files
+    attributes:
+      label: Files
+      description: One per line. Name, what it is, and attach it here or link it.
+    validations: { required: true }
+  - type: input
+    id: licence
+    attributes: { label: Licence, description: 'SPDX id if known (GPL-3.0, CC-BY-SA-4.0…), else what the origin says.' }
+    validations: { required: true }
+  - type: input
+    id: origin
+    attributes: { label: Where it came from, description: 'Original URL, and the date you got it.' }
+    validations: { required: true }
+  - type: input
+    id: sha256
+    attributes: { label: sha256 (optional), description: "From sha256sum. We compute it anyway." }
+  - type: textarea
+    id: verified
+    attributes: { label: Verified against, description: "e.g. read back from a factory unit, matches the maker's checksum." }

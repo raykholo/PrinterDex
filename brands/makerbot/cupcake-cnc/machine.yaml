@@ -1,0 +1,61 @@
+id: cupcake-cnc
+brand: makerbot
+name: Cupcake CNC
+tagline: MakerBot's first kit, from 2009
+summary: 'MakerBot''s first product: a plywood kit printer sold to hobbyists, with open design files published on
+  Thingiverse. It put desktop 3D printing in front of a mass audience, and the Thing-O-Matic replaced it in 2010.'
+released:
+  value: 2009-04
+  display: April 2009
+  confidence: sourced
+  sources:
+  - wp-models
+discontinued:
+  value: 2010-09
+  display: c. September 2010
+  confidence: sourced
+  sources:
+  - wp-models
+  note: Wikipedia says production ran April 2009 to September 2010, when the Thing-O-Matic arrived.
+price:
+  value: 750
+  display: US$750 (unconfirmed)
+  confidence: needs-source
+  note: A Gizmodo headline cited by Wikipedia says "$750". That article was not opened.
+successor: thing-o-matic
+kinematics: other
+kinematics_note: Unconfirmed. A source for the motion system is wanted.
+frame: laser-cut plywood
+key_facts:
+- value: 100 × 100 × 130
+  label: build volume, mm
+- value: Open
+  label: design files on Thingiverse
+flags:
+  open_hardware: full
+  open_hardware_note: Open design; files were published on Thingiverse (per Wikipedia). Early MakerBot kits were
+    open and Wikipedia describes the move to closed designs starting with the Replicator 2.
+specs:
+  build_volume:
+    value:
+      x: 100
+      y: 100
+      z: 130
+    display: 100 × 100 × 130 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wp-models
+  filament:
+    value: 3
+    display: 3 mm
+    unit: mm
+    confidence: needs-source
+    note: Cupcake used 3 mm filament; recalled from general knowledge, not opened.
+model:
+  status: wanted
+sources:
+- id: wp-models
+  title: 'Wikipedia: Cupcake CNC (MakerBot model table)'
+  url: https://en.wikipedia.org/wiki/Cupcake_CNC
+  kind: community

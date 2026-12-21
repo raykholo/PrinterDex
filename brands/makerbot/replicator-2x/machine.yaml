@@ -1,0 +1,43 @@
+id: replicator-2x
+brand: makerbot
+name: Replicator 2X
+tagline: Experimental dual-extruder, ABS-capable Replicator 2
+summary: An enclosed, experimental sibling of the Replicator 2 released in September 2012 that added ABS and dual-material
+  printing. Like the Replicator 2 it was a closed design.
+released:
+  value: 2012-09
+  display: September 2012
+  confidence: sourced
+  sources:
+  - wp-models
+price:
+  confidence: needs-source
+  note: Launch price not confirmed from a page opened for this entry.
+predecessor: replicator-2
+kinematics: cartesian-bed-z
+flags:
+  open_hardware: none
+  open_hardware_note: Wikipedia groups the 2X with the Replicator 2, introduced with MakerBot declining to share
+    the design.
+specs:
+  build_volume:
+    display: about 9.7 × 6.1 × 6.0 in (reseller listing)
+    confidence: needs-source
+    note: 'Same as the Replicator 2 per reseller listings (one search result: 9.69 × 6.1 × 5.98 in), not confirmed.'
+  bed:
+    confidence: needs-source
+    note: Heated platform expected (ABS-capable); not confirmed from an opened page.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: needs-source
+    note: Wikipedia says the 2X adds ABS and dual-material printing. Filament diameter 1.75 mm recalled from general
+      knowledge.
+model:
+  status: wanted
+sources:
+- id: wp-models
+  title: 'Wikipedia: Cupcake CNC (MakerBot model table)'
+  url: https://en.wikipedia.org/wiki/Cupcake_CNC
+  kind: community

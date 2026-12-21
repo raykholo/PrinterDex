@@ -1,0 +1,31 @@
+id: replicator-mini-plus
+brand: makerbot
+name: Replicator Mini+
+tagline: Updated compact Replicator, 2016
+summary: The 2016 update to the Replicator Mini, launched alongside the Replicator+. Specs here are provisional
+  and need sources.
+released:
+  value: 2016
+  confidence: needs-source
+  note: Search results place the launch in autumn 2016 (promotion to 31 October 2016); no page was opened.
+price:
+  confidence: needs-source
+  note: A launch promotion of US$999 was mentioned in search results; not confirmed.
+predecessor: replicator-mini
+kinematics: cartesian-bed-z
+flags:
+  open_hardware: unknown
+  open_hardware_note: No source read states this model's status.
+specs:
+  build_volume:
+    value:
+      x: 126
+      y: 126
+      z: 101
+    display: about 126 × 126 × 101 mm
+    unit: mm
+    confidence: needs-source
+    note: About 126 × 126 × 101 mm per a B&H listing summary in search results; not opened.
+model:
+  status: wanted
+sources: []

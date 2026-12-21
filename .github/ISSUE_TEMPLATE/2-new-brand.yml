@@ -1,0 +1,39 @@
+name: New brand
+description: Add a maker, open design or community that made printers.
+title: "[brand] <Brand>"
+labels: [new-brand, needs-data]
+body:
+  - type: input
+    id: name
+    attributes: { label: Name }
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes: { label: Kind, options: [Company, Open design (e.g. RailCore, RepRap), Single maker (e.g. a wooden-printer designer), Community] }
+    validations: { required: true }
+  - type: dropdown
+    id: status
+    attributes: { label: Status, options: [Active, Closed, Acquired, Dormant, Community] }
+    validations: { required: true }
+  - type: input
+    id: location
+    attributes: { label: Country and city }
+  - type: input
+    id: years
+    attributes: { label: Founded / closed, placeholder: 2011–2018 }
+  - type: input
+    id: founders
+    attributes: { label: Founders }
+  - type: textarea
+    id: models
+    attributes: { label: Models, description: 'Every model you know of, one per line, oldest first, with years.' }
+  - type: textarea
+    id: links
+    attributes: { label: Links, description: 'Official site (or its web.archive.org copy), GitHub, forums, community repos.' }
+  - type: textarea
+    id: sources
+    attributes: { label: Sources }
+    validations: { required: true }
+  - type: textarea
+    id: story
+    attributes: { label: Short history, description: 'A paragraph or two. Facts need sources.' }

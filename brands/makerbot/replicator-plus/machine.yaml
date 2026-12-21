@@ -1,0 +1,44 @@
+id: replicator-plus
+brand: makerbot
+name: Replicator+
+tagline: Faster, bigger, quieter Replicator, 2016
+summary: The September 2016 update to the 5th Generation Replicator, with a larger build volume. It is the last
+  of the Replicator line before the Method.
+released:
+  value: 2016-09
+  display: September 2016
+  confidence: sourced
+  sources:
+  - wp-models
+price:
+  display: US$1,999 intro / US$2,499 (unconfirmed)
+  confidence: needs-source
+  note: 'Reports differ: an introductory US$1,999 and a US$2,499 review price appeared in search results. Neither
+    page was opened.'
+predecessor: replicator-5th-gen
+kinematics: cartesian-bed-z
+key_facts:
+- value: 295 × 195 × 165
+  label: build volume, mm
+flags:
+  open_hardware: unknown
+  open_hardware_note: Successor to the 5th Generation Replicator, which Wikipedia says was proprietary. No source
+    read states this model's status directly.
+specs:
+  build_volume:
+    value:
+      x: 295
+      y: 195
+      z: 165
+    display: about 295 × 195 × 165 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wp-models
+model:
+  status: wanted
+sources:
+- id: wp-models
+  title: 'Wikipedia: Cupcake CNC (MakerBot model table)'
+  url: https://en.wikipedia.org/wiki/Cupcake_CNC
+  kind: community

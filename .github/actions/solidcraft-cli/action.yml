@@ -1,0 +1,29 @@
+name: Install solidcraft-cli
+description: Downloads a pinned solidcraft-cli release (cached), checks its sha256 and puts it on PATH.
+inputs:
+  version: { description: SolidCraft release, default: "0.68.0" }
+  sha256: { description: sha256 of solidcraft-cli-<version>-linux-x86_64.tar.gz, default: "84ed8fd2a6be37b5229dd54c8ce30a36759a6752ed6f496594a99c52fe27056c" }
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@v4
+      id: cache
+      with:
+        path: ~/.cache/solidcraft-cli/${{ inputs.version }}
+        key: solidcraft-cli-${{ inputs.version }}-${{ inputs.sha256 }}
+    - name: Download
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env: { V: "${{ inputs.version }}", SUM: "${{ inputs.sha256 }}", GH_TOKEN: "${{ github.token }}" }
+      run: |
+        set -euo pipefail
+        d=~/.cache/solidcraft-cli/$V; mkdir -p "$d"; cd "$d"
+        f=solidcraft-cli-$V-linux-x86_64.tar.gz
+        gh release download "v$V" -R tangency-labs/solidcraft -p "$f"
+        echo "$SUM  $f" | sha256sum -c -
+        tar xzf "$f" && rm "$f"
+    - name: Put on PATH (software Vulkan for headless renders)
+      shell: bash
+      run: |
+        sudo apt-get update -qq && sudo apt-get install -y -qq mesa-vulkan-drivers >/dev/null
+        echo "$(dirname "$(find ~/.cache/solidcraft-cli/${{ inputs.version }} -name solidcraft-cli -type f | head -1)")" >> "$GITHUB_PATH"

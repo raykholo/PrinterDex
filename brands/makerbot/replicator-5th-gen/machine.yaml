@@ -1,0 +1,79 @@
+id: replicator-5th-gen
+brand: makerbot
+name: Replicator (5th Generation)
+aliases:
+- Replicator 5th Gen
+- Replicator (2014)
+tagline: WiFi, camera and a smart extruder, announced January 2014
+summary: The "new Replicator" MakerBot announced in January 2014, which CEO Bre Pettis chose not to call the Replicator
+  3. It added WiFi, a camera and a magnetically attached Smart Extruder, and moved MakerBot to proprietary controllers,
+  firmware and the .makerbot file format.
+released:
+  value: 2014-01
+  display: announced 6 January 2014; shipping from February 2014 per Engadget
+  confidence: sourced
+  sources:
+  - wp-models
+  - engadget-5th
+price:
+  value: 2899
+  display: US$2,899 at announcement
+  unit: USD
+  confidence: sourced
+  sources:
+  - engadget-5th
+predecessor: replicator-2
+successor: replicator-plus
+kinematics: cartesian-bed-z
+key_facts:
+- value: 252 × 199 × 150
+  label: build volume, mm
+- value: $2,899
+  label: launch price
+- value: USB, Ethernet, WiFi
+  label: connectivity
+flags:
+  open_hardware: none
+  open_hardware_note: 'Wikipedia: the 5th generation moved from open-source controllers, extruders and firmware
+    to proprietary versions, and from S3G to the .makerbot format.'
+specs:
+  build_volume:
+    value:
+      x: 252
+      y: 199
+      z: 150
+    display: 252 × 199 × 150 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wp-models
+  layer_height:
+    value: 100 micron (0.1 mm) finest
+    confidence: sourced
+    sources:
+    - engadget-5th
+  connectivity:
+    value: USB, Ethernet, WiFi
+    confidence: sourced
+    sources:
+    - engadget-5th
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: needs-source
+    note: PLA per Engadget; diameter 1.75 mm recalled from general knowledge.
+electronics_note: 'Engadget: 3.5-inch colour LCD with a dial, an onboard camera, a magnetically attached Smart Extruder
+  and a platform light that confirms levelling.'
+model:
+  status: wanted
+sources:
+- id: wp-models
+  title: 'Wikipedia: Cupcake CNC (MakerBot model table)'
+  url: https://en.wikipedia.org/wiki/Cupcake_CNC
+  kind: community
+- id: engadget-5th
+  title: 'Engadget: MakerBot announces a new Replicator, a connected 3D printer for $2,899'
+  url: https://www.engadget.com/2014-01-06-makerbot-replicator.html
+  kind: review
+  date: '2014-01-06'

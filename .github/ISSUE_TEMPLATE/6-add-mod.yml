@@ -1,0 +1,41 @@
+name: Add a mod
+description: An upgrade, firmware swap or software for a machine. Mods are kept apart from the stock data.
+title: "[mod] <Machine>: <mod>"
+labels: [add-mod]
+body:
+  - type: input
+    id: machine
+    attributes: { label: Machine, placeholder: printrbot/simple-pro }
+    validations: { required: true }
+  - type: input
+    id: title
+    attributes: { label: Mod name }
+    validations: { required: true }
+  - type: input
+    id: author
+    attributes: { label: Author, description: 'Handle or name of whoever made it.' }
+    validations: { required: true }
+  - type: dropdown
+    id: type
+    attributes: { label: Type, options: [Hardware, Firmware, Software] }
+    validations: { required: true }
+  - type: dropdown
+    id: reversible
+    attributes: { label: Can it be undone?, options: [Yes, No, Partly] }
+    validations: { required: true }
+  - type: textarea
+    id: reversal
+    attributes: { label: How to go back to stock }
+  - type: textarea
+    id: summary
+    attributes: { label: What it does }
+    validations: { required: true }
+  - type: textarea
+    id: parts
+    attributes: { label: Parts needed }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps, description: 'One per line.' }
+  - type: textarea
+    id: links
+    attributes: { label: Links and files, description: 'Repos, files (with licence), guides.' }

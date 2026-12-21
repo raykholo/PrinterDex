@@ -1,0 +1,125 @@
+id: cr-10s
+brand: creality
+name: CR-10S
+tagline: The CR-10, updated in 2018
+summary: >-
+  An updated CR-10 in the same 300 x 300 x 400 mm class. Creality published its factory Marlin firmware on GitHub,
+  but unlike the CR-10 it did not publish hardware files for the S.
+released:
+  value: 2018
+  confidence: sourced
+  sources:
+  - wiki-creality
+  note: Wikipedia lists the CR-10S under 2018.
+price:
+  confidence: needs-source
+  note: A launch price is wanted.
+predecessor: cr-10
+successor: cr-10-v2
+kinematics: cartesian-bed-y
+frame: aluminium extrusion
+key_facts:
+- value: 300 × 300 × 400
+  label: build volume, mm
+flags:
+  open_hardware: partial
+  open_hardware_note: >-
+    Creality3DPrinting/CR-10S contains Marlin firmware only. The CR-10 (not the S) has the full hardware release.
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 400
+    display: 300 × 300 × 400 mm
+    unit: mm
+    confidence: needs-source
+    note: >-
+      The factory Marlin build in the Creality repo sets travel to 310 × 310 × 410, consistent with a 300 × 300
+      × 400 bed. No opened page states the volume outright.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    confidence: needs-source
+    note: 0.4 mm is expected; not confirmed from a page.
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    confidence: needs-source
+    note: 1.75 mm is expected; not confirmed from a page.
+  max_hotend_temp:
+    value: 275
+    display: 275 °C (firmware limit)
+    unit: °C
+    confidence: sourced
+    sources:
+    - gh-cr10s-fw
+    note: A firmware ceiling, not a rated figure.
+  max_bed_temp:
+    value: 150
+    display: 150 °C (firmware limit)
+    unit: °C
+    confidence: sourced
+    sources:
+    - gh-cr10s-fw
+    note: A firmware ceiling, not a rated figure.
+  extruder:
+    confidence: needs-source
+    note: Bowden is expected; not confirmed from a page.
+  weight:
+    confidence: needs-source
+    note: not recorded
+  footprint:
+    confidence: needs-source
+    note: not recorded
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: >-
+      The factory Marlin build sets BOARD_RAMPS_13_EFB as its board define, which is a firmware setting and not
+      evidence of the physical board. Confirm from a teardown.
+  display:
+    value: Full graphic smart controller LCD
+    confidence: sourced
+    sources:
+    - gh-cr10s-fw
+  motion:
+    value: 80 steps/mm on X and Y, 400 on Z, 93 on the extruder
+    confidence: sourced
+    sources:
+    - gh-cr10s-fw
+    note: DEFAULT_AXIS_STEPS_PER_UNIT in the factory Marlin build.
+firmware:
+  mainboard:
+    name: Marlin
+    config: Configuration.h (factory, thermal protection enabled)
+    confidence: sourced
+    sources:
+    - gh-cr10s
+    - gh-cr10s-fw
+workflow:
+- step: Slicer
+  text: Any slicer.
+  alive: true
+- step: Printing
+  text: G-code from SD card or USB.
+  alive: true
+model:
+  status: wanted
+sources:
+- id: wiki-creality
+  title: 'Wikipedia: Creality'
+  url: https://en.wikipedia.org/wiki/Creality
+  kind: community
+- id: gh-cr10s
+  title: Creality3DPrinting/CR-10S repository
+  url: https://github.com/Creality3DPrinting/CR-10S
+  kind: manufacturer
+  note: Holds a Marlin firmware folder and a README only; no hardware files.
+- id: gh-cr10s-fw
+  title: CR-10S Marlin Configuration.h (factory thermal protection enabled)
+  url: >-
+    https://github.com/Creality3DPrinting/CR-10S/blob/master/CR-10s%20Firmware%20(Marlin)/CR10S-Factory-Thermal-Protection-Enabled/Marlin/Configuration.h
+  kind: source-code
+  note: >-
+    X/Y_MAX_POS 310, Z_MAX_POS 410, HEATER_0_MAXTEMP 275, BED_MAXTEMP 150, full graphic smart controller.

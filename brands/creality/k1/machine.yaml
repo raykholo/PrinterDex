@@ -1,0 +1,138 @@
+id: k1
+brand: creality
+name: K1
+tagline: Creality's first high-speed enclosed CoreXY
+summary: >-
+  A fast, enclosed 220 x 220 x 250 mm CoreXY printer with a direct-drive extruder, automatic bed levelling and a
+  4.3-inch touchscreen. It runs a limited version of Klipper that Creality customised. It launched at US$599, and
+  Tom's Hardware compared it to the Bambu Lab X1 Carbon and P1P.
+released:
+  value: 2023
+  confidence: sourced
+  sources:
+  - wiki-creality
+  note: Wikipedia lists the K1 under 2023.
+price:
+  value: 599
+  display: US$599 (Tom's Hardware review)
+  confidence: sourced
+  sources:
+  - toms-k1
+  note: Review date not captured.
+successor_note: 'K1 Max and K1C followed (Wikipedia: K1C 2024).'
+kinematics: corexy
+kinematics_note: Creality sells the K1 as CoreXY; a page that states it is still wanted.
+frame: enclosed body
+key_facts:
+- value: 220 × 220 × 250
+  label: build volume, mm
+- value: Klipper
+  label: limited, customised
+flags:
+  open_hardware: unknown
+  open_hardware_note: >-
+    No K1 hardware repository was found on Creality3DPrinting. Creality's CrealityOfficial org has Klipper forks
+    for other models.
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 250
+    display: 220 × 220 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - toms-k1
+  bed:
+    value: Coated steel flex plate
+    confidence: sourced
+    sources:
+    - toms-k1
+  bed_levelling:
+    value: Automatic
+    confidence: sourced
+    sources:
+    - toms-k1
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - toms-k1
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    confidence: needs-source
+    note: 1.75 mm expected; not confirmed from a page.
+  extruder:
+    value: Direct drive
+    confidence: sourced
+    sources:
+    - toms-k1
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - toms-k1
+    note: Tom's Hardware lists the materials as "up to 300 degrees".
+  connectivity:
+    value: LAN, Creality Cloud, USB flash disk
+    confidence: sourced
+    sources:
+    - toms-k1
+  footprint:
+    value: 355 × 355 × 480 mm
+    confidence: sourced
+    sources:
+    - toms-k1
+  weight:
+    value: 12.5
+    display: 12.5 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - toms-k1
+  max_bed_temp:
+    confidence: needs-source
+    note: not recorded
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: not recorded
+  display:
+    value: 4.3-inch colour touchscreen
+    confidence: sourced
+    sources:
+    - toms-k1
+  probe:
+    confidence: needs-source
+    note: not recorded
+firmware:
+  mainboard:
+    name: Klipper (limited Creality version)
+    confidence: sourced
+    sources:
+    - toms-k1
+workflow:
+- step: Slicer
+  text: Creality Print, or any slicer.
+  alive: true
+- step: Printing
+  text: Over LAN, Creality Cloud, or USB flash disk.
+  alive: true
+workflow_note: Cloud features depend on Creality Cloud; USB and LAN printing do not.
+model:
+  status: wanted
+sources:
+- id: wiki-creality
+  title: 'Wikipedia: Creality'
+  url: https://en.wikipedia.org/wiki/Creality
+  kind: community
+- id: toms-k1
+  title: 'Tom''s Hardware: Creality K1 review'
+  url: https://www.tomshardware.com/reviews/creality-k1
+  kind: review

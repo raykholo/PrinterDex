@@ -1,0 +1,175 @@
+id: cr-10
+brand: creality
+name: CR-10
+tagline: Creality's first big-bed printer, and its first open-hardware release
+summary: >-
+  A 300 x 300 x 400 mm Cartesian bed-slinger sold as a DIY kit, first listed in 2016. Creality later published its
+  2D drawings, 3D models, board files, BOM and Marlin firmware on GitHub, and the printer is OSHWA certified (UID
+  CN000005).
+aliases:
+- CR-10 300
+- Creality CR-10
+released:
+  value: 2016
+  confidence: sourced
+  sources:
+  - wiki-creality
+  note: Wikipedia lists the CR-10 under 2016. CNX Software reviewed it in April 2017.
+price:
+  value: 405.99
+  display: US$405.99 (kit, April 2017 review)
+  confidence: sourced
+  sources:
+  - cnx-cr10
+  note: A launch or list price from the maker is wanted.
+successor: cr-10s
+kinematics: cartesian-bed-y
+frame: aluminium extrusion
+key_facts:
+- value: 300 × 300 × 400
+  label: build volume, mm
+- value: OSHWA CN000005
+  label: certified open hardware
+flags:
+  open_hardware: full
+  open_hardware_note: >-
+    Creality3DPrinting/CR-10 holds 2D drawings, 3D models, BOM, circuit diagrams, wiring and Marlin firmware. README:
+    OSHWA certified (UID CN000005), hardware and software GPL v3, documentation CC BY-SA 4.0.
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 400
+    display: 300 × 300 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cnx-cr10
+    - gh-cr10-fw
+    note: The factory Marlin build sets axis travel to 310 × 310 × 410.
+  bed:
+    confidence: needs-source
+    note: >-
+      Heated (firmware has a bed thermistor and BED_MAXTEMP 150, so a heated bed is implied). Plate material not
+      confirmed from a page.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - cnx-cr10
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    confidence: needs-source
+    note: 1.75 mm is the usual figure for the CR-10; no page opened for this build says so.
+  extruder:
+    confidence: needs-source
+    note: Bowden extruder is widely reported for the original CR-10; not confirmed from a page.
+  max_hotend_temp:
+    value: 275
+    display: 275 °C (firmware limit, HEATER_0_MAXTEMP)
+    unit: °C
+    confidence: sourced
+    sources:
+    - gh-cr10-fw
+    note: A firmware ceiling, not a rated figure.
+  max_bed_temp:
+    value: 150
+    display: 150 °C (firmware limit, BED_MAXTEMP)
+    unit: °C
+    confidence: sourced
+    sources:
+    - gh-cr10-fw
+    note: A firmware ceiling, not a rated figure.
+  homing:
+    value: X, Y and Z home to minimum (front left, bed down)
+    confidence: sourced
+    sources:
+    - gh-cr10-fw
+    note: X_HOME_DIR, Y_HOME_DIR and Z_HOME_DIR are all -1.
+  weight:
+    confidence: needs-source
+    note: not recorded
+  footprint:
+    confidence: needs-source
+    note: not recorded
+electronics:
+  mainboard:
+    value: CR-10 Motherboard (Creality, 8-bit Marlin board)
+    confidence: sourced
+    sources:
+    - gh-cr10
+    - gh-cr10-fw
+    note: >-
+      The repo has the board layout and BOM under Circuit diagram/Motherboard. The Marlin build sets MOTHERBOARD
+      63.
+  mcu:
+    confidence: needs-source
+    note: Not confirmed; the BOM in the repo (CR-10 Motherboard BOM.xlsx) would settle it.
+  drivers:
+    confidence: needs-source
+    note: Believed to be socketed stepper modules; confirm from the board BOM in the repo.
+  display:
+    value: RepRapDiscount Full Graphic Smart Controller compatible LCD with dial
+    confidence: sourced
+    sources:
+    - gh-cr10-fw
+    note: The factory firmware enables REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER.
+  motion:
+    value: 80 steps/mm on X and Y, 400 on Z, 93 on the extruder
+    confidence: sourced
+    sources:
+    - gh-cr10-fw
+    note: DEFAULT_AXIS_STEPS_PER_UNIT in the factory Marlin build.
+  psu:
+    confidence: needs-source
+    note: not recorded
+electronics_note: >-
+  Creality published the CR-10 motherboard schematic, PCB file, BOM and wiring diagram in its GitHub repo.
+firmware:
+  mainboard:
+    name: Marlin
+    config: Configuration.h (CR-10-300)
+    confidence: sourced
+    sources:
+    - gh-cr10-fw
+    note: Source is published in the Creality3DPrinting/CR-10 repo, Firmware/Marlin.
+workflow:
+- step: Slicer
+  text: Any slicer; Creality shipped a Cura-based build on the SD card.
+  alive: true
+- step: Printing
+  text: G-code from SD card or USB.
+  alive: true
+model:
+  status: wanted
+  note: >-
+    Creality published 3D models and 2D drawings of the CR-10 frame parts; these could seed a SolidCraft model.
+sources:
+- id: wiki-creality
+  title: 'Wikipedia: Creality'
+  url: https://en.wikipedia.org/wiki/Creality
+  kind: community
+- id: gh-cr10
+  title: Creality3DPrinting/CR-10 repository
+  url: https://github.com/Creality3DPrinting/CR-10
+  kind: manufacturer
+  note: >-
+    README: OSHWA certified, UID CN000005. Hardware and software GPL v3, documentation CC BY-SA 4.0. Folders: 2D,
+    3D, BOM, Circuit diagram, Firmware, Wire.
+- id: gh-cr10-fw
+  title: CR-10 Marlin Configuration.h (CR-10-300)
+  url: https://github.com/Creality3DPrinting/CR-10/blob/master/Firmware/Marlin/Configuration.h
+  kind: source-code
+  note: >-
+    MOTHERBOARD 63, X/Y_MAX_POS 310, Z_MAX_POS 410, HEATER_0_MAXTEMP 275, BED_MAXTEMP 150, REPRAP_DISCOUNT_FULL_GRAPHIC_SMART_CONTROLLER,
+    steps/mm 80/80/400/93.
+- id: cnx-cr10
+  title: 'CNX Software: Creality CR-10 3D printer review, part 1'
+  url: >-
+    https://www.cnx-software.com/2017/04/04/creality-cr-10-3d-printer-review-part-1-unboxing-setup-and-first-prints/
+  kind: review
+  date: '2017-04-04'

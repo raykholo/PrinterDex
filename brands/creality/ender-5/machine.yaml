@@ -1,0 +1,103 @@
+id: ender-5
+brand: creality
+name: Ender-5
+tagline: Creality's cube-frame Ender
+summary: >-
+  A box-frame Cartesian printer with a 220 x 220 x 300 mm volume, a fixed print head gantry and a bed that moves
+  in Z, with the Y axis driven by one motor on both sides. It keeps the Ender-3's X/Y size and adds Z height, a
+  magnetic bed sticker and a Mean Well 350 W supply.
+released:
+  confidence: needs-source
+  note: Release year not confirmed; Wikipedia's model list does not include the Ender-5.
+price:
+  confidence: needs-source
+  note: Creality's blog says "about $300 to $350" with no date; a launch price is wanted.
+successor: ender-5-pro
+kinematics: cartesian-bed-z
+frame: aluminium extrusion cube with 2040 uprights
+key_facts:
+- value: 220 × 220 × 300
+  label: build volume, mm
+flags:
+  open_hardware: unknown
+  open_hardware_note: No Ender-5 repository on Creality3DPrinting; only an Ender-5-Pro README.
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 300
+    display: 220 × 220 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - creality-blog-e5
+  bed:
+    value: Heated, magnetic sticker platform
+    confidence: sourced
+    sources:
+    - creality-blog-e5
+  bed_levelling:
+    value: Manual; a BLTouch can be added
+    confidence: sourced
+    sources:
+    - creality-blog-e5
+  extruder:
+    value: Bowden, normal (plastic) extruder frame
+    confidence: sourced
+    sources:
+    - creality-blog-e5
+    - mh-guide
+  footprint:
+    value: 440 × 410 × 465 mm
+    display: 440 × 410 × 465 mm
+    confidence: sourced
+    sources:
+    - creality-blog-e5
+  nozzle:
+    confidence: needs-source
+    note: not recorded
+  filament:
+    confidence: needs-source
+    note: 1.75 mm expected; not confirmed from a page.
+  weight:
+    confidence: needs-source
+    note: not recorded
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: >-
+      Creality's blog calls it an "industrial circuit board and build-in motherboard"; the exact board and revision
+      are not stated.
+  psu:
+    value: Mean Well 350 W, 24 V
+    confidence: sourced
+    sources:
+    - creality-blog-e5
+  drivers:
+    confidence: needs-source
+    note: not recorded
+firmware:
+  mainboard:
+    name: Marlin (modified)
+    confidence: sourced
+    sources:
+    - creality-blog-e5
+workflow:
+- step: Slicer
+  text: Any slicer.
+  alive: true
+- step: Printing
+  text: G-code from SD card or USB.
+  alive: true
+model:
+  status: wanted
+sources:
+- id: creality-blog-e5
+  title: 'Creality: The Difference among Ender-5, Ender-5 Plus and Ender-5 Pro'
+  url: https://www.creality.com/blog/the-difference-among-ender-5-ender-5-plus-and-ender-5-pro
+  kind: manufacturer
+- id: mh-guide
+  title: 'MatterHackers: Choosing the Best Creality 3D Printer, comparison guide'
+  url: https://www.matterhackers.com/articles/Creality%20Comparison%20Guide
+  kind: review

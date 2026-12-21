@@ -1,0 +1,89 @@
+id: creality
+name: Creality
+aliases: [Creality 3D, Shenzhen Creality 3D Technology]
+summary: >-
+  Shenzhen maker of low-cost FDM printers, founded in 2014. Its CR-10 and Ender series made large and budget
+  printers common, and Creality published hardware files for the Ender-3 and CR-10 on GitHub.
+accent: "#1b6fe8"
+accent_dark: "#5aa0ff"
+kind: company
+status: active
+country: { value: China, confidence: sourced, sources: [wiki-creality] }
+city: { value: Shenzhen, confidence: sourced, sources: [wiki-creality] }
+founded: { value: 2014, confidence: sourced, sources: [wiki-creality] }
+founders:
+  value: "Chen Chun (Jack Chen), Ao Danjun (Adun Ao), Liu Huilin (Fred Liu), Tang Jingke (Michael Tang)"
+  confidence: sourced
+  sources: [wiki-creality]
+  note: Wikipedia says the four met at a 3D-printing exhibition.
+story: |
+  Creality was founded in Shenzhen in 2014 and grew on cheap, hackable kits: the **CR-10** (2016) made a
+  300 mm bed affordable, and the **Ender-3** (2018) became the default first printer for a generation of makers.
+
+  Two of the lines were released as open hardware. Creality's GitHub (`Creality3DPrinting`) holds the Ender-3
+  (mechanical drawings, PCB files, wiring, Marlin firmware, GPL-3.0) and the CR-10 (OSHWA certified, UID
+  CN000005). Repositories for the CR-10S, CR-10 V2 and Ender-5 Pro exist but hold only firmware or a README.
+
+  Creality changed mainboards inside several models without renaming them, for example the 8-bit Melzi-type
+  boards and the later 32-bit V4.2.2 on the Ender-3 and Ender-3 Pro. PrinterDex records each board and its
+  source rather than picking one. Recent lines such as the K1 and Ender-3 V3 KE run Klipper-based firmware.
+links:
+  - { title: creality.com, url: "https://www.creality.com", kind: official }
+  - { title: Creality3DPrinting on GitHub, url: "https://github.com/Creality3DPrinting", kind: repo }
+  - { title: CrealityOfficial on GitHub, url: "https://github.com/CrealityOfficial", kind: repo }
+community_repos:
+  - { title: "Creality3DPrinting/Ender-3: firmware, mechanical, PCB, wiring (GPL-3.0)", url: "https://github.com/Creality3DPrinting/Ender-3", kind: repo }
+  - { title: "Creality3DPrinting/CR-10: OSHWA certified hardware release", url: "https://github.com/Creality3DPrinting/CR-10", kind: repo }
+  - { title: "Creality3DPrinting/CR-10S: Marlin firmware", url: "https://github.com/Creality3DPrinting/CR-10S", kind: repo }
+  - { title: "Creality3DPrinting/CR10-Melzi-1.1.2: CR-10 motherboard", url: "https://github.com/Creality3DPrinting/CR10-Melzi-1.1.2", kind: repo }
+family:
+  - { name: CR-10, machine: cr-10, years: "2016" }
+  - { name: CR-10 S4 }
+  - { name: CR-10 S5 }
+  - { name: Ender 2, years: "2017" }
+  - { name: CR-10 Mini, years: "2017" }
+  - { name: Ender 3, machine: ender-3, years: "2018" }
+  - { name: CR-10S, machine: cr-10s, years: "2018" }
+  - { name: CR-X, years: "2018" }
+  - { name: Ender 3 Pro, machine: ender-3-pro, years: "2018" }
+  - { name: Ender 5, machine: ender-5 }
+  - { name: Ender 5 Pro, machine: ender-5-pro }
+  - { name: Ender 5 Plus, machine: ender-5-plus }
+  - { name: CR-10 V2, machine: cr-10-v2 }
+  - { name: CR-6 SE, years: "2020" }
+  - { name: Ender 3 V2, machine: ender-3-v2, years: "2020" }
+  - { name: Ender 3 Max, years: "2020" }
+  - { name: Ender 2 Pro, years: "2021" }
+  - { name: CR-10 Smart, years: "2021" }
+  - { name: Ender 3 S1, years: "2021" }
+  - { name: Ender 3 S1 Pro, years: "2022" }
+  - { name: Ender 3 S1 Plus, years: "2022" }
+  - { name: Ender 3 Neo, years: "2022" }
+  - { name: Ender 3 V2 Neo, years: "2022" }
+  - { name: Ender 3 Max Neo, years: "2022" }
+  - { name: K1, machine: k1, years: "2023" }
+  - { name: K1 Max, years: "2023" }
+  - { name: Ender 3 V3 SE, years: "2023" }
+  - { name: Ender 3 V3 KE, years: "2023" }
+  - { name: CR-10 SE, years: "2023" }
+  - { name: K1C, years: "2024" }
+  - { name: K1 SE, years: "2024" }
+  - { name: K2 Plus, years: "2024" }
+  - { name: Ender 3 V3, years: "2024" }
+  - { name: Ender 3 V3 Plus, years: "2024" }
+  - { name: K2 Pro, years: "2025" }
+  - { name: K2 Standard, years: "2025" }
+  - { name: Ender 3 Hi, years: "2025" }
+  - { name: Hi Combo, years: "2025" }
+  - { name: K2 Max AI, years: "2026" }
+  - { name: Sermoon S1, years: "2026" }
+  - { name: K3, years: "2026" }
+  - { name: Ender 3 V3 Neo, years: "2026" }
+  - { name: Ender 3 V3 Mega, years: "2026" }
+maintainers: [ray]
+sources:
+  - id: wiki-creality
+    title: "Wikipedia: Creality"
+    url: "https://en.wikipedia.org/wiki/Creality"
+    kind: community
+    note: Source of the founding date, founders, city and the model years in the family list.

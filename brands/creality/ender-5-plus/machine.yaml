@@ -1,0 +1,147 @@
+id: ender-5-plus
+brand: creality
+name: Ender-5 Plus
+tagline: 'The big Ender: 350 x 350 x 400 mm with BLTouch and a touchscreen'
+summary: >-
+  A large cube-frame printer with a 350 x 350 x 400 mm tempered-glass bed, dual Z leadscrews, a BLTouch probe, filament
+  run-out sensor and a 4.3-inch colour touchscreen. It uses a 500 W power supply.
+released:
+  confidence: needs-source
+  note: Release year not confirmed; Wikipedia's model list does not include the Ender-5 Plus.
+price:
+  confidence: needs-source
+  note: not recorded
+predecessor: ender-5-pro
+kinematics: cartesian-bed-z
+frame: aluminium extrusion cube
+key_facts:
+- value: 350 × 350 × 400
+  label: build volume, mm
+- value: BLTouch
+  label: auto levelling
+flags:
+  open_hardware: unknown
+  open_hardware_note: No Ender-5 Plus repository on Creality3DPrinting.
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+    - value:
+        x: 350
+        y: 350
+        z: 400
+      display: 350 × 350 × 400 mm
+      sources:
+      - wevolver-e5plus
+      - creality-blog-e5
+    - value:
+        x: 250
+        y: 350
+        z: 400
+      display: 250 × 350 × 400 mm
+      sources:
+      - mh-guide
+      note: Probably a typo in the guide, but the source says so.
+    note: One source disagrees on X.
+  bed:
+    value: Heated tempered glass plate
+    confidence: sourced
+    sources:
+    - wevolver-e5plus
+    - creality-blog-e5
+  bed_levelling:
+    value: BLTouch probe
+    confidence: sourced
+    sources:
+    - wevolver-e5plus
+    - creality-blog-e5
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wevolver-e5plus
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - wevolver-e5plus
+  extruder:
+    value: Bowden, injection-moulded housing, with filament run-out sensor
+    confidence: sourced
+    sources:
+    - mh-guide
+    - wevolver-e5plus
+  max_bed_temp:
+    value: 110
+    display: 110 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - wevolver-e5plus
+  max_hotend_temp:
+    confidence: needs-source
+    note: >-
+      Wevolver prints "≤260 ℃" against "Heatbed Maximum Temperature" and "≤110 ℃" against "Print Platform", which
+      looks swapped; the nozzle figure needs a clean source.
+  footprint:
+    value: 632 × 666 × 619 mm
+    confidence: sourced
+    sources:
+    - wevolver-e5plus
+  weight:
+    confidence: needs-source
+    note: not recorded
+  connectivity:
+    value: SD card; online web interface listed
+    confidence: sourced
+    sources:
+    - wevolver-e5plus
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: >-
+      not recorded; Wevolver lists "Silent Board: No". The Creality silent-board page does not confirm this model.
+  drivers:
+    value: Reliable, not quiet
+    confidence: sourced
+    sources:
+    - mh-guide
+    note: 'MatterHackers: "reliable, but not quiet".'
+  display:
+    value: 4.3-inch colour touchscreen
+    confidence: sourced
+    sources:
+    - wevolver-e5plus
+    - creality-blog-e5
+  psu:
+    value: 24 V, 21 A (max 550 W)
+    confidence: sourced
+    sources:
+    - wevolver-e5plus
+    note: Wevolver text elsewhere says 500 W.
+workflow:
+- step: Slicer
+  text: Any slicer.
+  alive: true
+- step: Printing
+  text: G-code from SD card or USB.
+  alive: true
+model:
+  status: wanted
+sources:
+- id: creality-blog-e5
+  title: 'Creality: The Difference among Ender-5, Ender-5 Plus and Ender-5 Pro'
+  url: https://www.creality.com/blog/the-difference-among-ender-5-ender-5-plus-and-ender-5-pro
+  kind: manufacturer
+- id: mh-guide
+  title: 'MatterHackers: Choosing the Best Creality 3D Printer, comparison guide'
+  url: https://www.matterhackers.com/articles/Creality%20Comparison%20Guide
+  kind: review
+- id: wevolver-e5plus
+  title: 'Wevolver: Creality Ender 5 Plus tech specs'
+  url: https://wevolver.com/specs/creality-ender-5-plus
+  kind: community

@@ -1,0 +1,157 @@
+id: ender-3-pro
+brand: creality
+name: Ender-3 Pro
+tagline: The Ender-3 with a magnetic bed and a Mean Well supply
+summary: >-
+  An Ender-3 with a removable magnetic flexible build plate and a Mean Well power supply. Its mainboard changed
+  during production without a new model name: reviews show a 32-bit V4.2.2 with non-silent drivers, and Creality
+  says the older V1.1.4 and V1.1.5 boards have stopped selling.
+released:
+  value: 2018
+  confidence: sourced
+  sources:
+  - wiki-creality
+  - creality-blog-e5
+  note: Wikipedia lists 2018; Creality's blog says the Ender-3 was upgraded to the Pro in 2018.
+price:
+  value: 240
+  display: US$240 (review, retail)
+  confidence: sourced
+  sources:
+  - toms-e3pro
+  note: 'Tom''s Hardware: "retailing for a very-reasonable $240". Date of review unknown.'
+predecessor: ender-3
+successor: ender-3-v2
+kinematics: cartesian-bed-y
+frame: aluminium V-slot extrusion
+key_facts:
+- value: 220 × 220 × 250
+  label: build volume, mm
+- value: 350 W
+  label: Mean Well PSU
+flags:
+  open_hardware: unknown
+  open_hardware_note: >-
+    Creality's GitHub has no Ender-3 Pro repository. The Ender-3 repo is for the original machine.
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 250
+    display: 220 × 220 × 250 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - toms-e3pro
+  bed:
+    value: Removable flexible textured magnetic sheet on a heated bed
+    confidence: sourced
+    sources:
+    - toms-e3pro
+  bed_levelling:
+    value: Manual, four thumbscrews
+    confidence: sourced
+    sources:
+    - toms-e3pro
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - toms-e3pro
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - toms-e3pro
+  extruder:
+    value: Bowden, injection-moulded housing
+    confidence: sourced
+    sources:
+    - toms-e3pro
+  connectivity:
+    value: microSD, USB
+    confidence: sourced
+    sources:
+    - toms-e3pro
+  footprint:
+    value: 445 × 432 × 457 mm
+    display: 17.5 × 17 × 18 in (445 × 432 × 457 mm)
+    confidence: sourced
+    sources:
+    - toms-e3pro
+  weight:
+    confidence: needs-source
+    note: not recorded
+electronics:
+  mainboard:
+    confidence: disputed
+    values:
+    - value: Creality V4.2.2 (32-bit), non-silent drivers
+      display: V4.2.2 (32-bit); Tom's Hardware found HR4988 drivers
+      sources:
+      - toms-e3pro
+      - creality-silent
+    - value: Creality V1.1.4 / V1.1.5 (8-bit)
+      display: V1.1.4 or V1.1.5 (8-bit)
+      sources:
+      - creality-silent
+      note: >-
+        The Creality page only says these board versions "have stopped selling", not which model carried them. A
+        per-model source and the cut-over date are wanted.
+    note: >-
+      Board changed during production without a new model name, and "silent" is not a function of the board version.
+      Needs a teardown or dated Creality source for each revision.
+  drivers:
+    value: A4988-class (marked HR4988) on the 4.2.2 review unit
+    confidence: sourced
+    sources:
+    - toms-e3pro
+    note: 'Tom''s Hardware: "HR4988 stepper drivers, which can create a noticeable amount of noise".'
+  display:
+    value: 3.25-inch LCD with dial button
+    confidence: sourced
+    sources:
+    - toms-e3pro
+  psu:
+    value: Mean Well, 350 W
+    confidence: sourced
+    sources:
+    - toms-e3pro
+electronics_note: >-
+  Silent-board variants of the Ender-3 Pro exist in the aftermarket (V4.2.7 with TMC2225); that board is a Creality
+  upgrade part, not stock.
+workflow:
+- step: Slicer
+  text: Creality Slicer (Cura-based) on the SD card; any slicer works.
+  alive: true
+- step: Printing
+  text: G-code from microSD or USB.
+  alive: true
+model:
+  status: wanted
+sources:
+- id: wiki-creality
+  title: 'Wikipedia: Creality'
+  url: https://en.wikipedia.org/wiki/Creality
+  kind: community
+- id: creality-blog-e5
+  title: 'Creality: The Difference among Ender-5, Ender-5 Plus and Ender-5 Pro'
+  url: https://www.creality.com/blog/the-difference-among-ender-5-ender-5-plus-and-ender-5-pro
+  kind: manufacturer
+- id: creality-silent
+  title: 'Creality: Silent Mainboard V4.2.7 product page'
+  url: https://www.creality3dofficial.com/products/creality-silent-mainboard-v4-2-7
+  kind: manufacturer
+  note: >-
+    States Ender-3, Ender-3 Pro, 3V2 and Ender-5 Pro come with the 4.2.2 board (32 bit), and that V1.1.4 and V1.1.5
+    have stopped selling.
+- id: toms-e3pro
+  title: 'Tom''s Hardware: Creality Ender 3 Pro review'
+  url: https://www.tomshardware.com/uk/reviews/creality-ender-3-pro-3d-printer
+  kind: review
+  note: Ships with the V4.2.2 board and HR4988 drivers; $240; spec table.

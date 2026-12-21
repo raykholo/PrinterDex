@@ -1,0 +1,137 @@
+id: cr-10-v2
+brand: creality
+name: CR-10 V2
+tagline: The CR-10 with a Creality-designed board and TMC2208 drivers
+summary: >-
+  A 300 x 300 x 400 mm Bowden bed-slinger that replaced the CR-10 with Creality's own mainboard with TMC2208 drivers,
+  a 24 V Mean Well supply and a separate control box. Creality's GitHub has a CR10-V2 repository, but it holds only
+  a one-line README.
+released:
+  confidence: needs-source
+  note: Release year not confirmed. Wikipedia's model list does not include the CR-10 V2.
+price:
+  confidence: disputed
+  values:
+  - value: 599
+    display: US$599 list (MatterHackers, marked unavailable)
+    sources:
+    - mh-cr10v2
+  - value: 380
+    display: about £380 (UK, Raspberry Pi magazine review)
+    sources:
+    - rpi-cr10v2
+  note: >-
+    Two currencies and two dates; they may both be right. A dated Creality launch price is wanted.
+predecessor: cr-10s
+kinematics: cartesian-bed-y
+frame: aluminium extrusion
+key_facts:
+- value: 300 × 300 × 400
+  label: build volume, mm
+- value: TMC2208
+  label: silent drivers
+flags:
+  open_hardware: unknown
+  open_hardware_note: Creality3DPrinting/CR10-V2 has a one-line README and no files.
+specs:
+  build_volume:
+    value:
+      x: 300
+      y: 300
+      z: 400
+    display: 300 × 300 × 400 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - mh-cr10v2
+    - rpi-cr10v2
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - mh-cr10v2
+    - rpi-cr10v2
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - mh-cr10v2
+  extruder:
+    value: Bowden (Titan direct drive was an optional extra)
+    confidence: sourced
+    sources:
+    - rpi-cr10v2
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - mh-cr10v2
+  max_bed_temp:
+    value: 100
+    display: 100 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - mh-cr10v2
+  bed_levelling:
+    value: Manual, with an optional BLTouch
+    confidence: sourced
+    sources:
+    - rpi-cr10v2
+    note: >-
+      MatterHackers' listing says "automatic and manual"; the Raspberry Pi review says BLTouch is an add-on, so
+      stock is treated as manual.
+  weight:
+    value: 11.5
+    display: 11.5 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - mh-cr10v2
+  footprint:
+    confidence: needs-source
+    note: not recorded
+electronics:
+  mainboard:
+    value: New Creality mainboard (name and revision not stated)
+    confidence: sourced
+    sources:
+    - mh-cr10v2
+    note: >-
+      MatterHackers: "a new Creality motherboard with TMC 2208 drivers". The board revision is wanted.
+  drivers:
+    confidence: needs-source
+    note: TMC2208 per MatterHackers; soldered or socketed is not stated.
+  psu:
+    value: 24 V Mean Well
+    confidence: sourced
+    sources:
+    - mh-cr10v2
+  display:
+    confidence: needs-source
+    note: not recorded
+electronics_note: The Raspberry Pi review notes the control board and power supply sit in an external unit.
+workflow:
+- step: Slicer
+  text: A Creality-branded Cura build is included.
+  alive: true
+- step: Printing
+  text: G-code from SD card or USB.
+  alive: true
+model:
+  status: wanted
+sources:
+- id: mh-cr10v2
+  title: 'MatterHackers: Creality3D CR-10 V2 3D Printer'
+  url: https://matterhackers.com/store/l/creality3d-cr-10-v2-3d-printer/sk/M5QHDPZ7
+  kind: listing
+- id: rpi-cr10v2
+  title: 'Raspberry Pi Official Magazine: Creality CR-10 V2 review'
+  url: https://magazine.raspberrypi.com/articles/creality-cr-10-v2-review
+  kind: review

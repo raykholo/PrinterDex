@@ -1,0 +1,161 @@
+id: ender-5-pro
+brand: creality
+name: Ender-5 Pro
+tagline: The Ender-5 with a silent board, metal extruder frame and Capricorn tubing
+summary: >-
+  An Ender-5 refreshed with a silent mainboard with TMC2208 drivers, an all-metal extruder frame and Capricorn PTFE
+  tubing, same 220 x 220 x 300 mm volume. Its mainboard is disputed: Creality's blog says V1.15, while Creality's
+  board page and MatterHackers say 4.2.2.
+released:
+  confidence: needs-source
+  note: Release year not confirmed; Wikipedia's model list does not include the Ender-5 Pro.
+price:
+  value: 420
+  display: US$420 list (MatterHackers; structured data on the same page shows $335)
+  confidence: sourced
+  sources:
+  - mh-e5pro
+  note: Page inconsistent; a launch price is wanted.
+predecessor: ender-5
+successor: ender-5-plus
+kinematics: cartesian-bed-z
+frame: aluminium extrusion cube
+key_facts:
+- value: 220 × 220 × 300
+  label: build volume, mm
+- value: TMC2208
+  label: silent drivers
+flags:
+  open_hardware: unknown
+  open_hardware_note: Creality3DPrinting/Ender-5-Pro exists but holds only a one-line README.
+specs:
+  build_volume:
+    value:
+      x: 220
+      y: 220
+      z: 300
+    display: 220 × 220 × 300 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - mh-e5pro
+    - creality-blog-e5
+  bed:
+    value: Heated, magnetic flex plate
+    confidence: sourced
+    sources:
+    - mh-e5pro
+  bed_levelling:
+    value: Manual, thumbwheels and springs
+    confidence: sourced
+    sources:
+    - mh-guide
+  nozzle:
+    value: 0.4
+    display: 0.4 mm brass (0.3 and 0.2 mm swappable)
+    unit: mm
+    confidence: sourced
+    sources:
+    - mh-e5pro
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    confidence: needs-source
+    note: 1.75 mm expected; MatterHackers lists the nozzle line as "1.75mm x 0.4mm".
+  extruder:
+    value: Bowden, all-metal housing, Capricorn PTFE tubing
+    confidence: sourced
+    sources:
+    - creality-blog-e5
+    - mh-guide
+  max_hotend_temp:
+    value: 260
+    display: 260 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - mh-e5pro
+  max_bed_temp:
+    value: 135
+    display: 135 °C (MatterHackers listing)
+    unit: °C
+    confidence: sourced
+    sources:
+    - mh-e5pro
+    note: Creality's blog only says the bed reaches 100 °C faster.
+  weight:
+    value: 11.8
+    display: 26 lb (about 11.8 kg)
+    unit: kg
+    confidence: sourced
+    sources:
+    - mh-e5pro
+  footprint:
+    confidence: needs-source
+    note: not recorded
+electronics:
+  mainboard:
+    confidence: disputed
+    values:
+    - value: Creality V1.15 silent board, TMC2208
+      display: V1.15 silent board (Marlin 1.1.8, bootloader, thermal runaway protection)
+      sources:
+      - creality-blog-e5
+    - value: Creality V4.2.2 silent board, TMC2208
+      display: V4.2.2 (32-bit) silent board with TMC2208
+      sources:
+      - mh-e5pro
+      - creality-silent
+    note: >-
+      Board changed or is mis-stated. Creality's blog (undated) and its board page disagree; the cut-over date and
+      serial range are not documented in any source opened.
+  drivers:
+    value: TMC2208
+    confidence: sourced
+    sources:
+    - creality-blog-e5
+    - mh-e5pro
+  psu:
+    confidence: disputed
+    values:
+    - value: Mean Well 350 W, 24 V
+      display: 350 W
+      sources:
+      - creality-blog-e5
+    - value: 270 W, 24 V output
+      display: 270 W
+      sources:
+      - mh-e5pro
+    note: Two different power ratings.
+  display:
+    confidence: needs-source
+    note: not recorded
+workflow:
+- step: Slicer
+  text: Any slicer.
+  alive: true
+- step: Printing
+  text: G-code from SD card or USB.
+  alive: true
+model:
+  status: wanted
+sources:
+- id: creality-blog-e5
+  title: 'Creality: The Difference among Ender-5, Ender-5 Plus and Ender-5 Pro'
+  url: https://www.creality.com/blog/the-difference-among-ender-5-ender-5-plus-and-ender-5-pro
+  kind: manufacturer
+- id: creality-silent
+  title: 'Creality: Silent Mainboard V4.2.7 product page'
+  url: https://www.creality3dofficial.com/products/creality-silent-mainboard-v4-2-7
+  kind: manufacturer
+  note: >-
+    States Ender-3, Ender-3 Pro, 3V2 and Ender-5 Pro come with the 4.2.2 board (32 bit), and that V1.1.4 and V1.1.5
+    have stopped selling.
+- id: mh-e5pro
+  title: 'MatterHackers: Creality3D Ender 5 Pro 3D Printer Kit'
+  url: https://www.matterhackers.com/store/l/creality3d-ender-5-pro-3d-printer/sk/M03V7JPN
+  kind: listing
+- id: mh-guide
+  title: 'MatterHackers: Choosing the Best Creality 3D Printer, comparison guide'
+  url: https://www.matterhackers.com/articles/Creality%20Comparison%20Guide
+  kind: review

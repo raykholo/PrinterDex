@@ -43,7 +43,7 @@ export function buildApi({ brands = loadAll(), siteUrl = env('PRINTERDEX_SITE_UR
 
   // A card picture: the photo and everything needed to credit it.
   // Manufacturer photos publish no credit or source (Ray, 2026-12-21); the repo keeps origin_url for takedowns.
-  const picture = (ph) => (ph ? (ph.manufacturer ? { src: ph.src, alt: ph.alt || ph.caption, caption: ph.caption, licence: null, licence_url: null, credit: null, origin_url: null } : { src: ph.src, alt: ph.alt || ph.caption, caption: ph.caption, licence: ph.licence, licence_url: ph.licence_url || null, credit: ph.credit || null, origin_url: ph.origin_url || null }) : null);
+  const picture = (ph) => (ph ? { src: ph.src, alt: ph.alt || ph.caption, caption: ph.caption, licence: ph.licence ?? null, licence_url: ph.licence_url ?? null, credit: ph.credit ?? null, origin_url: ph.origin_url ?? null } : null);
   const photoList = (photosDoc, dir) =>
     (photosDoc?.data.photos || []).map((ph) => {
       const out = { ...ph, src: addAsset(path.join(dir, 'photos', ph.file)), stock: ph.stock !== false, background: ph.background || 'scene' };

@@ -16,6 +16,8 @@ import YAML from 'yaml';
 import { LIMITS } from './validate.mjs';
 
 const UA = 'PrinterDexArchive/1.0 (https://github.com/raykholo/PrinterDex)';
+// For --plain shots: turn a near-white studio background pure white (flood from the edges, 3% tolerance).
+const WHITEN = ['-bordercolor', 'white', '-border', '1', '-fuzz', '3%', '-fill', 'white', '-draw', 'color 0,0 floodfill', '-shave', '1x1', '-fuzz', '0'];
 const NOT_FREE = /\b(NC|ND)\b|all rights reserved|non-?commercial|no-?deriv/i;
 
 function args(argv) {
@@ -61,7 +63,7 @@ async function main() {
     const file = `${base}.jpg`;
     const outPath = path.join(pdir, file);
     for (const [w, q] of [[1200, 82], [1000, 78], [800, 74]]) {
-      execFileSync('magick', [`${input}[0]`, '-auto-orient', '-strip', '-resize', `${w}x${w}>`, '-quality', String(q), '-sampling-factor', '4:2:0', outPath]);
+      execFileSync('magick', [`${input}[0]`, '-auto-orient', '-strip', '-background', 'white', '-alpha', 'remove', '-alpha', 'off', ...(a.plain ? WHITEN : []), '-resize', `${w}x${w}>`, '-quality', String(q), '-sampling-factor', '4:2:0', outPath]);
       if (fs.statSync(outPath).size <= Math.min(LIMITS.imageBytes, 600 * 1024)) break;
     }
     const yfile = path.join(pdir, 'photos.yaml');
@@ -69,6 +71,7 @@ async function main() {
     doc.photos = doc.photos.filter((p) => p.file !== file);
     const entry = {
       file,
+      background: a.plain ? 'plain' : 'scene',
       caption: a.caption,
       alt: a.alt || a.caption,
       licence: a.licence,

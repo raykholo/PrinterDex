@@ -1,18 +1,27 @@
 photos:
-- file: make-3d-printer-shootout-weekend-day-2-9431244627-cutout.jpg
-  background: plain
-  caption: Printrbot Simple
-  alt: Printrbot Simple with laser-cut wood frame and blue build plate, side view
-  licence: CC BY 2.0
-  licence_url: https://creativecommons.org/licenses/by/2.0
-  credit: John Abella from Outside Philadelphia, USA
-  origin_url: https://commons.wikimedia.org/wiki/File:MAKE_3D_Printer_Shootout_Weekend_-_Day_2_(9431244627).jpg
-  edit: Background removed and cropped by PrinterDex from make-3d-printer-shootout-weekend-day-2-9431244627.jpg (rembg birefnet-general).
-- file: make-3d-printer-shootout-weekend-day-2-9431244627.jpg
-  background: scene
-  caption: Printrbot Simple
-  alt: Printrbot Simple with laser-cut wood frame and blue build plate, side view
-  licence: CC BY 2.0
-  licence_url: https://creativecommons.org/licenses/by/2.0
-  credit: John Abella from Outside Philadelphia, USA
-  origin_url: https://commons.wikimedia.org/wiki/File:MAKE_3D_Printer_Shootout_Weekend_-_Day_2_(9431244627).jpg
+  - file: simple-catalog.jpg
+    background: plain
+    caption: Printrbot Simple
+    alt: Laser-cut plywood Printrbot Simple, rear three-quarter view on a white background
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: https://web.archive.org/web/20131026131250/http://printrbot.com:80/shop/assembled-printrbot-simple/
+    manufacturer: true
+  - file: make-3d-printer-shootout-weekend-day-2-9431244627-cutout.jpg
+    background: plain
+    caption: Printrbot Simple
+    alt: Printrbot Simple with laser-cut wood frame and blue build plate, side view
+    licence: CC BY 2.0
+    licence_url: https://creativecommons.org/licenses/by/2.0
+    credit: John Abella from Outside Philadelphia, USA
+    origin_url: https://commons.wikimedia.org/wiki/File:MAKE_3D_Printer_Shootout_Weekend_-_Day_2_(9431244627).jpg
+    edit: Background removed and cropped by PrinterDex from make-3d-printer-shootout-weekend-day-2-9431244627.jpg (rembg
+      birefnet-general).
+  - file: make-3d-printer-shootout-weekend-day-2-9431244627.jpg
+    background: scene
+    caption: Printrbot Simple
+    alt: Printrbot Simple with laser-cut wood frame and blue build plate, side view
+    licence: CC BY 2.0
+    licence_url: https://creativecommons.org/licenses/by/2.0
+    credit: John Abella from Outside Philadelphia, USA
+    origin_url: https://commons.wikimedia.org/wiki/File:MAKE_3D_Printer_Shootout_Weekend_-_Day_2_(9431244627).jpg

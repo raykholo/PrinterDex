@@ -1,0 +1,9 @@
+photos:
+  - file: ender-3-v2-catalog.jpg
+    background: plain
+    caption: Creality Ender-3 V2
+    alt: Creality Ender-3 V2 3D printer with colour screen, three-quarter view on a plain background
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: https://www.creality.com/products/ender-3-v2-3d-printer-csco
+    manufacturer: true

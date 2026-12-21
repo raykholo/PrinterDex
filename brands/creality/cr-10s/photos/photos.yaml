@@ -1,0 +1,9 @@
+photos:
+  - file: cr-10s-catalog.jpg
+    background: plain
+    caption: Creality CR-10S
+    alt: Creality CR-10S 3D printer, front view on a white background
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: https://www.creality.com/goods-detail/cr-10s-3d-printer
+    manufacturer: true

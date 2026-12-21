@@ -1,9 +1,17 @@
 photos:
-- file: printrbot-jr.jpg
-  background: scene
-  caption: Printrbot Jr.
-  alt: Printrbot Jr.
-  licence: CC BY 2.0
-  licence_url: https://creativecommons.org/licenses/by/2.0
-  credit: jabella
-  origin_url: https://commons.wikimedia.org/wiki/File:Printrbot_Jr.jpg
+  - file: jr-catalog.jpg
+    background: plain
+    caption: Printrbot Jr.
+    alt: Plywood Printrbot Jr. beta in side view on a white background
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: https://web.archive.org/web/20120920001048/http://printrbot.com/shop/printrbot-jr/
+    manufacturer: true
+  - file: printrbot-jr.jpg
+    background: scene
+    caption: Printrbot Jr.
+    alt: Printrbot Jr.
+    licence: CC BY 2.0
+    licence_url: https://creativecommons.org/licenses/by/2.0
+    credit: jabella
+    origin_url: https://commons.wikimedia.org/wiki/File:Printrbot_Jr.jpg

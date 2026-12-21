@@ -1,0 +1,9 @@
+photos:
+  - file: simple-makers-kit-catalog.jpg
+    background: plain
+    caption: Printrbot Simple Maker's Kit
+    alt: Laser-cut plywood Printrbot Simple Maker's Kit in three-quarter view on a white background
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: https://web.archive.org/web/20150417150001/https://printrbot.com/shop/simple-makers-kit-2/
+    manufacturer: true

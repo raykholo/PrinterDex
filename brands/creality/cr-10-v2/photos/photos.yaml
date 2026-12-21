@@ -1,0 +1,9 @@
+photos:
+  - file: cr-10-v2-catalog.jpg
+    background: plain
+    caption: Creality CR-10 V2
+    alt: Creality CR-10 V2 3D printer, three-quarter view on a plain background
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: https://store.creality.com/products/cr-10-v2-3d-printer
+    manufacturer: true

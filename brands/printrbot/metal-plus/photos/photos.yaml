@@ -1,0 +1,9 @@
+photos:
+  - file: metal-plus-catalog.jpg
+    background: plain
+    caption: Printrbot Metal Plus
+    alt: Printrbot Metal Plus with black steel frame and heated bed, front view on a white background
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: https://web.archive.org/web/20170607090414/https://printrbot.com/shop/assembled-metal-printrbot-plus/
+    manufacturer: true

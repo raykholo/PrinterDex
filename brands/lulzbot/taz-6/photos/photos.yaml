@@ -1,5 +1,6 @@
 photos:
   - file: taz-6-angle.jpg
+    background: plain
     caption: LulzBot TAZ 6
     alt: LulzBot TAZ 6 with green filament and a printed octopus, on a white background
     licence: CC BY-SA 4.0

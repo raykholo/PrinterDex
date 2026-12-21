@@ -1,0 +1,9 @@
+photos:
+  - file: simple-pro-catalog.jpg
+    background: plain
+    caption: Printrbot Simple Pro
+    alt: White Printrbot Simple Pro with touchscreen and heated bed, three-quarter view on a white background
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: https://web.archive.org/web/20180516191619/http://printrbot.com/
+    manufacturer: true

@@ -1,0 +1,9 @@
+photos:
+  - file: ender-5-catalog.jpg
+    background: plain
+    caption: Creality Ender-5
+    alt: Creality Ender-5 3D printer, three-quarter view on a white background
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: https://www.creality.com/goods-detail/ender-5-3d-printer
+    manufacturer: true

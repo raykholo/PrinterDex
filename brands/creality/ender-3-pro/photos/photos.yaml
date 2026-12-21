@@ -1,0 +1,9 @@
+photos:
+  - file: ender-3-pro-catalog.jpg
+    background: plain
+    caption: Creality Ender-3 Pro
+    alt: Creality Ender-3 Pro 3D printer, three-quarter view on a plain background
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: https://www.creality.com/products/ender-3-pro-3d-printer
+    manufacturer: true

@@ -1,0 +1,9 @@
+photos:
+  - file: go-large-catalog.jpg
+    background: plain
+    caption: Printrbot Go Large
+    alt: Printrbot Go Large, wide plywood frame with a large heated bed, front three-quarter view on a white background
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: https://web.archive.org/web/20150407084041/http://printrbot.com/compare-printers/
+    manufacturer: true

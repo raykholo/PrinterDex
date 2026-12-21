@@ -1,0 +1,9 @@
+photos:
+  - file: replicator-mini-catalog.jpg
+    background: plain
+    caption: MakerBot Replicator Mini
+    alt: MakerBot Replicator Mini compact 3D printer, 3/4 view, printing a red toy
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: http://store.makerbot.com/replicator-mini
+    manufacturer: true

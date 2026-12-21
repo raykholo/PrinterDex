@@ -1,0 +1,9 @@
+photos:
+  - file: jr-v2-catalog.jpg
+    background: plain
+    caption: Printrbot Jr. (v2)
+    alt: Plywood Printrbot Jr. v2 with aluminium blocks, front view on a white background
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: https://web.archive.org/web/20140306195737/http://printrbot.com/shop/assembled-printrbor-jr-v2/
+    manufacturer: true

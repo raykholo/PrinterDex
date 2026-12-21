@@ -1,5 +1,6 @@
 photos:
   - file: ao-100-white.jpg
+    background: plain
     caption: LulzBot AO-100
     alt: LulzBot AO-100 aluminium-extrusion 3D printer on a white background
     licence: CC BY-SA 4.0

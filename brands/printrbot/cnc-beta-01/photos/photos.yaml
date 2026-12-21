@@ -1,0 +1,9 @@
+photos:
+  - file: cnc-beta-01-catalog.jpg
+    background: plain
+    caption: Printrbot CNC Beta 01
+    alt: Printrbot CNC Beta 01 with router, front view on a white background
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: https://web.archive.org/web/20150314235735/http://printrbot.com/shop/printrbot-cnc-beta-01/
+    manufacturer: true

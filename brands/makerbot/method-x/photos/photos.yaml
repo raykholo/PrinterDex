@@ -1,0 +1,9 @@
+photos:
+  - file: method-x-catalog.jpg
+    background: plain
+    caption: MakerBot Method X
+    alt: MakerBot Method X enclosed 3D printer, 3/4 view, black with grey frame accents
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: https://www.makerbot.com/3d-printers/method-x/
+    manufacturer: true

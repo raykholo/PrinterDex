@@ -1,0 +1,9 @@
+photos:
+  - file: replicator-mini-plus-catalog.jpg
+    background: plain
+    caption: MakerBot Replicator Mini+
+    alt: MakerBot Replicator Mini+ desktop 3D printer, 3/4 view, printing a lattice globe
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: https://www.makerbot.com/3d-printers/replicator-mini/
+    manufacturer: true

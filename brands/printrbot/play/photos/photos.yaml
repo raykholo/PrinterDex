@@ -1,0 +1,9 @@
+photos:
+  - file: play-catalog.jpg
+    background: plain
+    caption: Printrbot Play
+    alt: White Printrbot Play, front view on a white background
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: https://web.archive.org/web/20160513110412/https://printrbot.com/shop/assembled-printrbot-play/
+    manufacturer: true

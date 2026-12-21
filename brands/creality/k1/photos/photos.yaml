@@ -1,0 +1,9 @@
+photos:
+  - file: k1-catalog.jpg
+    background: plain
+    caption: Creality K1
+    alt: Creality K1 enclosed 3D printer, three-quarter view on a plain background
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: https://www.creality.com/products/creality-k1-3d-printer
+    manufacturer: true

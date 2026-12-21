@@ -1,0 +1,9 @@
+photos:
+  - file: method-catalog.jpg
+    background: plain
+    caption: MakerBot Method
+    alt: MakerBot Method enclosed 3D printer, 3/4 view, black with grey side panels
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: https://www.makerbot.com/3d-printers/method/
+    manufacturer: true

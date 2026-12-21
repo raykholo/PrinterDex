@@ -1,0 +1,9 @@
+photos:
+  - file: sketch-large-catalog.jpg
+    background: plain
+    caption: MakerBot Sketch Large
+    alt: MakerBot Sketch Large enclosed desktop 3D printer, 3/4 view, printing blue parts
+    licence: Manufacturer photo
+    credit: manufacturer
+    origin_url: https://www.makerbot.com/3d-printers/sketch/
+    manufacturer: true

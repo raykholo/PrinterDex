@@ -1,0 +1,125 @@
+id: metal-plus
+brand: printrbot
+name: Printrbot Metal Plus
+tagline: All-metal 10 inch Plus, model 1412
+summary: The Metal Plus (model 1412) redesigned the Plus in powder-coated metal with linear rails, a Mic6 aluminium
+  bed and GT2 belts. Make reported it going on sale on Black Friday 2014. By 2016 the shop simply calls it the Plus,
+  with a heated bed standard and a 250 × 250 × 265 mm build volume.
+aliases:
+- Printrbot Plus (2016)
+variants:
+- id: base
+  name: Base
+  differences: Single extruder, no heated bed, US$999 (2015).
+  sources:
+  - metal-plus-page
+- id: heated
+  name: With heated bed
+  differences: Heated bed, US$1,199 (2015). Became standard on the 2016 Plus at US$1,199.
+  sources:
+  - metal-plus-page
+  - compare-2016
+- id: dual
+  name: Dual extruder, heated bed
+  differences: US$1,399 in 2015; out of stock by then. Make quoted US$1,299 with a 24 V supply.
+  sources:
+  - metal-plus-page
+  - make-metal-plus
+released:
+  value: 2014-11
+  display: Nov 2014 (on sale Black Friday)
+  confidence: sourced
+  sources:
+  - make-metal-plus
+price:
+  value: 999
+  display: US$999 base; US$1,199 in 2016 with heated bed standard
+  confidence: sourced
+  sources:
+  - metal-plus-page
+  - make-metal-plus
+predecessor: plus
+kinematics: cartesian-bed-y
+kinematics_note: Assumed, not sourced. A source that states it is wanted.
+frame: powder-coated metal
+flags:
+  maker_closed: Maker closed July 2018
+specs:
+  build_volume:
+    value:
+      x: 250
+      y: 250
+      z: 265
+    display: 250 × 250 × 265 mm (about 10 in)
+    unit: mm
+    confidence: sourced
+    sources:
+    - compare-2016
+    note: Make and the 2015 shop page say 10 × 10 × 10 in.
+  bed:
+    value: Mic6 aluminium; heated bed optional, then standard (80 C max) by 2016
+    confidence: sourced
+    sources:
+    - make-metal-plus
+    - compare-2016
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - compare-2016
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA/ABS/flexible
+    unit: mm
+    confidence: sourced
+    sources:
+    - compare-2016
+  hotend:
+    value: Ubis hot end (13S in 2017)
+    confidence: sourced
+    sources:
+    - compare-2016
+    - plus-2017
+  max_bed_temp:
+    value: 80
+    display: 80 C
+    unit: C
+    confidence: sourced
+    sources:
+    - compare-2016
+  max_speed:
+    value: 80
+    display: 80 mm/s recommended maximum
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - compare-2016
+  layer_height:
+    value: 0.05
+    display: 50 microns (100 in 2015)
+    unit: mm
+    confidence: sourced
+    sources:
+    - compare-2016
+model:
+  status: wanted
+sources:
+- id: make-metal-plus
+  title: 'Make: Check out the new all-metal Printrbot Plus'
+  url: https://makezine.com/?p=455804
+  kind: review
+  date: '2014-11-21'
+- id: metal-plus-page
+  title: 'printrbot.com: Assembled Printrbot Metal Plus, model 1412 (archived May 2015)'
+  url: https://web.archive.org/web/20150501/http://printrbot.com/shop/assembled-metal-printrbot-plus/
+  kind: manufacturer
+- id: compare-2016
+  title: 'printrbot.com: Compare Printers (archived Jun 2016)'
+  url: https://web.archive.org/web/20160601/http://printrbot.com/compare-printers/
+  kind: manufacturer
+- id: plus-2017
+  title: 'printrbot.com: Assembled Printrbot Plus (archived Nov 2017)'
+  url: https://web.archive.org/web/20171101/http://printrbot.com/shop/assembled-metal-printrbot-plus/
+  kind: manufacturer

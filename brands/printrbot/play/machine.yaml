@@ -1,0 +1,123 @@
+id: play
+brand: printrbot
+name: Printrbot Play
+tagline: Entry-level assembled metal printer for schools, 4 × 4 × 5 inch
+summary: The Play (model 1505) was an assembled metal printer for beginners and schools. It had a 100 × 100 × 130
+  mm build volume, an unheated aluminium bed and an auto-levelling probe, and cost US$399. Make named it best printer
+  for schools in its 2015 digital fabrication shootout.
+released:
+  value: 2015-05
+  display: May 2015 (on sale 14 May, shipping from 1 June)
+  confidence: sourced
+  sources:
+  - threedprint-pro-play
+price:
+  value: 399
+  display: US$399 assembled
+  confidence: sourced
+  sources:
+  - threedprint-pro-play
+  - play-page
+kinematics: cartesian-bed-y
+kinematics_note: Assumed, not sourced. A source that states it is wanted.
+frame: powder-coated steel and aluminium
+key_facts:
+- value: 100 × 100 × 130
+  label: build volume, mm
+- value: US$399
+  label: assembled
+flags:
+  maker_closed: Maker closed July 2018
+specs:
+  build_volume:
+    value:
+      x: 100
+      y: 100
+      z: 130
+    display: 100 × 100 × 130 mm (about 4 × 4 × 5 in)
+    unit: mm
+    confidence: sourced
+    sources:
+    - play-page
+    - threedprint-pro-play
+  bed:
+    value: Unheated, 1/8 in 6061 aluminium; heated bed was an upgrade
+    confidence: sourced
+    sources:
+    - play-page
+    - compare-2016
+  bed_levelling:
+    value: Auto-levelling probe
+    confidence: sourced
+    sources:
+    - play-page
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - play-page
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA
+    unit: mm
+    confidence: sourced
+    sources:
+    - play-page
+  hotend:
+    value: Ubis 13S, 0.4 mm nozzle
+    confidence: sourced
+    sources:
+    - play-page
+  max_speed:
+    value: 80
+    display: 80 mm/s recommended maximum
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - play-page
+  layer_height:
+    value: 0.05
+    display: 50 microns
+    unit: mm
+    confidence: sourced
+    sources:
+    - play-page
+  connectivity:
+    value: Micro-USB and micro SD slot
+    confidence: sourced
+    sources:
+    - play-page
+  weight:
+    value: 17 lb, shipping
+    confidence: sourced
+    sources:
+    - play-page
+  footprint:
+    value: 14 × 11 × 12 in including travel
+    confidence: sourced
+    sources:
+    - play-page
+electronics:
+  mainboard:
+    value: Printrbot Rev F Printrboard
+    confidence: sourced
+    sources:
+    - play-page
+model:
+  status: wanted
+sources:
+- id: threedprint-pro-play
+  title: '3DPrint.com: Printrbot Pro and Printrbot Play'
+  url: https://3dprint.com/65607/printrbot-pro-printrbot-play/
+  kind: review
+  date: '2015-05-15'
+- id: play-page
+  title: 'printrbot.com: Assembled Printrbot Play, model 1505 (archived Jun 2016)'
+  url: https://web.archive.org/web/20160601/http://printrbot.com/shop/assembled-printrbot-play/
+  kind: manufacturer
+- id: compare-2016
+  title: 'printrbot.com: Compare Printers (archived Jun 2016)'
+  url: https://web.archive.org/web/20160601/http://printrbot.com/compare-printers/
+  kind: manufacturer

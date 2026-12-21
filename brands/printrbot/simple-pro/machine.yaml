@@ -1,28 +1,30 @@
 id: simple-pro
 brand: printrbot
 name: Simple Pro
+aliases: [New 2016 Simple, Simple 2016, Simple v2]
 tagline: Printrbot's last generation, with a 32-bit board and a touchscreen
 summary: >-
-  An aluminium bed-slinger from Printrbot's last generation. It paired the 32-bit Printrboard G2 (g2core) with
+  An aluminium bed-slinger from Printrbot's last generation, launched in 2016 as the "New 2016 Simple" and sold as
+  the Simple Pro from 2017. It paired the 32-bit Printrboard G2 (g2core) with
   the Printrhub colour touchscreen and Printrbot's own cloud. The cloud is gone, so a stock unit today can't
   receive a job until you host a replacement.
 released:
-  value: 2017
-  display: c. 2017
-  confidence: needs-source
-  sources: [make-simple-pro]
-  note: Hackaday took the Printrhub apart in December 2016, so the touchscreen existed by then.
+  value: 2016-10
+  display: October 2016 (pre-orders shipped from 24 October)
+  confidence: sourced
+  sources: [simple-2016-page]
+  note: Sold as the "New 2016 Simple" at launch; the same shop page was titled "New Simple Pro" by November 2017.
 discontinued:
   value: 2018-07
   display: July 2018 (maker closed)
   confidence: sourced
   sources: [make-closes]
 price:
-  confidence: disputed
-  values:
-    - { value: 999, display: "US$999 at launch", sources: [makerwiz-listing] }
-    - { value: 699, display: "US$699 in 2018", sources: [all3dp-mf2018] }
-  note: Both may be true at different dates. A dated manufacturer price list would settle it.
+  value: 999
+  display: US$999 (introductory price, 2016)
+  confidence: sourced
+  sources: [simple-2016-page, simple-pro-page-2017]
+  note: Still US$999 on the November 2017 page. All3DP reported US$699 in 2018 (article URL wanted).
 successor_note: none (maker closed)
 kinematics: cartesian-bed-y
 frame: folded aluminium
@@ -42,12 +44,13 @@ specs:
     display: "200 × 150 × 200 mm usable (axis travel 215 × 152.4 × 215)"
     unit: mm
     confidence: measured
-    sources: [unit-2, g2core-dump]
+    sources: [unit-2, g2core-dump, simple-pro-page-2017]
+    note: Printrbot listed 200 × 150 × 200 mm in 2017 and 203 × 150 × 203 mm in 2016.
   bed: { value: "Heated, 100K EPCOS thermistor", confidence: measured, sources: [unit-2] }
   bed_levelling: { value: 3-point probe before each job, confidence: sourced, sources: [printrhub-src] }
   nozzle: { value: 0.4, display: 0.4 mm, unit: mm, confidence: measured, sources: [unit-2] }
   filament: { value: 1.75, display: 1.75 mm, unit: mm, confidence: measured, sources: [unit-2] }
-  connectivity: { value: "WiFi (ESP-12E) on the touchscreen, USB to the mainboard", confidence: measured, sources: [unit-2, printrhub-src] }
+  connectivity: { value: "WiFi (ESP-12E) on the touchscreen, USB to the mainboard", confidence: measured, sources: [unit-2, printrhub-src, simple-2016-page] }
   homing: { value: "X to min, Y to max (back), Z on the probe", confidence: measured, sources: [g2core-dump] }
   max_speed: { value: 15000, display: "15,000 mm/min on X/Y (vm)", unit: mm/min, confidence: measured, sources: [g2core-dump] }
   weight: { confidence: needs-source, note: not recorded }
@@ -55,9 +58,9 @@ specs:
 electronics:
   mainboard:
     value: Printrboard G2
-    display: "Printrboard G2: hardware platform 3. USB ID 1d50:606d, which shows up as \"Synthetos TinyG v2\"."
+    display: "Printrboard G2 (with Printrbot's Powrboard): hardware platform 3. USB ID 1d50:606d, which shows up as \"Synthetos TinyG v2\"."
     confidence: measured
-    sources: [unit-2, printrboard-g2]
+    sources: [unit-2, printrboard-g2, simple-2016-page]
   mcu: { value: Atmel SAM3X8C, confidence: measured, sources: [unit-2, printrboard-g2] }
   drivers: { value: soldered, display: Soldered on the board, confidence: measured, sources: [unit-2] }
   display:
@@ -139,15 +142,16 @@ sources:
     url: "https://hackaday.com/2016/12/16/inside-the-printrbot-printrhub/"
     kind: review
     date: 2016-12-16
-  - id: makerwiz-listing
-    title: MakerWiz listing
-    kind: listing
-    note: Listing URL wanted.
-  - id: all3dp-mf2018
-    title: All3DP, Maker Faire 2018
-    kind: review
-    date: 2018
-    note: Article URL wanted.
+  - id: simple-2016-page
+    title: "printrbot.com: New 2016 Simple (archived 20 Oct 2016)"
+    url: "https://web.archive.org/web/20161020001742/https://printrbot.com/shop/simple-v2/"
+    kind: manufacturer
+    date: 2016-10-20
+  - id: simple-pro-page-2017
+    title: "printrbot.com: New Simple Pro (archived Nov 2017)"
+    url: "https://web.archive.org/web/20171101/http://printrbot.com/shop/simple-v2/"
+    kind: manufacturer
+    date: 2017-11
   - id: make-closes
     title: "Make: Printrbot closes"
     url: "https://makezine.com/2018/07/18/printrbot-closes/"

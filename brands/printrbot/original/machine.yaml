@@ -1,0 +1,81 @@
+id: original
+brand: printrbot
+name: Printrbot (original)
+tagline: The 2011 Kickstarter kit that started the company
+summary: The first Printrbot, offered as a Kickstarter kit in November and December 2011 and described by its maker
+  as a true RepRap that a beginner could assemble in a couple of hours. It used printed plastic parts, smooth and
+  threaded rods and a new surface-mount board derived from the Teensylu. The campaign raised $830,827 against a
+  $25,000 goal.
+released:
+  value: 2011
+  display: Kickstarter campaign 17 Nov to 17 Dec 2011
+  confidence: sourced
+  sources:
+  - ks
+  note: Campaign dates, not a shipping date. Backer rewards shipped after the campaign.
+price:
+  value: 499
+  display: US$499 full kit (Kickstarter reward)
+  confidence: sourced
+  sources:
+  - ks
+  note: 'Other rewards: US$750 and US$999 assembled; US$75 printed parts only.'
+kinematics: cartesian-bed-y
+kinematics_note: Assumed, not sourced. A source that states it is wanted.
+frame: printed plastic parts on smooth and threaded steel rods
+flags:
+  maker_closed: Maker closed July 2018
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+    - value:
+        x: 127
+        y: 127
+        z: 127
+      display: About 5 × 5 × 5 in (hot bed 6 × 6 in)
+      sources:
+      - ks
+    - value:
+        x: 150
+        y: 150
+        z: 150
+      display: 150 × 150 × 150 mm
+      sources:
+      - wiki
+    note: The Kickstarter FAQ says roughly 5 inches cubed with a 6 inch bed, and that x, y and z could be extended
+      with longer rods. Wikipedia's table lists 150 mm.
+  bed:
+    value: Heated, laser-cut 6 × 6 in bed
+    confidence: sourced
+    sources:
+    - ks
+  filament:
+    value: 3
+    display: 3 mm (1.75 mm promised after backer units)
+    unit: mm
+    confidence: sourced
+    sources:
+    - ks
+electronics:
+  mainboard:
+    value: Printrboard (Teensylu-derived, surface-mount, drivers on board)
+    confidence: sourced
+    sources:
+    - ks
+model:
+  status: wanted
+sources:
+- id: ks
+  title: 'Kickstarter: Printrbot, Your First 3D Printer (archived 2013)'
+  url: https://web.archive.org/web/20130122034816/http://www.kickstarter.com/projects/printrbot/printrbot-your-first-3d-printer
+  kind: archive
+  date: '2011-12-17'
+- id: wiki
+  title: 'Wikipedia: Printrbot'
+  url: https://en.wikipedia.org/wiki/Printrbot
+  kind: community
+- id: reprap
+  title: 'RepRap wiki: Printrbot'
+  url: https://reprap.org/wiki/Printrbot
+  kind: community

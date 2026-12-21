@@ -11,8 +11,12 @@ country: { value: United States, confidence: sourced, sources: [make-closes] }
 city: { value: "Lincoln, California", confidence: sourced, sources: [make-closes, hackaday-farewell] }
 founded:
   value: 2011
-  confidence: needs-source
-  note: The Kickstarter campaign that started the company ran in late 2011. A link to the campaign page is wanted.
+  display: "2011 (Kickstarter campaign, 17 Nov to 17 Dec 2011)"
+  confidence: sourced
+  sources: [kickstarter-campaign, printrbot-about-2020]
+  note: >-
+    The Kickstarter page shows the campaign starting 17 Nov 2011 and being funded on 17 Dec 2011 with $830,827
+    pledged by 1,808 backers against a $25,000 goal.
 closed:
   value: 2018-07-18
   display: 18 July 2018
@@ -21,9 +25,13 @@ closed:
   note: The notice on printrbot.com cited low sales. Some outlets dated it 19 July.
 founders: { value: Brook Drumm, confidence: sourced, sources: [make-closes] }
 successor:
-  value: Printrbot, LLC (2020)
-  confidence: needs-source
-  note: Reports say Brook Drumm revived the name in 2020. Not yet sourced here.
+  value: Printrbot reboot (2020)
+  confidence: sourced
+  sources: [printrbot-about-2020, printrbot-home-2020]
+  note: >-
+    Printrbot's own site said in 2020 that Printrbot was "scaring its way back with a reboot", led by founder
+    Brook Drumm, and sold a Printrbot Pro Limited Release (99 units, US$1,099, offer ending 31 Oct 2020).
+    Wikipedia calls the new company Printbot, LLC; that legal name was not confirmed on a primary page.
 story: |
   Printrbot started in 2011 when Brook Drumm launched a Kickstarter for a cheap, easy printer kit built from
   laser-cut plywood. The company iterated fast and in the open: the Jr, LC and Plus in wood, then the Simple,
@@ -43,15 +51,31 @@ community_repos:
   - { title: "Printrbot/Printrhub: touchscreen firmware (archived)", url: "https://github.com/Printrbot/Printrhub", kind: repo }
   - { title: "Printrbot/firmware-updater: stock Marlin images", url: "https://github.com/Printrbot/firmware-updater", kind: repo }
 family:
-  - { name: Printrbot (original) }
-  - { name: Jr }
-  - { name: LC }
-  - { name: Plus }
-  - { name: Simple }
-  - { name: Simple Metal }
-  - { name: Play }
-  - { name: Simple 2016 }
-  - { name: Simple Pro, machine: simple-pro }
+  - { name: Printrbot (original), machine: original, years: "2011", note: "Kickstarter kit; campaign 17 Nov to 17 Dec 2011." }
+  - { name: Jr (v1), machine: jr, years: "2012", note: "Folding 4 in beta. The 6 in redesign is the Jr (v2), a separate product." }
+  - { name: LC, machine: lc, years: "2012" }
+  - { name: Plus, machine: plus, years: "2012", note: "Later called v2 and v2.1; treated as one machine because the maker only changed what was bundled." }
+  - { name: Go, machine: go, years: "2013" }
+  - { name: Simple, machine: simple, years: "2013" }
+  - { name: Jr (v2), machine: jr-v2, years: "2013" }
+  - { name: Simple Metal, machine: simple-metal, years: "2014" }
+  - { name: "Simple Maker's Kit", machine: simple-makers-kit }
+  - { name: Go Large, machine: go-large, years: "2014" }
+  - { name: Metal Plus, machine: metal-plus, years: "2014", note: "Called simply Plus from 2016." }
+  - { name: CNC Beta 01, machine: cnc-beta-01 }
+  - { name: Play, machine: play, years: "2015" }
+  - { name: Pro, machine: pro, years: "2015", note: "Made-to-order. Not the 2020 Pro Limited Release." }
+  - { name: Crawlbot, machine: crawlbot, years: "2015" }
+  - name: Simple (2016) / Simple Pro
+    machine: simple-pro
+    years: "2016"
+    note: >-
+      One product, not two. The shop page for it (slug simple-v2, tags 2016 Simple, Simple v2, Simple Kit) was
+      titled "New 2016 Simple" in the October 2016 snapshot (US$999 pre-order, shipping from 24 October) and "New
+      Simple Pro" in the November 2017 snapshot, with the same description and the same US$999 price. See sources
+      simple-2016-page and simple-pro-page-2017.
+  - { name: Smalls, machine: smalls, years: "2017" }
+  - { name: Play v2, machine: play-v2, years: "2018", note: "Announced at Maker Faire, May 2018." }
 maintainers: [ray]
 sources:
   - id: make-closes
@@ -69,3 +93,28 @@ sources:
     url: "https://hackaday.com/2018/07/19/a-farewell-to-printrbot/"
     kind: review
     date: 2018-07-19
+  - id: kickstarter-campaign
+    title: "Kickstarter: Printrbot, Your First 3D Printer (archived 2013)"
+    url: "https://web.archive.org/web/20130122034816/http://www.kickstarter.com/projects/printrbot/printrbot-your-first-3d-printer"
+    kind: archive
+    date: 2011-12-17
+  - id: printrbot-about-2020
+    title: "printrbot.com: About (archived 2020)"
+    url: "https://web.archive.org/web/2020/https://printrbot.com/about-1"
+    kind: manufacturer
+    date: 2020
+  - id: printrbot-home-2020
+    title: "printrbot.com home page (archived 31 Oct 2020)"
+    url: "https://web.archive.org/web/20201031022429/https://www.printrbot.com/"
+    kind: manufacturer
+    date: 2020-10-31
+  - id: simple-2016-page
+    title: "printrbot.com: New 2016 Simple (archived Jun 2016)"
+    url: "https://web.archive.org/web/20160601/http://printrbot.com/shop/simple-v2/"
+    kind: manufacturer
+    date: 2016-06
+  - id: simple-pro-page-2017
+    title: "printrbot.com: New Simple Pro (archived Nov 2017)"
+    url: "https://web.archive.org/web/20171101/http://printrbot.com/shop/simple-v2/"
+    kind: manufacturer
+    date: 2017-11

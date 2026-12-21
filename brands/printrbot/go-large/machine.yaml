@@ -1,0 +1,87 @@
+id: go-large
+brand: printrbot
+name: Printrbot Go Large
+tagline: Large-format Go, 24 × 12 × 12 inch
+summary: A long, portable-style Printrbot with a 24 × 12 × 12 inch build volume, sold fully assembled for US$1,999.
+  Printrbot listed it as currently unavailable in May 2015. The maker's page for it was not found in the archive,
+  so its details come from the maker's comparison page and press.
+released:
+  value: 2014
+  display: 2014 (listed by Jun 2014)
+  confidence: sourced
+  sources:
+  - threedprint-go-large
+  note: The Jun 2014 article already cites the Go Large at US$1,999 assembled.
+price:
+  value: 1999
+  display: US$1,999 assembled
+  confidence: sourced
+  sources:
+  - compare-2015
+  - threedprint-go-large
+predecessor: go
+kinematics: cartesian-bed-y
+kinematics_note: Assumed, not sourced. A source that states it is wanted.
+flags:
+  maker_closed: Maker closed July 2018
+specs:
+  build_volume:
+    value:
+      x: 609.6
+      y: 304.8
+      z: 304.8
+    display: 24 × 12 × 12 in (about 610 × 305 × 305 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+    - compare-2015
+    note: Converted from inches. Wikipedia lists 330 × 610 mm with no height.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - compare-2015
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA
+    unit: mm
+    confidence: sourced
+    sources:
+    - compare-2015
+  hotend:
+    value: Ubis 1.75 mm, 0.4 mm nozzle
+    confidence: sourced
+    sources:
+    - compare-2015
+  max_speed:
+    value: 50
+    display: 50 mm/s recommended maximum
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - compare-2015
+  layer_height:
+    value: 0.1
+    display: 100 microns
+    unit: mm
+    confidence: sourced
+    sources:
+    - compare-2015
+model:
+  status: wanted
+sources:
+- id: compare-2015
+  title: 'printrbot.com: Compare Printers (archived May 2015)'
+  url: https://web.archive.org/web/20150501/http://printrbot.com/compare-printers/
+  kind: manufacturer
+- id: threedprint-go-large
+  title: '3DPrint.com: Printrbot founder builds a huge 3D printer'
+  url: https://3dprint.com/5418/printrbot-brook-drumm-huge-3d-printer/
+  kind: review
+  date: '2014-06-06'
+- id: wiki
+  title: 'Wikipedia: Printrbot'
+  url: https://en.wikipedia.org/wiki/Printrbot
+  kind: community

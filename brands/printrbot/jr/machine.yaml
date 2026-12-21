@@ -1,0 +1,68 @@
+id: jr
+brand: printrbot
+name: Printrbot Jr (v1)
+tagline: Folding 4 inch PLA-only beta, 2012
+summary: A small laser-cut printer that folds shut to carry, sold in 2012 as a BETA for US$399. It printed PLA only,
+  had no heated bed and used one fewer motor than the larger Printrbots. A redesign with a 6 inch build volume followed
+  as the Jr v2, which is listed as its own machine.
+released:
+  value: 2012
+  display: 2012 (on sale by Oct 2012)
+  confidence: sourced
+  sources:
+  - jr-2012
+price:
+  value: 399
+  display: US$399 kit (BETA)
+  confidence: sourced
+  sources:
+  - jr-2012
+successor: jr-v2
+kinematics: cartesian-bed-y
+kinematics_note: Assumed, not sourced. A source that states it is wanted.
+frame: laser-cut wood
+key_facts:
+- value: 4 in cube
+  label: build volume
+- value: 6.3 lb
+  label: without power supply
+flags:
+  maker_closed: Maker closed July 2018
+specs:
+  build_volume:
+    value:
+      x: 101.6
+      y: 101.6
+      z: 101.6
+    display: 4 × 4 × 4 in (about 102 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+    - jr-2012
+    note: Converted from the maker's inch figure.
+  bed:
+    value: None; the bed is unheated and folds up for carrying
+    confidence: sourced
+    sources:
+    - jr-2012
+  filament:
+    value: PLA only (no ABS)
+    confidence: sourced
+    sources:
+    - jr-2012
+  weight:
+    value: 6.3 lb without the power supply
+    confidence: sourced
+    sources:
+    - jr-2012
+model:
+  status: wanted
+sources:
+- id: jr-2012
+  title: 'printrbot.com: Printrbot jr. BETA (archived Oct 2012)'
+  url: https://web.archive.org/web/20121001/http://printrbot.com/shop/printrbot-jr/
+  kind: manufacturer
+- id: reprap
+  title: 'RepRap wiki: Printrbot'
+  url: https://reprap.org/wiki/Printrbot
+  kind: community

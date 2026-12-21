@@ -1,0 +1,100 @@
+id: plus
+brand: printrbot
+name: Printrbot Plus
+tagline: Larger laser-cut Printrbot, 8 inch cube
+summary: 'The Plus was the big laser-cut Printrbot: an 8 inch build volume, 12 mm Z rods and a heated bed. The maker
+  later labelled it v2 and v2.1 and bundled an aluminium heated bed into the assembled price. Printrbot''s 2014
+  all-metal redesign is a different machine, the Metal Plus.'
+variants:
+- id: kit
+  name: Kit
+  differences: Self-assembly kit, US$699 in 2012, with 1 lb of ABS filament and an 8 × 8 heated bed.
+  sources:
+  - plus-2012
+- id: assembled-v2
+  name: Assembled (v2)
+  differences: Assembled and calibrated, US$999 in 2013, now with the aluminium heated bed included and a 1.75 mm
+    hot end.
+  sources:
+  - plus-2013
+released:
+  value: 2012
+  display: 2012 (on sale by Oct 2012)
+  confidence: sourced
+  sources:
+  - plus-2012
+price:
+  value: 699
+  display: US$699 kit in 2012; US$999 assembled (v2) in 2013
+  confidence: sourced
+  sources:
+  - plus-2012
+  note: 'Assembled prices in the 2013 snapshots: US$799 (Mar 2013 related-products list, from the LC page), US$999
+    for the Plus v2.'
+predecessor: original
+successor: metal-plus
+kinematics: cartesian-bed-y
+kinematics_note: Assumed, not sourced. A source that states it is wanted.
+frame: laser-cut birch plywood
+flags:
+  maker_closed: Maker closed July 2018
+specs:
+  build_volume:
+    value:
+      x: 203.2
+      y: 203.2
+      z: 203.2
+    display: 8 × 8 × 8 in (about 203 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+    - plus-2012
+    - plus-2013
+    note: Converted from the maker's inch figure.
+  bed:
+    value: Heated, 8 × 8 in
+    confidence: sourced
+    sources:
+    - plus-2012
+  filament:
+    value: ABS or PLA; 3 mm in 2012, 1.75 mm on the 2013 assembled v2
+    confidence: sourced
+    sources:
+    - plus-2012
+    - plus-2013
+  hotend:
+    value: Ubis hot end, assembled
+    confidence: sourced
+    sources:
+    - plus-2012
+    - plus-2013
+  weight:
+    value: 17 lb kit, shipping weight
+    confidence: sourced
+    sources:
+    - plus-2012
+electronics:
+  mainboard:
+    value: Printrboard (assembled, integrated SD card slot)
+    confidence: sourced
+    sources:
+    - plus-2012
+model:
+  status: wanted
+sources:
+- id: plus-2012
+  title: 'printrbot.com: Printrbot PLUS kit (archived Oct 2012)'
+  url: https://web.archive.org/web/20121001/http://printrbot.com/shop/plus/
+  kind: manufacturer
+- id: plus-2013
+  title: 'printrbot.com: Assembled Printrbot PLUS (v2) (archived Oct 2013)'
+  url: https://web.archive.org/web/20131001/http://printrbot.com/shop/assembled-printrbot-plus/
+  kind: manufacturer
+- id: lc-2013
+  title: 'printrbot.com: Assembled Printrbot LC (archived Mar 2013)'
+  url: https://web.archive.org/web/20130301/http://printrbot.com/shop/assembled-printrbot-lc/
+  kind: manufacturer
+- id: reprap
+  title: 'RepRap wiki: Printrbot'
+  url: https://reprap.org/wiki/Printrbot
+  kind: community

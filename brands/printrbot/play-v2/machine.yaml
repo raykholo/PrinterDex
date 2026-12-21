@@ -1,0 +1,61 @@
+id: play-v2
+brand: printrbot
+name: Printrbot Play v2
+tagline: 2018 Play with linear rails, shown at Maker Faire
+summary: A larger Play announced at Maker Faire in May 2018, with linear rails, a machined aluminium extruder and
+  an 8 mm lead screw but no heated bed. Printrbot closed in July 2018, two months later.
+released:
+  value: 2018
+  display: Announced May 2018
+  confidence: sourced
+  sources:
+  - all3dp-2018
+price:
+  confidence: needs-source
+  note: The article text for the price was not captured.
+predecessor: play
+kinematics: cartesian-bed-y
+kinematics_note: Assumed, not sourced. A source that states it is wanted.
+flags:
+  maker_closed: Maker closed July 2018
+specs:
+  build_volume:
+    confidence: disputed
+    values:
+    - value:
+        x: 200
+        y: 150
+        z: 200
+      display: 200 × 150 × 200 mm
+      sources:
+      - all3dp-2018
+    - value:
+        x: 150
+        y: 200
+        z: 150
+      display: 150 × 200 × 150 mm
+      sources:
+      - wiki
+    note: Same dimensions in a different axis order.
+  bed:
+    value: Not heated
+    confidence: sourced
+    sources:
+    - all3dp-2018
+model:
+  status: wanted
+sources:
+- id: all3dp-2018
+  title: 'All3DP: Printrbot unveils new 3D printers and CNC kit at Maker Faire 2018 (archived)'
+  url: https://web.archive.org/web/2018/https://all3dp.com/printrbot-unveils-new-3d-printers-cnc-kit-maker-faire-2018/
+  kind: review
+  date: '2018-05-23'
+- id: wiki
+  title: 'Wikipedia: Printrbot'
+  url: https://en.wikipedia.org/wiki/Printrbot
+  kind: community
+- id: make-closes
+  title: 'Make: Printrbot closes'
+  url: https://makezine.com/2018/07/18/printrbot-closes/
+  kind: review
+  date: '2018-07-18'

@@ -1,0 +1,99 @@
+id: lc
+brand: printrbot
+name: Printrbot LC
+tagline: Laser-cut birch version of the original, 6 inch cube
+summary: The Printrbot LC (laser cut) replaced the printed plastic frame of the original with laser-cut birch plywood.
+  It kept the original's 6 inch build size and came with a heated bed, sold as a kit from 2012 and assembled from
+  2013.
+variants:
+- id: kit
+  name: Kit
+  differences: Self-assembly kit, US$549 in 2012, with 1 lb of ABS filament.
+  sources:
+  - lc-2012
+- id: assembled-3mm
+  name: Assembled, 3 mm
+  differences: Assembled and calibrated, US$649 in 2013, with a 3 mm hot end and 1 lb of 3 mm filament.
+  sources:
+  - lc-2013
+- id: assembled-175
+  name: Assembled, 1.75 mm
+  differences: Assembled and calibrated with a 1.75 mm hot end and 1 lb of 1.75 mm PLA, offered from 2013.
+  sources:
+  - lc-2013
+released:
+  value: 2012
+  display: 2012 (on sale by Oct 2012)
+  confidence: sourced
+  sources:
+  - lc-2012
+price:
+  value: 549
+  display: US$549 kit in 2012; US$649 assembled in 2013
+  confidence: sourced
+  sources:
+  - lc-2012
+  note: The assembled price comes from the Mar 2013 snapshot.
+predecessor: original
+kinematics: cartesian-bed-y
+kinematics_note: Assumed, not sourced. A source that states it is wanted.
+frame: laser-cut birch plywood
+flags:
+  maker_closed: Maker closed July 2018
+specs:
+  build_volume:
+    value:
+      x: 152.4
+      y: 152.4
+      z: 152.4
+    display: 6 × 6 × 6 in (about 152 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+    - lc-2012
+    note: Converted from '6x6x6', the same size as the Printrbot original per the maker.
+  bed:
+    value: Heated, 6 × 6 in
+    confidence: sourced
+    sources:
+    - lc-2012
+    - lc-2013
+  filament:
+    value: 3
+    display: 3 mm at launch; a 1.75 mm assembled option from 2013
+    unit: mm
+    confidence: sourced
+    sources:
+    - lc-2012
+    - lc-2013
+  hotend:
+    value: Ubis hot end, assembled
+    confidence: sourced
+    sources:
+    - lc-2012
+  weight:
+    value: 18 lb assembled, shipping weight
+    confidence: sourced
+    sources:
+    - lc-2013
+electronics:
+  mainboard:
+    value: Printrboard (assembled, integrated SD card slot)
+    confidence: sourced
+    sources:
+    - lc-2012
+model:
+  status: wanted
+sources:
+- id: lc-2012
+  title: 'printrbot.com: Printrbot LC kit (archived Oct 2012)'
+  url: https://web.archive.org/web/20121001/http://printrbot.com/shop/printrbot-lc/
+  kind: manufacturer
+- id: lc-2013
+  title: 'printrbot.com: Assembled Printrbot LC (archived Mar 2013)'
+  url: https://web.archive.org/web/20130301/http://printrbot.com/shop/assembled-printrbot-lc/
+  kind: manufacturer
+- id: reprap
+  title: 'RepRap wiki: Printrbot'
+  url: https://reprap.org/wiki/Printrbot
+  kind: community

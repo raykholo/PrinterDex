@@ -1,0 +1,50 @@
+id: pro
+brand: printrbot
+name: Printrbot Pro
+tagline: Made-to-order large printer announced 2015
+summary: A large printer announced in May 2015 with a build volume of about 2 cubic feet, a heated bed, dual extruders
+  and an optional enclosure, built one at a time from a waiting list. Printrbot used the Pro name again for a limited
+  release in 2020, which is a different product.
+released:
+  value: 2015
+  display: Announced May 2015
+  confidence: sourced
+  sources:
+  - threedprint-pro-play
+price:
+  value: 4999
+  display: US$4,999 without enclosure; US$5,999 with
+  confidence: sourced
+  sources:
+  - threedprint-pro-play
+  note: Waiting-list order, per 3DPrint.com.
+kinematics: other
+kinematics_note: Assumed, not sourced. A source that states it is wanted.
+flags:
+  maker_closed: Maker closed July 2018
+specs:
+  build_volume:
+    confidence: needs-source
+    note: About 2 cubic feet per 3DPrint.com; x, y and z were not given.
+  bed:
+    value: Heated
+    confidence: sourced
+    sources:
+    - threedprint-pro-play
+  hotend:
+    value: Dual all-metal Ubis hot ends
+    confidence: sourced
+    sources:
+    - threedprint-pro-play
+model:
+  status: wanted
+sources:
+- id: threedprint-pro-play
+  title: '3DPrint.com: Printrbot Pro and Printrbot Play'
+  url: https://3dprint.com/65607/printrbot-pro-printrbot-play/
+  kind: review
+  date: '2015-05-15'
+- id: wiki
+  title: 'Wikipedia: Printrbot'
+  url: https://en.wikipedia.org/wiki/Printrbot
+  kind: community

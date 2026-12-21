@@ -1,0 +1,96 @@
+id: jr-v2
+brand: printrbot
+name: Printrbot Jr (v2)
+tagline: Folding Jr redesigned with a 6 inch heated bed
+summary: The Jr v2 reworked the folding Jr with a 6 inch build volume, a machined aluminium Z block and bearing
+  blocks, and an aluminium heated bed. Printrbot sold it as a separate, higher-priced model, US$699 assembled in
+  early 2014.
+released:
+  value: 2013
+  display: 2013 (listed by Oct 2013)
+  confidence: sourced
+  sources:
+  - simple-2013
+  - jrv2-2014
+  note: The Oct 2013 Simple page lists Assembled Printrbot Jr. (v2) at US$699 under related products.
+price:
+  value: 699
+  display: US$699 assembled
+  confidence: sourced
+  sources:
+  - jrv2-2014
+predecessor: jr
+kinematics: cartesian-bed-y
+kinematics_note: Assumed, not sourced. A source that states it is wanted.
+frame: laser-cut wood with machined aluminium parts
+flags:
+  maker_closed: Maker closed July 2018
+specs:
+  build_volume:
+    value:
+      x: 152.4
+      y: 152.4
+      z: 152.4
+    display: 6 × 6 × 6 in (about 152 mm)
+    unit: mm
+    confidence: sourced
+    sources:
+    - jrv2-2014
+    note: 'Maker''s page: 150 × 150 × 150 mm (205 cu in).'
+  bed:
+    value: Heated aluminium
+    confidence: sourced
+    sources:
+    - jrv2-2014
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - jrv2-2014
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA (3 mm needs a different hot end)
+    unit: mm
+    confidence: sourced
+    sources:
+    - jrv2-2014
+  hotend:
+    value: Ubis 1.75 mm
+    confidence: sourced
+    sources:
+    - jrv2-2014
+  layer_height:
+    value: 0.1
+    display: 0.1 mm resolution
+    unit: mm
+    confidence: sourced
+    sources:
+    - jrv2-2014
+  weight:
+    value: 18.1 lb, shipping
+    confidence: sourced
+    sources:
+    - jrv2-2014
+electronics:
+  mainboard:
+    value: Printrboard
+    confidence: sourced
+    sources:
+    - jrv2-2014
+model:
+  status: wanted
+sources:
+- id: jrv2-2014
+  title: 'printrbot.com: Assembled Printrbot Jr. (v2) (archived Mar 2014)'
+  url: https://web.archive.org/web/20140301/http://printrbot.com/shop/assembled-printrbor-jr-v2/
+  kind: manufacturer
+- id: simple-2013
+  title: 'printrbot.com: Assembled Printrbot Simple (archived Oct 2013)'
+  url: https://web.archive.org/web/20131001/http://printrbot.com/shop/assembled-printrbot-simple/
+  kind: manufacturer
+- id: reprap
+  title: 'RepRap wiki: Printrbot'
+  url: https://reprap.org/wiki/Printrbot
+  kind: community

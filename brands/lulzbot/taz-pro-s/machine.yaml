@@ -2,35 +2,35 @@ id: taz-pro-s
 brand: lulzbot
 name: TAZ Pro S
 tagline: Single-extruder TAZ Pro for 1.75 mm filament
-summary: A single-extruder TAZ Pro sold from November 2020, built around an M175 tool head for 1.75 mm filament instead of
-  the usual 2.85 mm. The build volume and frame match the TAZ Pro; a Pro dual extruder was offered as an option.
+summary: A single-extruder TAZ Pro sold from November 2020, built around an M175 tool head for 1.75 mm filament instead
+  of the usual 2.85 mm. The build volume and frame match the TAZ Pro; a Pro dual extruder was offered as an option.
 released:
   value: 2020-11
   display: 11 Nov 2020
   confidence: sourced
   sources:
-  - pros-launch
+    - pros-launch
 predecessor: taz-pro
 price:
   value: 3995
   display: US$3,995 (store page, Nov 2020)
   confidence: sourced
   sources:
-  - pros-page
+    - pros-page
 kinematics: cartesian-bed-y
-kinematics_note: The product pages do not name the motion system; cartesian-bed-y is read from the bed-slinger layout and
-  is not stated in a cited source.
+kinematics_note: The product pages do not name the motion system; cartesian-bed-y is read from the bed-slinger layout
+  and is not stated in a cited source.
 key_facts:
-- value: 1.75 mm
-  label: filament
-- value: 280 × 280 × 285
-  label: build volume, mm
-- value: US$3,995
-  label: price, Nov 2020
+  - value: 1.75 mm
+    label: filament
+  - value: 280 × 280 × 285
+    label: build volume, mm
+  - value: US$3,995
+    label: price, Nov 2020
 flags:
   open_hardware: full
-  open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0 (devel-copying);
-    per-model release folders are on download.lulzbot.com (download-index).
+  open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0
+    (devel-copying); per-model release folders are on download.lulzbot.com (download-index).
 specs:
   build_volume:
     value:
@@ -41,82 +41,83 @@ specs:
     unit: mm
     confidence: sourced
     sources:
-    - pros-page
+      - pros-page
   bed:
     value: Borosilicate glass with PEI
     confidence: sourced
     sources:
-    - pros-page
+      - pros-page
   bed_levelling:
     value: Automatic compensation
     confidence: sourced
     sources:
-    - pros-page
+      - pros-page
   nozzle:
     value: 0.5
     display: 0.5 mm
     unit: mm
     confidence: sourced
     sources:
-    - pros-page
+      - pros-page
   filament:
     value: 1.75
     display: 1.75 mm
     unit: mm
     confidence: sourced
     sources:
-    - pros-page
+      - pros-page
   extruder:
     value: M175 tool head, single extruder
     confidence: sourced
     sources:
-    - pros-page
+      - pros-page
   max_hotend_temp:
     value: 290
     display: 290 °C
     unit: °C
     confidence: sourced
     sources:
-    - pros-page
+      - pros-page
   max_bed_temp:
     value: 120
     display: 120 °C
     unit: °C
     confidence: sourced
     sources:
-    - pros-page
+      - pros-page
   layer_height:
     value: 0.05–0.5 mm
     confidence: sourced
     sources:
-    - pros-page
+      - pros-page
 model:
   status: wanted
 sources:
-- id: pros-launch
-  title: 'LulzBot: TAZ Pro S announcement (11 Nov 2020)'
-  url: https://lulzbot.com/learn/lulzbot-taz-pro-s-brings-out-of-the-box-industrial-grade-1-dot-75mm-capability-to-the-lulzbot-line
-  kind: manufacturer
-  date: '2020-11-11'
-- id: pros-page
-  title: lulzbot.com TAZ Pro S product page (archived Nov 2020)
-  url: https://web.archive.org/web/20201128171749/https://www.lulzbot.com/store/printers/lulzbot-taz-pro-s
-  kind: manufacturer
-  date: '2020-11-28'
-- id: pros-qsg
-  title: TAZ Pro S quick start guide DC-MN0021
-  url: https://download.lulzbot.com/TAZ/TAZ_Pro_S/TAZ_Pro_S_QuickStartGuide_DC-MN0021.pdf
-  kind: manufacturer
-  date: '2024-01-19'
-- id: devel-copying
-  title: devel.lulzbot.com COPYING (licence statement)
-  url: https://devel.lulzbot.com/COPYING
-  kind: manufacturer
-  date: '2014-09-26'
-  note: '"Unless otherwise noted, all files in this archive are licensed under the GPLv3 and/or CC BY SA 4.0." Read 2026-12-20.'
-- id: download-index
-  title: download.lulzbot.com top-level index
-  url: https://download.lulzbot.com/
-  kind: archive
-  date: '2026-12-20'
-  note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.
+  - id: pros-launch
+    title: 'LulzBot: TAZ Pro S announcement (11 Nov 2020)'
+    url: https://lulzbot.com/learn/lulzbot-taz-pro-s-brings-out-of-the-box-industrial-grade-1-dot-75mm-capability-to-the-lulzbot-line
+    kind: manufacturer
+    date: '2020-11-11'
+  - id: pros-page
+    title: lulzbot.com TAZ Pro S product page (archived 28 Nov 2020)
+    url: https://web.archive.org/web/20201128171749/https://www.lulzbot.com/store/printers/lulzbot-taz-pro-s
+    kind: manufacturer
+    date: '2020-11-28'
+  - id: pros-qsg
+    title: TAZ Pro S quick start guide DC-MN0021
+    url: https://download.lulzbot.com/TAZ/TAZ_Pro_S/TAZ_Pro_S_QuickStartGuide_DC-MN0021.pdf
+    kind: manufacturer
+    date: '2024-01-19'
+  - id: devel-copying
+    title: devel.lulzbot.com COPYING (licence statement)
+    url: https://devel.lulzbot.com/COPYING
+    kind: manufacturer
+    date: '2014-09-26'
+    note: '"Unless otherwise noted, all files in this archive are licensed under the GPLv3 and/or CC BY SA 4.0." Read
+      2026-12-20.'
+  - id: download-index
+    title: download.lulzbot.com top-level index
+    url: https://download.lulzbot.com/
+    kind: archive
+    date: '2026-12-20'
+    note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.

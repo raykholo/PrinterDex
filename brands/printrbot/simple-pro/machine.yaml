@@ -1,30 +1,29 @@
 id: simple-pro
 brand: printrbot
 name: Simple Pro
-aliases: [New 2016 Simple, Simple 2016, Simple v2]
+aliases: [ New 2016 Simple, Simple 2016, Simple v2 ]
 tagline: Printrbot's last generation, with a 32-bit board and a touchscreen
 summary: >-
-  An aluminium bed-slinger from Printrbot's last generation, launched in 2016 as the "New 2016 Simple" and sold as
-  the Simple Pro from 2017. It paired the 32-bit Printrboard G2 (g2core) with
-  the Printrhub colour touchscreen and Printrbot's own cloud. The cloud is gone, so a stock unit today can't
-  receive a job until you host a replacement.
+  An aluminium bed-slinger from Printrbot's last generation, launched in 2016 as the "New 2016 Simple" and sold as the
+  Simple Pro from 2017. It paired the 32-bit Printrboard G2 (g2core) with the Printrhub colour touchscreen and
+  Printrbot's own cloud. The cloud is gone, so a stock unit today can't receive a job until you host a replacement.
 released:
   value: 2016-10
   display: October 2016 (pre-orders shipped from 24 October)
   confidence: sourced
-  sources: [simple-2016-page]
-  note: Sold as the "New 2016 Simple" at launch; the same shop page was titled "New Simple Pro" by November 2017.
+  sources: [ simple-2016-page ]
+  note: Sold as the "New 2016 Simple" at launch; the same shop page was titled "New Simple Pro" by June 2017.
 discontinued:
   value: 2018-07
   display: July 2018 (maker closed)
   confidence: sourced
-  sources: [make-closes]
+  sources: [ make-closes ]
 price:
   value: 999
   display: US$999 (introductory price, 2016)
   confidence: sourced
-  sources: [simple-2016-page, simple-pro-page-2017]
-  note: Still US$999 on the November 2017 page. All3DP reported US$699 in 2018 (article URL wanted).
+  sources: [ simple-2016-page, simple-pro-page-2017 ]
+  note: Still US$999 on the June 2017 page. All3DP reported US$699 in 2018 (article URL wanted).
 successor_note: none (maker closed)
 kinematics: cartesian-bed-y
 frame: folded aluminium
@@ -44,38 +43,44 @@ specs:
     display: "200 × 150 × 200 mm usable (axis travel 215 × 152.4 × 215)"
     unit: mm
     confidence: measured
-    sources: [unit-2, g2core-dump, simple-pro-page-2017]
+    sources: [ unit-2, g2core-dump, simple-pro-page-2017 ]
     note: Printrbot listed 200 × 150 × 200 mm in 2017 and 203 × 150 × 203 mm in 2016.
-  bed: { value: "Heated, 100K EPCOS thermistor", confidence: measured, sources: [unit-2] }
-  bed_levelling: { value: 3-point probe before each job, confidence: sourced, sources: [printrhub-src] }
-  nozzle: { value: 0.4, display: 0.4 mm, unit: mm, confidence: measured, sources: [unit-2] }
-  filament: { value: 1.75, display: 1.75 mm, unit: mm, confidence: measured, sources: [unit-2] }
-  connectivity: { value: "WiFi (ESP-12E) on the touchscreen, USB to the mainboard", confidence: measured, sources: [unit-2, printrhub-src, simple-2016-page] }
-  homing: { value: "X to min, Y to max (back), Z on the probe", confidence: measured, sources: [g2core-dump] }
-  max_speed: { value: 15000, display: "15,000 mm/min on X/Y (vm)", unit: mm/min, confidence: measured, sources: [g2core-dump] }
+  bed: { value: "Heated, 100K EPCOS thermistor", confidence: measured, sources: [ unit-2 ] }
+  bed_levelling: { value: 3-point probe before each job, confidence: sourced, sources: [ printrhub-src ] }
+  nozzle: { value: 0.4, display: 0.4 mm, unit: mm, confidence: measured, sources: [ unit-2 ] }
+  filament: { value: 1.75, display: 1.75 mm, unit: mm, confidence: measured, sources: [ unit-2 ] }
+  connectivity:
+    {
+      value: "WiFi (ESP-12E) on the touchscreen, USB to the mainboard",
+      confidence: measured,
+      sources: [ unit-2, printrhub-src, simple-2016-page ]
+    }
+  homing: { value: "X to min, Y to max (back), Z on the probe", confidence: measured, sources: [ g2core-dump ] }
+  max_speed: { value: 15000, display: "15,000 mm/min on X/Y (vm)", unit: mm/min, confidence: measured, sources: [ g2core-dump ] }
   weight: { confidence: needs-source, note: not recorded }
   footprint: { confidence: needs-source, note: not recorded }
 electronics:
   mainboard:
     value: Printrboard G2
-    display: "Printrboard G2 (with Printrbot's Powrboard): hardware platform 3. USB ID 1d50:606d, which shows up as \"Synthetos TinyG v2\"."
+    display: "Printrboard G2 (with Printrbot's Powrboard): hardware platform 3. USB ID 1d50:606d, which shows up as
+      \"Synthetos TinyG v2\"."
     confidence: measured
-    sources: [unit-2, printrboard-g2, simple-2016-page]
-  mcu: { value: Atmel SAM3X8C, confidence: measured, sources: [unit-2, printrboard-g2] }
-  drivers: { value: soldered, display: Soldered on the board, confidence: measured, sources: [unit-2] }
+    sources: [ unit-2, printrboard-g2, simple-2016-page ]
+  mcu: { value: Atmel SAM3X8C, confidence: measured, sources: [ unit-2, printrboard-g2 ] }
+  drivers: { value: soldered, display: Soldered on the board, confidence: measured, sources: [ unit-2 ] }
   display:
     value: Printrhub
     display: >-
-      Printrhub: NXP MK20 (Teensy 3.x class), ESP-12E WiFi, 2.8" 320 × 240 ILI9341 touch panel, microSD.
-      The touchscreen streams G-code to the mainboard itself.
+      Printrhub: NXP MK20 (Teensy 3.x class), ESP-12E WiFi, 2.8" 320 × 240 ILI9341 touch panel, microSD. The touchscreen
+      streams G-code to the mainboard itself.
     confidence: sourced
-    sources: [printrhub-src, hackaday-printrhub]
-  probe: { value: "Inductive, 20 mm right of the nozzle", confidence: measured, sources: [unit-2, printrboard-g2] }
+    sources: [ printrhub-src, hackaday-printrhub ]
+  probe: { value: "Inductive, 20 mm right of the nozzle", confidence: measured, sources: [ unit-2, printrboard-g2 ] }
   motion:
     value: "32× microstepping. X/Y 40.0116 mm per motor turn, Z 8 mm per turn, extruder 26.917 mm per turn."
     confidence: measured
-    sources: [g2core-dump]
-  motor_current: { value: "Power level 0.35 on X/Y and 0.30 on Z/E (g2core pl)", confidence: measured, sources: [g2core-dump] }
+    sources: [ g2core-dump ]
+  motor_current: { value: "Power level 0.35 on X/Y and 0.30 on Z/E (g2core pl)", confidence: measured, sources: [ g2core-dump ] }
   psu: { confidence: needs-source, note: not recorded }
 electronics_note: >-
   Printrbot published the G2 V3c schematics, Gerbers and DipTrace sources. They are listed under Files.
@@ -86,21 +91,25 @@ firmware:
     config: settings_Printrbot_Simple_1608.h
     rollback_file: g2core-170411
     confidence: measured
-    sources: [g2core-dump]
+    sources: [ g2core-dump ]
     note: Marlin compatibility on. The factory unit's build strings match the public G2core170411.bin.
   display:
     name: Printrhub
     version: 0.16 (build 109)
     confidence: sourced
-    sources: [printrhub-src]
+    sources: [ printrhub-src ]
 workflow:
   - { step: Slicer, text: Printrbot's cloud sliced in the browser., alive: false }
-  - { step: Cloud, text: The touchscreen downloaded projects and jobs from Printrbot's cloud over plain HTTP., alive: false }
+  - {
+      step: Cloud,
+      text: The touchscreen downloaded projects and jobs from Printrbot's cloud over plain HTTP.,
+      alive: false
+    }
   - { step: Printrhub, text: "Firmware 0.16, build 109. It homes, probes, primes, then streams the job.", alive: true }
   - { step: Mainboard, text: g2core 100.25 with Printrbot's settings and Marlin compatibility on., alive: true }
 workflow_note: >-
-  Two of the four steps died with the company. The archive keeps exact images of the other two: the mainboard
-  firmware's checksum matches a factory unit, and the touchscreen firmware rebuilds from its published source.
+  Two of the four steps died with the company. The archive keeps exact images of the other two: the mainboard firmware's
+  checksum matches a factory unit, and the touchscreen firmware rebuilds from its published source.
 model:
   status: wanted
   note: Printrbot published no frame CAD for the Simple Pro, so this one gets modelled from a measured unit.
@@ -148,10 +157,10 @@ sources:
     kind: manufacturer
     date: 2016-10-20
   - id: simple-pro-page-2017
-    title: "printrbot.com: New Simple Pro (archived Nov 2017)"
-    url: "https://web.archive.org/web/20171101/http://printrbot.com/shop/simple-v2/"
+    title: "printrbot.com: New Simple Pro (archived 7 Jun 2017)"
+    url: "https://web.archive.org/web/20170607203627/https://printrbot.com/shop/simple-v2/"
     kind: manufacturer
-    date: 2017-11
+    date: 2017-06-07
   - id: make-closes
     title: "Make: Printrbot closes"
     url: "https://makezine.com/2018/07/18/printrbot-closes/"

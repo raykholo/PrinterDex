@@ -2,36 +2,36 @@ id: taz-pro
 brand: lulzbot
 name: TAZ Pro
 tagline: Dual-extruder industrial TAZ
-summary: LulzBot's first industrial desktop printer, announced in March 2019. It has the Workhorse's 280 × 280 × 285 mm volume,
-  two active-lifting E3D Titan Aero hot ends for multi-material prints and 32-bit electronics.
+summary: LulzBot's first industrial desktop printer, announced in March 2019. It has the Workhorse's 280 × 280 × 285 mm
+  volume, two active-lifting E3D Titan Aero hot ends for multi-material prints and 32-bit electronics.
 released:
   value: 2019-03
   display: 28 Mar 2019 (announced); shipping from 23 Apr 2019
   confidence: sourced
   sources:
-  - pro-launch
-  - pro-shipping
+    - pro-launch
+    - pro-shipping
 price:
   value: 4950
   display: US$4,950
   confidence: sourced
   sources:
-  - pro-launch
-  - pro-page
+    - pro-launch
+    - pro-page
 kinematics: cartesian-bed-y
-kinematics_note: The product pages do not name the motion system; cartesian-bed-y is read from the bed-slinger layout and
-  is not stated in a cited source.
+kinematics_note: The product pages do not name the motion system; cartesian-bed-y is read from the bed-slinger layout
+  and is not stated in a cited source.
 key_facts:
-- value: 280 × 280 × 285
-  label: build volume, mm
-- value: 2 × Titan Aero
-  label: dual extruder
-- value: US$4,950
-  label: price
+  - value: 280 × 280 × 285
+    label: build volume, mm
+  - value: 2 × Titan Aero
+    label: dual extruder
+  - value: US$4,950
+    label: price
 flags:
   open_hardware: full
-  open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0 (devel-copying);
-    per-model release folders are on download.lulzbot.com (download-index).
+  open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0
+    (devel-copying); per-model release folders are on download.lulzbot.com (download-index).
 specs:
   build_volume:
     value:
@@ -42,124 +42,125 @@ specs:
     unit: mm
     confidence: sourced
     sources:
-    - pro-specs
-    - pro-page
+      - pro-specs
+      - pro-page
   bed:
     value: Modular heated borosilicate glass with PEI
     confidence: sourced
     sources:
-    - pro-specs
+      - pro-specs
   bed_levelling:
     value: Automatic compensation with nozzle self-cleaning
     confidence: sourced
     sources:
-    - pro-specs
+      - pro-specs
   nozzle:
     value: 0.5
     display: 2 × 0.5 mm (hardened steel)
     unit: mm
     confidence: sourced
     sources:
-    - pro-specs
+      - pro-specs
   filament:
     value: 2.85
     display: 2.85 mm
     unit: mm
     confidence: sourced
     sources:
-    - pro-specs
+      - pro-specs
   extruder:
     value: TAZ Pro Dual Extruder (2 × E3D Titan Aero)
     confidence: sourced
     sources:
-    - pro-specs
+      - pro-specs
   max_hotend_temp:
     value: 290
     display: 290 °C
     unit: °C
     confidence: sourced
     sources:
-    - pro-specs
+      - pro-specs
   max_bed_temp:
     value: 120
     display: 120 °C
     unit: °C
     confidence: sourced
     sources:
-    - pro-specs
+      - pro-specs
   max_speed:
     value: 200
     display: 200 mm/s (non-printing moves)
     unit: mm/s
     confidence: sourced
     sources:
-    - pro-specs
+      - pro-specs
   layer_height:
     value: 0.05–0.4 mm
     confidence: sourced
     sources:
-    - pro-specs
+      - pro-specs
   weight:
     value: 16.78
     display: 16.78 kg (37 lb) without a spool
     unit: kg
     confidence: sourced
     sources:
-    - pro-specs
+      - pro-specs
   footprint:
     value: 832 × 710 × 520 mm
     display: 83.2 × 71 × 52 cm operating footprint
     confidence: sourced
     sources:
-    - pro-specs
+      - pro-specs
   connectivity:
     value: USB serial or USB flash drive (4 GB drive included)
     confidence: sourced
     sources:
-    - pro-specs
+      - pro-specs
 firmware:
   mainboard:
     name: Marlin
     confidence: sourced
     sources:
-    - pro-specs
+      - pro-specs
 model:
   status: wanted
 sources:
-- id: pro-launch
-  title: '3D Printing Industry: TAZ Pro specs and pricing (28 Mar 2019)'
-  url: https://3dprintingindustry.com/news/lulzbot-taz-pro-industrial-desktop-3d-printer-technical-specifications-and-pricing-152272/
-  kind: review
-  date: '2019-03-28'
-- id: pro-shipping
-  title: 'LulzBot: now shipping the TAZ Pro (23 Apr 2019)'
-  url: https://lulzbot.com/learn/now-shipping-the-new-lulzbot-taz-pro-3d-printer
-  kind: manufacturer
-  date: '2019-04-23'
-- id: pro-page
-  title: lulzbot.com TAZ Pro product page (archived Nov 2020)
-  url: https://web.archive.org/web/20201111213845/https://www.lulzbot.com/store/printers/lulzbot-taz-pro
-  kind: manufacturer
-  date: '2020-11-11'
-- id: pro-specs
-  title: lulzbot.com TAZ Pro specifications (archived Nov 2020)
-  url: https://web.archive.org/web/20201111213845/https://www.lulzbot.com/store/printers/lulzbot-taz-pro/specifications
-  kind: manufacturer
-  date: '2020-11-11'
-- id: pro-manual
-  title: LulzBot TAZ Pro manual
-  url: https://download.lulzbot.com/TAZ/TAZ_Pro/v1.0.7/documentation/manual/TAZPro_Manual.pdf
-  kind: manufacturer
-  date: '2019-08-22'
-- id: devel-copying
-  title: devel.lulzbot.com COPYING (licence statement)
-  url: https://devel.lulzbot.com/COPYING
-  kind: manufacturer
-  date: '2014-09-26'
-  note: '"Unless otherwise noted, all files in this archive are licensed under the GPLv3 and/or CC BY SA 4.0." Read 2026-12-20.'
-- id: download-index
-  title: download.lulzbot.com top-level index
-  url: https://download.lulzbot.com/
-  kind: archive
-  date: '2026-12-20'
-  note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.
+  - id: pro-launch
+    title: '3D Printing Industry: TAZ Pro specs and pricing (28 Mar 2019)'
+    url: https://3dprintingindustry.com/news/lulzbot-taz-pro-industrial-desktop-3d-printer-technical-specifications-and-pricing-152272/
+    kind: review
+    date: '2019-03-28'
+  - id: pro-shipping
+    title: 'LulzBot: now shipping the TAZ Pro (23 Apr 2019)'
+    url: https://lulzbot.com/learn/now-shipping-the-new-lulzbot-taz-pro-3d-printer
+    kind: manufacturer
+    date: '2019-04-23'
+  - id: pro-page
+    title: lulzbot.com TAZ Pro product page (archived 11 Nov 2020)
+    url: https://web.archive.org/web/20201111213845/https://www.lulzbot.com/store/printers/lulzbot-taz-pro
+    kind: manufacturer
+    date: '2020-11-11'
+  - id: pro-specs
+    title: lulzbot.com TAZ Pro specifications (archived 11 Nov 2020)
+    url: https://web.archive.org/web/20201111213845/https://www.lulzbot.com/store/printers/lulzbot-taz-pro/specifications
+    kind: manufacturer
+    date: '2020-11-11'
+  - id: pro-manual
+    title: LulzBot TAZ Pro manual
+    url: https://download.lulzbot.com/TAZ/TAZ_Pro/v1.0.7/documentation/manual/TAZPro_Manual.pdf
+    kind: manufacturer
+    date: '2019-08-22'
+  - id: devel-copying
+    title: devel.lulzbot.com COPYING (licence statement)
+    url: https://devel.lulzbot.com/COPYING
+    kind: manufacturer
+    date: '2014-09-26'
+    note: '"Unless otherwise noted, all files in this archive are licensed under the GPLv3 and/or CC BY SA 4.0." Read
+      2026-12-20.'
+  - id: download-index
+    title: download.lulzbot.com top-level index
+    url: https://download.lulzbot.com/
+    kind: archive
+    date: '2026-12-20'
+    note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.

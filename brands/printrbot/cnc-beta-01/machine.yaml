@@ -2,8 +2,8 @@ id: cnc-beta-01
 brand: printrbot
 name: CNC Beta 01
 tagline: Printrbot first CNC router, limited beta kit (not a 3D printer)
-summary: Printrbot's first CNC machine, sold as a limited beta kit for US$1,499 (model 1410b). It is a CNC router,
-  not a 3D printer, and is listed here because it is part of Printrbot's range.
+summary: Printrbot's first CNC machine, sold as a limited beta kit for US$1,499 (model 1410b). It is a CNC router, not a
+  3D printer, and is listed here because it is part of Printrbot's range.
 released:
   value: 2014
   display: '2014'
@@ -14,7 +14,7 @@ price:
   display: US$1,499 beta kit
   confidence: sourced
   sources:
-  - cnc-page
+    - cnc-page
   note: Out of stock in the archived page.
 kinematics: other
 kinematics_note: Assumed, not sourced. A source that states it is wanted.
@@ -29,15 +29,16 @@ specs:
     value: 23 × 26 × 22 in including travel
     confidence: sourced
     sources:
-    - cnc-page
+      - cnc-page
 model:
   status: wanted
 sources:
-- id: cnc-page
-  title: 'printrbot.com: Printrbot CNC Beta 01, model 1410b (archived Mar 2015)'
-  url: https://web.archive.org/web/20150314235735/http://printrbot.com/shop/printrbot-cnc-beta-01/
-  kind: manufacturer
-- id: wiki
-  title: 'Wikipedia: Printrbot'
-  url: https://en.wikipedia.org/wiki/Printrbot
-  kind: community
+  - id: cnc-page
+    title: 'printrbot.com: Printrbot CNC Beta 01, model 1410b (archived 14 Mar 2015)'
+    url: https://web.archive.org/web/20150314235735/http://printrbot.com/shop/printrbot-cnc-beta-01/
+    kind: manufacturer
+    date: 2015-03-14
+  - id: wiki
+    title: 'Wikipedia: Printrbot'
+    url: https://en.wikipedia.org/wiki/Printrbot
+    kind: community

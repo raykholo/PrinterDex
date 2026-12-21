@@ -9,20 +9,20 @@ released:
   display: 2015 (first units shipping 7 Oct 2015)
   confidence: sourced
   sources:
-  - crawl-page
+    - crawl-page
 discontinued:
   value: 2018-07
   display: July 2018 (maker closed)
   confidence: sourced
   sources:
-  - home-2018
-  - make-closes
+    - home-2018
+    - make-closes
 price:
   value: 3999
   display: US$3,999 list; US$3,499 introductory
   confidence: sourced
   sources:
-  - crawl-page
+    - crawl-page
 kinematics: other
 kinematics_note: Assumed, not sourced. A source that states it is wanted.
 frame: powder-coated steel and aluminium
@@ -31,30 +31,32 @@ flags:
 specs:
   build_volume:
     confidence: needs-source
-    note: Cut area is 4 × 8 ft (40 × 80 in out of the box until you build your own table); depth not stated on the
-      maker page.
+    note: Cut area is 4 × 8 ft (40 × 80 in out of the box until you build your own table); depth not stated on the maker
+      page.
   footprint:
     value: 15 × 11 in standing; 15 × 66 × 11 in overall
     confidence: sourced
     sources:
-    - crawl-page
+      - crawl-page
 model:
   status: wanted
 sources:
-- id: crawl-page
-  title: 'printrbot.com: Crawlbot, model 1509 (archived Oct 2015)'
-  url: https://web.archive.org/web/20151011031831/http://printrbot.com/shop/printrbot-crawlbot/
-  kind: manufacturer
-- id: wiki
-  title: 'Wikipedia: Printrbot'
-  url: https://en.wikipedia.org/wiki/Printrbot
-  kind: community
-- id: home-2018
-  title: printrbot.com home page (archived Jun 2018)
-  url: https://web.archive.org/web/20180601/http://printrbot.com/
-  kind: manufacturer
-- id: make-closes
-  title: 'Make: Printrbot closes'
-  url: https://makezine.com/2018/07/18/printrbot-closes/
-  kind: review
-  date: '2018-07-18'
+  - id: crawl-page
+    title: 'printrbot.com: Crawlbot, model 1509 (archived 11 Oct 2015)'
+    url: https://web.archive.org/web/20151011031831/http://printrbot.com/shop/printrbot-crawlbot/
+    kind: manufacturer
+    date: 2015-10-11
+  - id: wiki
+    title: 'Wikipedia: Printrbot'
+    url: https://en.wikipedia.org/wiki/Printrbot
+    kind: community
+  - id: home-2018
+    title: printrbot.com home page (archived 16 May 2018)
+    url: https://web.archive.org/web/20180516191619/http://printrbot.com/
+    kind: manufacturer
+    date: 2018-05-16
+  - id: make-closes
+    title: 'Make: Printrbot closes'
+    url: https://makezine.com/2018/07/18/printrbot-closes/
+    kind: review
+    date: '2018-07-18'

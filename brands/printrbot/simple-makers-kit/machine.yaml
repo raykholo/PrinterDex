@@ -2,9 +2,9 @@ id: simple-makers-kit
 brand: printrbot
 name: Simple Maker's Kit
 tagline: Redesigned wooden Simple with auto-levelling and a GT2 belt, model 1405
-summary: The Maker's Kit (model 1405) is a re-engineered wooden Simple at the same US$349 price, with GT2 belts,
-  linear shafts, a Rev F Printrboard and an auto-levelling probe. It kept the 4 inch build size and an unheated
-  bed. Make reviewed it in 2015.
+summary: The Maker's Kit (model 1405) is a re-engineered wooden Simple at the same US$349 price, with GT2 belts, linear
+  shafts, a Rev F Printrboard and an auto-levelling probe. It kept the 4 inch build size and an unheated bed. Make
+  reviewed it in 2015.
 released:
   value: 2014
   display: '2014'
@@ -15,7 +15,7 @@ price:
   display: US$349 kit
   confidence: sourced
   sources:
-  - makers-kit
+    - makers-kit
 predecessor: simple
 kinematics: cartesian-bed-y
 kinematics_note: Assumed, not sourced. A source that states it is wanted.
@@ -32,83 +32,85 @@ specs:
     unit: mm
     confidence: sourced
     sources:
-    - makers-kit
+      - makers-kit
   bed:
     value: Not heated
     confidence: sourced
     sources:
-    - makers-kit
+      - makers-kit
   bed_levelling:
     value: Auto-levelling probe
     confidence: sourced
     sources:
-    - makers-kit
+      - makers-kit
   nozzle:
     value: 0.4
     display: 0.4 mm
     unit: mm
     confidence: sourced
     sources:
-    - makers-kit
+      - makers-kit
   filament:
     value: 1.75
     display: 1.75 mm PLA
     unit: mm
     confidence: sourced
     sources:
-    - makers-kit
+      - makers-kit
   extruder:
     value: Aluminium direct drive
     confidence: sourced
     sources:
-    - makers-kit
+      - makers-kit
   hotend:
     value: Ubis 1.75 mm
     confidence: sourced
     sources:
-    - makers-kit
+      - makers-kit
   max_speed:
     value: 60
     display: 60 mm/s recommended maximum
     unit: mm/s
     confidence: sourced
     sources:
-    - makers-kit
+      - makers-kit
   layer_height:
     value: 0.1
     display: 100 microns
     unit: mm
     confidence: sourced
     sources:
-    - makers-kit
+      - makers-kit
   weight:
     value: 11 lb, shipping
     confidence: sourced
     sources:
-    - makers-kit
+      - makers-kit
   footprint:
     value: 15 × 11.5 × 10 in including travel
     confidence: sourced
     sources:
-    - makers-kit
+      - makers-kit
 electronics:
   mainboard:
     value: Printrbot Rev F Printrboard
     confidence: sourced
     sources:
-    - makers-kit
+      - makers-kit
 model:
   status: wanted
 sources:
-- id: makers-kit
-  title: 'printrbot.com: Simple Maker''s Kit, model 1405 (archived May 2015)'
-  url: https://web.archive.org/web/20150501/http://printrbot.com/shop/simple-makers-kit-2/
-  kind: manufacturer
-- id: compare-2015
-  title: 'printrbot.com: Compare Printers (archived May 2015)'
-  url: https://web.archive.org/web/20150501/http://printrbot.com/compare-printers/
-  kind: manufacturer
-- id: wiki
-  title: 'Wikipedia: Printrbot'
-  url: https://en.wikipedia.org/wiki/Printrbot
-  kind: community
+  - id: makers-kit
+    title: 'printrbot.com: Simple Maker''s Kit, model 1405 (archived 17 Apr 2015)'
+    url: https://web.archive.org/web/20150417150001/https://printrbot.com/shop/simple-makers-kit-2/
+    kind: manufacturer
+    date: 2015-04-17
+  - id: compare-2015
+    title: 'printrbot.com: Compare Printers (archived 7 Apr 2015)'
+    url: https://web.archive.org/web/20150407084041/http://printrbot.com/compare-printers/
+    kind: manufacturer
+    date: 2015-04-07
+  - id: wiki
+    title: 'Wikipedia: Printrbot'
+    url: https://en.wikipedia.org/wiki/Printrbot
+    kind: community

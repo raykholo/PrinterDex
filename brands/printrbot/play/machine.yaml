@@ -131,13 +131,15 @@ sources:
     kind: review
     date: '2015-05-15'
   - id: play-page
-    title: 'printrbot.com: Assembled Printrbot Play, model 1505 (archived Jun 2016)'
-    url: https://web.archive.org/web/20160601/http://printrbot.com/shop/assembled-printrbot-play/
+    title: 'printrbot.com: Assembled Printrbot Play, model 1505 (archived 13 May 2016)'
+    url: https://web.archive.org/web/20160513110412/https://printrbot.com/shop/assembled-printrbot-play/
     kind: manufacturer
+    date: 2016-05-13
   - id: compare-2016
-    title: 'printrbot.com: Compare Printers (archived Jun 2016)'
-    url: https://web.archive.org/web/20160601/http://printrbot.com/compare-printers/
+    title: 'printrbot.com: Compare Printers (archived 1 May 2016)'
+    url: https://web.archive.org/web/20160501191338/https://printrbot.com/compare-printers/
     kind: manufacturer
+    date: 2016-05-01
   - id: unit-3
     title: "Measured: unit 3 (extended heated bed), 2026"
     kind: measured

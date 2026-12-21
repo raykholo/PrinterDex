@@ -2,38 +2,38 @@ id: simple
 brand: printrbot
 name: Simple
 tagline: Laser-cut wood minimalist, 4 inch cube, from US$299
-summary: The 2013 wooden Printrbot Simple was a stripped-down 4 inch printer, with fishing-line X and Y belts and
-  an unheated bed, sold as a US$299 kit or US$399 assembled. It is Printrbot's best-known early model. The 2014
-  Simple Maker's Kit and the 2014 Simple Metal are listed separately.
+summary: The 2013 wooden Printrbot Simple was a stripped-down 4 inch printer, with fishing-line X and Y belts and an
+  unheated bed, sold as a US$299 kit or US$399 assembled. It is Printrbot's best-known early model. The 2014 Simple
+  Maker's Kit and the 2014 Simple Metal are listed separately.
 variants:
-- id: kit-2013
-  name: 2013 kit
-  differences: Self-assembly kit without the aluminium extruder and metal bed, US$299.
-  sources:
-  - make-first-look
-  - simple-2014
-- id: kit-2014
-  name: 2014 kit
-  differences: Kit with aluminium extruder and aluminium print bed as standard, US$349.
-  sources:
-  - simple-2014
-- id: assembled
-  name: Assembled
-  differences: Assembled version, US$399 in Oct 2013.
-  sources:
-  - simple-2013
+  - id: kit-2013
+    name: 2013 kit
+    differences: Self-assembly kit without the aluminium extruder and metal bed, US$299.
+    sources:
+      - make-first-look
+      - simple-2014
+  - id: kit-2014
+    name: 2014 kit
+    differences: Kit with aluminium extruder and aluminium print bed as standard, US$349.
+    sources:
+      - simple-2014
+  - id: assembled
+    name: Assembled
+    differences: Assembled version, US$399 in Oct 2013.
+    sources:
+      - simple-2013
 released:
   value: 2013
   display: 2013 (on sale by Oct 2013)
   confidence: sourced
   sources:
-  - simple-2013
+    - simple-2013
 price:
   value: 299
   display: US$299 kit; US$399 assembled in 2013
   confidence: sourced
   sources:
-  - make-first-look
+    - make-first-look
   note: Make gives the kit price. The Oct 2013 shop page gives US$399 assembled and US$349 for the 2014 kit.
 successor: simple-makers-kit
 kinematics: cartesian-bed-y
@@ -51,68 +51,70 @@ specs:
     unit: mm
     confidence: sourced
     sources:
-    - simple-2013
-    - simple-2014
+      - simple-2013
+      - simple-2014
   bed:
     value: None (PLA only, unheated)
     confidence: sourced
     sources:
-    - simple-2013
+      - simple-2013
   nozzle:
     value: 0.4
     display: 0.4 mm
     unit: mm
     confidence: sourced
     sources:
-    - simple-2014
+      - simple-2014
   filament:
     value: 1.75
     display: 1.75 mm PLA
     unit: mm
     confidence: sourced
     sources:
-    - simple-2013
+      - simple-2013
   hotend:
     value: Ubis 1.75 mm
     confidence: sourced
     sources:
-    - simple-2013
-    - simple-2014
+      - simple-2013
+      - simple-2014
   layer_height:
     value: 0.1
     display: 0.1 mm resolution
     unit: mm
     confidence: sourced
     sources:
-    - simple-2013
+      - simple-2013
   weight:
     value: About 5.25 lb assembled
     confidence: sourced
     sources:
-    - simple-2013
+      - simple-2013
 electronics:
   mainboard:
     value: Printrboard
     confidence: sourced
     sources:
-    - simple-2013
+      - simple-2013
 model:
   status: wanted
 sources:
-- id: make-first-look
-  title: 'Make: First Look, Printrbot unveils its all-metal 3D printer'
-  url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/first-look-printrbot-unveils-its-all-metal-3d-printer/
-  kind: review
-  date: '2014-02-11'
-- id: simple-2013
-  title: 'printrbot.com: Assembled Printrbot Simple (archived Oct 2013)'
-  url: https://web.archive.org/web/20131001/http://printrbot.com/shop/assembled-printrbot-simple/
-  kind: manufacturer
-- id: simple-2014
-  title: 'printrbot.com: 2014 Printrbot Simple KIT (archived Mar 2014)'
-  url: https://web.archive.org/web/20140301/http://printrbot.com/shop/printrbot-simple/
-  kind: manufacturer
-- id: wiki
-  title: 'Wikipedia: Printrbot'
-  url: https://en.wikipedia.org/wiki/Printrbot
-  kind: community
+  - id: make-first-look
+    title: 'Make: First Look, Printrbot unveils its all-metal 3D printer'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/first-look-printrbot-unveils-its-all-metal-3d-printer/
+    kind: review
+    date: '2014-02-11'
+  - id: simple-2013
+    title: 'printrbot.com: Assembled Printrbot Simple (archived 26 Oct 2013)'
+    url: https://web.archive.org/web/20131026131250/http://printrbot.com:80/shop/assembled-printrbot-simple/
+    kind: manufacturer
+    date: 2013-10-26
+  - id: simple-2014
+    title: 'printrbot.com: 2014 Printrbot Simple KIT (archived 20 Mar 2014)'
+    url: https://web.archive.org/web/20140320154521/http://printrbot.com:80/shop/printrbot-simple/
+    kind: manufacturer
+    date: 2014-03-20
+  - id: wiki
+    title: 'Wikipedia: Printrbot'
+    url: https://en.wikipedia.org/wiki/Printrbot
+    kind: community

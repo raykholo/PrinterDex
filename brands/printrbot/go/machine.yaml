@@ -2,20 +2,20 @@ id: go
 brand: printrbot
 name: Go
 tagline: Briefcase 3D printer designed with Ben Heck, limited run of 100
-summary: A suitcase-style folding printer made with Ben Heck as a limited run of 100 numbered kits. It could run
-  on battery power, flew as carry-on baggage and cost US$1,499 as a kit. A larger Go Large followed in 2014.
+summary: A suitcase-style folding printer made with Ben Heck as a limited run of 100 numbered kits. It could run on
+  battery power, flew as carry-on baggage and cost US$1,499 as a kit. A larger Go Large followed in 2014.
 released:
   value: 2013
   display: 2013 (on sale by Mar 2013)
   confidence: sourced
   sources:
-  - go-2013
+    - go-2013
 price:
   value: 1499
   display: US$1,499 kit
   confidence: sourced
   sources:
-  - go-2013
+    - go-2013
 successor_note: Go Large (separate machine) followed.
 kinematics: cartesian-bed-y
 kinematics_note: Assumed, not sourced. A source that states it is wanted.
@@ -31,37 +31,38 @@ specs:
     unit: mm
     confidence: sourced
     sources:
-    - go-2013
+      - go-2013
     note: The maker's page says 200 × 185 × 150; Wikipedia's table lists 200 × 180 × 150.
   filament:
     value: 3 mm PLA; ABS with the optional Printrbot heated bed
     confidence: sourced
     sources:
-    - go-2013
+      - go-2013
   weight:
     value: 15 lb assembled; 19 lb shipping
     confidence: sourced
     sources:
-    - go-2013
+      - go-2013
   footprint:
     value: 19.5 × 15 × 5.5 in (case)
     confidence: sourced
     sources:
-    - go-2013
+      - go-2013
 electronics:
   mainboard:
     value: Printrboard
     confidence: sourced
     sources:
-    - go-2013
+      - go-2013
 model:
   status: wanted
 sources:
-- id: go-2013
-  title: 'printrbot.com: Printrbot GO (archived Mar 2013)'
-  url: https://web.archive.org/web/20130301/http://printrbot.com/shop/printrbot-go/
-  kind: manufacturer
-- id: wiki
-  title: 'Wikipedia: Printrbot'
-  url: https://en.wikipedia.org/wiki/Printrbot
-  kind: community
+  - id: go-2013
+    title: 'printrbot.com: Printrbot GO (archived 24 Mar 2013)'
+    url: https://web.archive.org/web/20130324233016/http://printrbot.com:80/shop/printrbot-go/
+    kind: manufacturer
+    date: 2013-03-24
+  - id: wiki
+    title: 'Wikipedia: Printrbot'
+    url: https://en.wikipedia.org/wiki/Printrbot
+    kind: community

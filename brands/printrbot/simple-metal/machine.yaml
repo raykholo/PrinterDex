@@ -2,42 +2,42 @@ id: simple-metal
 brand: printrbot
 name: Simple Metal
 tagline: Printrbot first all-metal printer, 6 inch cube
-summary: The Simple Metal (model 1403) moved the Simple to a powder-coated steel and aluminium body with GT2 belts
-  and an auto-levelling probe. Make reviewed it in November 2014, and it became Printrbot's best-selling model.
+summary: The Simple Metal (model 1403) moved the Simple to a powder-coated steel and aluminium body with GT2 belts and
+  an auto-levelling probe. Make reviewed it in November 2014, and it became Printrbot's best-selling model.
 variants:
-- id: kit
-  name: Kit
-  differences: Self-assembly kit from US$539, in black, silver or white.
-  sources:
-  - simple-metal-page
-- id: assembled
-  name: Assembled
-  differences: Assembled, US$599.
-  sources:
-  - compare-2015
-  - make-simple-metal
+  - id: kit
+    name: Kit
+    differences: Self-assembly kit from US$539, in black, silver or white.
+    sources:
+      - simple-metal-page
+  - id: assembled
+    name: Assembled
+    differences: Assembled, US$599.
+    sources:
+      - compare-2015
+      - make-simple-metal
 released:
   value: 2014
   display: 2014 (shown Feb 2014, on sale that spring)
   confidence: sourced
   sources:
-  - make-first-look
+    - make-first-look
 price:
   value: 599
   display: US$599 assembled; kit from US$539
   confidence: sourced
   sources:
-  - make-simple-metal
-  - compare-2015
+    - make-simple-metal
+    - compare-2015
 predecessor: simple
 kinematics: cartesian-bed-y
 kinematics_note: Assumed, not sourced. A source that states it is wanted.
 frame: powder-coated steel and aluminium
 key_facts:
-- value: 150 mm cube
-  label: build volume
-- value: US$599
-  label: assembled, 2015
+  - value: 150 mm cube
+    label: build volume
+  - value: US$599
+    label: assembled, 2015
 flags:
   maker_closed: Maker closed July 2018
 specs:
@@ -50,96 +50,98 @@ specs:
     unit: mm
     confidence: sourced
     sources:
-    - simple-metal-page
-    - make-simple-metal
+      - simple-metal-page
+      - make-simple-metal
   bed:
     value: Unheated; heated bed was an optional upgrade
     confidence: sourced
     sources:
-    - simple-metal-page
-    - make-simple-metal
+      - simple-metal-page
+      - make-simple-metal
   bed_levelling:
     value: Auto-levelling probe
     confidence: sourced
     sources:
-    - simple-metal-page
+      - simple-metal-page
   nozzle:
     value: 0.4
     display: 0.4 mm
     unit: mm
     confidence: sourced
     sources:
-    - simple-metal-page
+      - simple-metal-page
   filament:
     value: 1.75
     display: 1.75 mm PLA
     unit: mm
     confidence: sourced
     sources:
-    - simple-metal-page
+      - simple-metal-page
   extruder:
     value: Aluminium direct drive
     confidence: sourced
     sources:
-    - simple-metal-page
+      - simple-metal-page
   hotend:
     value: Ubis 1.75 mm
     confidence: sourced
     sources:
-    - simple-metal-page
+      - simple-metal-page
   max_speed:
     value: 80
     display: 80 mm/s recommended maximum
     unit: mm/s
     confidence: sourced
     sources:
-    - simple-metal-page
+      - simple-metal-page
   layer_height:
     value: 0.1
     display: 100 microns
     unit: mm
     confidence: sourced
     sources:
-    - simple-metal-page
+      - simple-metal-page
   connectivity:
     value: Micro-USB and micro SD slot
     confidence: sourced
     sources:
-    - simple-metal-page
+      - simple-metal-page
   weight:
     value: 15 lb, shipping
     confidence: sourced
     sources:
-    - simple-metal-page
+      - simple-metal-page
   footprint:
     value: 18 × 17 × 13 in including travel
     confidence: sourced
     sources:
-    - simple-metal-page
+      - simple-metal-page
 electronics:
   mainboard:
     value: Printrbot Rev F Printrboard
     confidence: sourced
     sources:
-    - simple-metal-page
+      - simple-metal-page
 model:
   status: wanted
 sources:
-- id: make-first-look
-  title: 'Make: First Look, Printrbot unveils its all-metal 3D printer'
-  url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/first-look-printrbot-unveils-its-all-metal-3d-printer/
-  kind: review
-  date: '2014-02-11'
-- id: make-simple-metal
-  title: 'Make: Review, Printrbot Simple Metal 3D printer'
-  url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/review-printrbot-simple-metal-3d-printer/
-  kind: review
-  date: '2014-11-22'
-- id: simple-metal-page
-  title: 'printrbot.com: Simple Metal Kit, model 1403 (archived May 2015)'
-  url: https://web.archive.org/web/20150501/http://printrbot.com/shop/simple-metal-kit/
-  kind: manufacturer
-- id: compare-2015
-  title: 'printrbot.com: Compare Printers (archived May 2015)'
-  url: https://web.archive.org/web/20150501/http://printrbot.com/compare-printers/
-  kind: manufacturer
+  - id: make-first-look
+    title: 'Make: First Look, Printrbot unveils its all-metal 3D printer'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/first-look-printrbot-unveils-its-all-metal-3d-printer/
+    kind: review
+    date: '2014-02-11'
+  - id: make-simple-metal
+    title: 'Make: Review, Printrbot Simple Metal 3D printer'
+    url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/review-printrbot-simple-metal-3d-printer/
+    kind: review
+    date: '2014-11-22'
+  - id: simple-metal-page
+    title: 'printrbot.com: Simple Metal Kit, model 1403 (archived 17 Apr 2015)'
+    url: https://web.archive.org/web/20150417175313/https://printrbot.com/shop/simple-metal-kit/
+    kind: manufacturer
+    date: 2015-04-17
+  - id: compare-2015
+    title: 'printrbot.com: Compare Printers (archived 7 Apr 2015)'
+    url: https://web.archive.org/web/20150407084041/http://printrbot.com/compare-printers/
+    kind: manufacturer
+    date: 2015-04-07

@@ -3,36 +3,36 @@ brand: printrbot
 name: Smalls
 tagline: Small aluminium printer sold as bare-bones kit, kit or assembled
 summary: The Smalls (model 1704) is a compact printer built from machined and water-jet aluminium with a few printed
-  parts, sold as a US$125 bare-bones kit, a US$298 kit or a US$398 assembled machine. It started at 100 × 100 ×
-  130 mm with upgrade kits to larger sizes. It was the newest model on Printrbot's site in late 2017.
+  parts, sold as a US$125 bare-bones kit, a US$298 kit or a US$398 assembled machine. It started at 100 × 100 × 130 mm
+  with upgrade kits to larger sizes. It was the newest model on Printrbot's site in late 2017.
 variants:
-- id: assembled
-  name: Assembled
-  differences: Assembled, US$398.
-  sources:
-  - smalls-cat
-- id: kit
-  name: Kit
-  differences: Self-assembly kit, US$298.
-  sources:
-  - smalls-cat
-- id: bare-bones
-  name: Bare bones kit
-  differences: Reduced kit, US$125.
-  sources:
-  - smalls-cat
+  - id: assembled
+    name: Assembled
+    differences: Assembled, US$398.
+    sources:
+      - smalls-cat
+  - id: kit
+    name: Kit
+    differences: Self-assembly kit, US$298.
+    sources:
+      - smalls-cat
+  - id: bare-bones
+    name: Bare bones kit
+    differences: Reduced kit, US$125.
+    sources:
+      - smalls-cat
 released:
   value: 2017
   display: 2017 (shown as NEW in Nov 2017)
   confidence: sourced
   sources:
-  - home-2017
+    - home-2017
 price:
   value: 398
   display: US$398 assembled; US$298 kit; US$125 bare-bones kit
   confidence: sourced
   sources:
-  - smalls-cat
+    - smalls-cat
 kinematics: cartesian-bed-y
 kinematics_note: Assumed, not sourced. A source that states it is wanted.
 frame: machined and water-jet aluminium with a few printed parts
@@ -48,66 +48,69 @@ specs:
     unit: mm
     confidence: sourced
     sources:
-    - smalls-page
+      - smalls-page
     note: Upgradeable to 8 × 6 × 6 in or 8 × 6 × 10 in with Printrbot upgrade kits.
   bed:
     value: Not heated, 1/8 in 6061 aluminium
     confidence: sourced
     sources:
-    - smalls-page
+      - smalls-page
   bed_levelling:
     value: Auto-levelling probe
     confidence: sourced
     sources:
-    - smalls-page
+      - smalls-page
   filament:
     value: 1.75
     display: 1.75 mm PLA
     unit: mm
     confidence: sourced
     sources:
-    - smalls-page
+      - smalls-page
   extruder:
     value: Injection-moulded v2 direct drive
     confidence: sourced
     sources:
-    - smalls-page
+      - smalls-page
   max_speed:
     value: 80
     display: 80 mm/s recommended maximum
     unit: mm/s
     confidence: sourced
     sources:
-    - smalls-page
+      - smalls-page
   layer_height:
     value: 0.1
     display: 100 microns
     unit: mm
     confidence: sourced
     sources:
-    - smalls-page
+      - smalls-page
 electronics:
   mainboard:
     value: Printrbot Rev F5 Printrboard
     confidence: sourced
     sources:
-    - smalls-page
+      - smalls-page
 model:
   status: wanted
 sources:
-- id: smalls-page
-  title: 'printrbot.com: Assembled Printrbot Smalls, model 1704 (archived Jun 2017)'
-  url: https://web.archive.org/web/20170606135552/http://printrbot.com/shop/assembled-printrbot-smalls/
-  kind: manufacturer
-- id: smalls-cat
-  title: 'printrbot.com: Smalls category (archived Nov 2017)'
-  url: https://web.archive.org/web/20171101/http://printrbot.com/product-category/3d-printers/smalls/
-  kind: manufacturer
-- id: home-2017
-  title: printrbot.com home page (archived Nov 2017)
-  url: https://web.archive.org/web/20171101/http://printrbot.com/
-  kind: manufacturer
-- id: wiki
-  title: 'Wikipedia: Printrbot'
-  url: https://en.wikipedia.org/wiki/Printrbot
-  kind: community
+  - id: smalls-page
+    title: 'printrbot.com: Assembled Printrbot Smalls, model 1704 (archived 6 Jun 2017)'
+    url: https://web.archive.org/web/20170606135552/http://printrbot.com/shop/assembled-printrbot-smalls/
+    kind: manufacturer
+    date: 2017-06-06
+  - id: smalls-cat
+    title: 'printrbot.com: Smalls category (archived 6 Jun 2017)'
+    url: https://web.archive.org/web/20170606135552/http://printrbot.com/product-category/3d-printers/smalls/
+    kind: manufacturer
+    date: 2017-06-06
+  - id: home-2017
+    title: printrbot.com home page (archived 19 Nov 2017)
+    url: https://web.archive.org/web/20171119224825/http://printrbot.com/
+    kind: manufacturer
+    date: 2017-11-19
+  - id: wiki
+    title: 'Wikipedia: Printrbot'
+    url: https://en.wikipedia.org/wiki/Printrbot
+    kind: community

@@ -1,5 +1,7 @@
 # main → GitHub Pages: the JSON API under /api/v1/ and the UI (ui/) at the root.
 # The UI reads only the API, so either side can change without touching the other.
+# While the repo is private the site is built (so a broken render or export still fails here) but not
+# deployed: Pages from a private repo would publish it, and going public is Ray's separate call.
 name: Pages
 on:
   push: { branches: [main] }
@@ -19,6 +21,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - id: pages
+        if: ${{ !github.event.repository.private }}
         uses: actions/configure-pages@v5
       - uses: ./.github/actions/solidcraft-cli
       - name: Render SolidCraft models (preview.png, STEP, 3MF)
@@ -30,9 +33,11 @@ jobs:
         run: node tools/export.mjs _site/api/v1
       - name: Add the UI
         run: cp -r ui/. _site/ && touch _site/.nojekyll
-      - uses: actions/upload-pages-artifact@v3
+      - if: ${{ !github.event.repository.private }}
+        uses: actions/upload-pages-artifact@v3
   deploy:
     needs: build
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: "${{ steps.deployment.outputs.page_url }}" }
     steps:

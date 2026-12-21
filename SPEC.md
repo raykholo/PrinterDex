@@ -1,8 +1,8 @@
 # PrinterDex: 3D Printer Archives (spec)
 
 Name (Ray, 2026-12-20): site title **PrinterDex: 3D Printer Archives**, GitHub repo **`PrinterDex`** (local folder
-`~/Documents/GitHub/printerdex`). Session: **printer archives**. The repo stays local until Ray's go; a private
-GitHub repo is allowed, going public needs his separate go.
+`~/Documents/GitHub/printerdex`). Session: **printer archives**. Private GitHub repo `raykholo/PrinterDex` since
+2026-12-21 (Ray's go). Going public, and with it the Pages site, needs his separate go.
 Started 2026-12-20 from Ray's request in the 3d-printers session. Prototype machine page: `prototype/printrbot-simple-pro.html`.
 
 ## 1. What it is
@@ -157,7 +157,8 @@ Jeff has many wooden printer models to contribute.
 ## 10. First milestones
 
 1. **Repo skeleton:** schema, validation, JSON API export, issue forms and bot, CI (data diff on PRs),
-   Pages deploy. **Done locally 2026-12-20.** Ray gives the go for the GitHub repo.
+   Pages deploy. **Done 2026-12-20; pushed to the private GitHub repo 2026-12-21.** Pages builds on every push but
+   deploys only once the repo is public.
 2. **Printrbot brand + Simple Pro page.** All the data is in the 3d-printers repo, `printers/printrbot-simple-pro-2/`.
    Then the Play (Play #3 Extended is a variant: the official extended heated bed).
 3. **LulzBot mirror:** start once Ray picks storage. Then LulzBot machine pages.
@@ -171,4 +172,4 @@ Jeff has many wooden printer models to contribute.
   Creality (10 machines, 41-model family), LulzBot (in progress), RailCore stub.
 - **Silent revisions** (a board changed mid-production without a new model name, e.g. Ender 3 Pro) are recorded
   as `disputed` with every board and its source for now. A first-class `revisions` list may replace that.
-- **Waiting on Ray:** where the LulzBot mirror (~330 GB) is stored; the go to put the repo on GitHub.
+- **Waiting on Ray:** where the LulzBot mirror (~330 GB) is stored; the go to make the repo (and the Pages site) public.

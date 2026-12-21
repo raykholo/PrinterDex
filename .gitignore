@@ -8,3 +8,4 @@ build/
 brands/**/model/preview.png
 brands/**/model/*.step
 brands/**/model/*.3mf
+mirrors/**/*.state.json

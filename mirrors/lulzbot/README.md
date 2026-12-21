@@ -70,9 +70,9 @@ One command does all of it, resumably: `MIRROR_ROOT=<storage> tools/mirror-lulzb
 
 1. **Lists** the server (index pages only, one request every 0.7 s) into its manifest, status `listed`, with
    `tools/list-remote.mjs`. This gives the exact file count and size.
-2. **Fetches** every listed file with `tools/fetch-listed.mjs`: one file at a time, capped at 4 MB/s, a short pause
+2. **Fetches** every listed file with `tools/fetch-listed.mjs`: one file at a time, capped at 10 MB/s, a short pause
    between files, partial files resumed with HTTP Range, files already present skipped, failures retried and then
-   logged to `<dest>/.fetch-errors.tsv`. At 4 MB/s, 330 GB takes about 24 hours.
+   logged to `<dest>/.fetch-errors.tsv`. At 10 MB/s, 330 GB takes about 10 hours.
 3. **Hashes** with `tools/manifest.mjs`, which fills in `sha256` and `retrieved` and sets `ok`. Many folders also
    carry LulzBot's own `SHA1SUM` files; those get checked against the bytes too.
 

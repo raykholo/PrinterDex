@@ -3,7 +3,7 @@
 # file (tools/fetch-listed.mjs), then hash it into the manifest (tools/manifest.mjs). Re-run to resume or refresh.
 #   MIRROR_ROOT=/var/mnt/pny/printerdex tools/mirror-lulzbot.sh
 set -euo pipefail
-root="${MIRROR_ROOT:?set MIRROR_ROOT}"; rate="${RATE:-4}"
+root="${MIRROR_ROOT:?set MIRROR_ROOT}"; rate="${RATE:-10}"
 repo="$(cd "$(dirname "$0")/.." && pwd)"; cd "$repo"
 for host in download.lulzbot.com devel.lulzbot.com; do
   m="mirrors/lulzbot/manifest-$host.tsv"; dest="$root/lulzbot/$host"

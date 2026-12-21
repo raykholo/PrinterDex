@@ -1,0 +1,26 @@
+files:
+  - id: play-0-6-hex
+    name: play-0.6.hex
+    kind: firmware
+    description: "Printrbot's stock Play firmware image (Marlin V1, \"Printrbot Play\")"
+    status: archived
+    sha256: 37c531c6f86317efaa32b449eee85a10df97cc5cb5382bf2fb48224ec2aedfa0
+    size: 303703
+    licence: GPL-3.0
+    licence_note: A Marlin build (Printrbot's fork, github.com/Printrbot/Marlin); the updater repo itself is MIT.
+    origin_url: "https://github.com/Printrbot/firmware-updater/tree/gh-pages"
+    retrieved: 2026-12-20
+    verified: Strings read from the image name Marlin V1 and "Printrbot Play". Unit 3 runs a different build (PB Marlin Rev F v5).
+    storage:
+      - { type: repo, path: files/play-0.6.hex }
+  - id: unit-3-first-contact
+    name: unit-3-first-contact.txt
+    kind: config
+    description: "Read-only first contact with unit 3: M115, M503, M119, M105, M114"
+    status: archived
+    sha256: 1f836f3e2395278f7cbd854fd6b09f443ec93c555f1aa0288827878f949548e4
+    size: 2107
+    licence: CC-BY-SA-4.0
+    retrieved: 2026-12-20
+    storage:
+      - { type: repo, path: files/unit-3-first-contact.txt }

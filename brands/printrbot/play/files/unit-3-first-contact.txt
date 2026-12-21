@@ -1,0 +1,40 @@
+# First contact 2026-12-20, (usb-Printrbot_Printrbot_12345, USB 2974:0503), read-only
+
+>>> M115
+FIRMWARE_NAME:PB Marlin Rev F v5 FIRMWARE_URL:https://github.com/Printrbot/Marlin PROTOCOL_VERSION:1.0 MACHINE_TYPE:Printrbot EXTRUDER_COUNT:3 UUID:00000000-0000-0000-0000-000000000000
+>>> M503
+echo:Steps per unit:
+echo:  M92 X80.00 Y80.00 Z2020.00 E96.00
+echo:Maximum feedrates (mm/s):
+echo:  M203 X125.00 Y125.00 Z5.00 E14.00
+echo:Maximum Acceleration (mm/s2):
+echo:  M201 X2000 Y2000 Z30 E10000
+echo:Acceleration: S=acceleration, T=retract acceleration
+echo:  M204 S3000.00 T3000.00
+echo:Advanced variables: S=Min feedrate (mm/s), T=Min travel feedrate (mm/s), B=minimum segment time (ms), X=maximum XY jerk (mm/s),  Z=maximum Z jerk (mm/s),  E=maximum E jerk (mm/s)
+echo:  M205 S0.00 T0.00 B20000 X20.00 Z0.40 E5.00
+echo:Home offset (mm):
+echo:  M206 X0.00 Y0.00 Z0.00
+echo:PID settings:
+echo:   M301 P22.20 I1.08 D114.00
+echo:Min(mm):
+echo:  M212 X0.00 Y0.00 Z-1.20
+>>> M119
+Reporting endstop status
+x_min: open
+y_max: open
+z_min: open
+>>> M105
+ok T:10.9 /0.0 B:0.0 /0.0 T0:10.9 /0.0 T1:22.1 /0.0 T2:38.1 /0.0 @:0 B@:0
+>>> M114
+X:0.00Y:0.00Z:0.00E:0.00 Count X: 0.00Y:0.00Z:0.00
+
+# Readings to explain (2026-12-20)
+- Firmware: "PB Marlin Rev F v5", Printrbot/Marlin; branch revf-changes is the closest source ("PB Marlin Rev F v5 Legacy":
+  EXTRUDERS 3, TEMP_SENSOR_0 1, TEMP_SENSOR_BED 7, BED_MAXTEMP 150, MOTHERBOARD 84 = Printrboard Rev F).
+- B:0.0 constant: the bed sensor is configured (type 7) but reads open: unplugged, broken, or plugged into another header.
+- T1:22.0 reads like room temperature on an input nothing should use: maybe the bed thermistor is on the wrong header.
+- T0 (hotend) 10.8 C: low if the room is ~20 C. Check before any heat: a thermistor reading 10 C low can overshoot at temperature.
+- M212 Z-1.20: Printrbot's probe offset command.
+- Endstop watch 2026-12-20 (135 s, read-only): x_min, y_max and z_min stayed open the whole time; no switch was pressed
+  before we switched to the Simple Pro. Hotend read 10.8-11.6 C, T1 22.1-22.5 C, bed 0.0. Endstops-by-hand still to do.

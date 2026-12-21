@@ -14,6 +14,9 @@ export const LIMITS = {
 };
 const IMAGE_EXT = /\.(png|jpe?g|webp|gif|avif)$/i;
 const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/;
+// Private infrastructure that must never be published: tailnet hosts and local home paths.
+const PRIVATE = /\b[\w-]+\.ts\.net\b|\/(?:var\/)?home\/[\w.-]+|\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/;
+const TEXT_EXT = /\.(ya?ml|json|txt|cfg|md|csv|tsv|gcode|ini|h)$/i;
 
 export function makeAjv() {
   const ajv = new Ajv2020({ allErrors: true, strict: false });
@@ -104,6 +107,10 @@ export function validate({ brands = loadAll(), checkFiles = true } = {}) {
           if (m) err(p, `line ${i + 1}: looks like an email address (${m[0]}). No personal data in the archive.`);
         });
       }
+      if (TEXT_EXT.test(p) && fs.statSync(p).size < 5 * 1024 * 1024) {
+        const m = fs.readFileSync(p, 'utf8').match(PRIVATE);
+        if (m) err(p, `contains "${m[0]}", which looks like a private host, IP address or local path. Remove it before archiving.`);
+      }
       if (IMAGE_EXT.test(p)) {
         const size = fs.statSync(p).size;
         if (size > LIMITS.imageBytes) err(p, `image is ${(size / 1048576).toFixed(1)} MB; the limit is ${LIMITS.imageBytes / 1048576} MB. Resize it.`);
@@ -142,6 +149,7 @@ function validateMachine(b, m, { check, err, warn, checkFiles, machineIndex }) {
   check('machine', d, m.file);
   if (d.id !== m.id) err(m.file, `id "${d.id}" must match the folder name "${m.id}"`);
   if (d.brand !== b.id) err(m.file, `brand "${d.brand}" must match the brand folder "${b.id}"`);
+  if (b.data && typeof d.name === 'string' && d.name.toLowerCase().startsWith(b.data.name.toLowerCase() + ' ')) err(m.file, `name "${d.name}" repeats the brand; pages show "${b.data.name} ${d.name}". Use "${d.name.slice(b.data.name.length + 1)}".`);
   const sourceIds = (d.sources || []).map((s) => s.id);
   dupes(sourceIds).forEach((x) => err(m.file, `duplicate source id "${x}"`));
   const sources = new Set(sourceIds);

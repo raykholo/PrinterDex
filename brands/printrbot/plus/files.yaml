@@ -1,0 +1,99 @@
+files:
+  - id: plus-1303-dxf
+    name: "Plus_1303_Creative_Commons.dxf"
+    kind: cad
+    description: "Printrbot's laser-cutting drawing for the 6 mm birch plywood parts (DXF), Plus v1, model 1303"
+    status: archived
+    sha256: b539b6cad2f84b2303768b107e083d4dbc073edc13c0207eb56d55150bf58fea
+    size: 1826905
+    licence: CC-BY-SA-3.0
+    licence_note: "Published by Printrbot on YouMagine on 2014-07-31 (https://www.youmagine.com/designs/printrbot-plus-1303). The CC BY-SA 3.0 licence text is in Printrbot's own zip; YouMagine's page showed CC BY-SA 4.0 on 2026-12-22. Listed here under the earlier 3.0. Credit Printrbot."
+    origin_url: https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-plus-1303.zip
+    retrieved: 2026-12-22
+    storage:
+      - { type: repo, path: files/Plus_1303_Creative_Commons.dxf }
+      - { type: origin, url: "https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-plus-1303.zip" }
+  - id: extruder-dxf
+    name: "Extruder.dxf"
+    kind: cad
+    description: "Laser-cutting drawing for the extruder, supplied with this model (DXF)"
+    status: archived
+    sha256: e77ca60d9068d1579d1e223c606747ecd52b90a780da4ea46e1d14d34684407b
+    size: 881033
+    licence: CC-BY-SA-3.0
+    licence_note: "Published by Printrbot on YouMagine on 2014-07-31 (https://www.youmagine.com/designs/printrbot-plus-1303). The CC BY-SA 3.0 licence text is in Printrbot's own zip; YouMagine's page showed CC BY-SA 4.0 on 2026-12-22. Listed here under the earlier 3.0. Credit Printrbot."
+    origin_url: https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-plus-1303.zip
+    retrieved: 2026-12-22
+    storage:
+      - { type: repo, path: files/Extruder.dxf }
+      - { type: origin, url: "https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-plus-1303.zip" }
+  - id: plus-1306-dxf
+    name: "Plus_1306_Creative_Commons.dxf"
+    kind: cad
+    description: "Printrbot's laser-cutting drawing for the 6 mm birch plywood parts (DXF), Plus v2, model 1306"
+    status: archived
+    sha256: 6de803d30c66f609ec595a2e7301d86b34f2e9d185b23881b33ba3a616f183c3
+    size: 1451650
+    licence: CC-BY-SA-3.0
+    licence_note: "Published by Printrbot on YouMagine on 2014-07-31 (https://www.youmagine.com/designs/printrbot-plus-1306). The CC BY-SA 3.0 licence text is in Printrbot's own zip; YouMagine's page showed CC BY-SA 4.0 on 2026-12-22. Listed here under the earlier 3.0. Credit Printrbot."
+    origin_url: https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-plus-1306.zip
+    retrieved: 2026-12-22
+    storage:
+      - { type: repo, path: files/Plus_1306_Creative_Commons.dxf }
+      - { type: origin, url: "https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-plus-1306.zip" }
+  - id: plus-1311-dxf
+    name: "Plus_1311_Creative_Commons.dxf"
+    kind: cad
+    description: "Printrbot's laser-cutting drawing for the 6 mm birch plywood parts (DXF), Plus v2.1, model 1311"
+    status: archived
+    sha256: fc17424e86148c5813e0009b432ea73992bc013f8f187eb54453297ca3cd150b
+    size: 1425187
+    licence: CC-BY-SA-3.0
+    licence_note: "Published by Printrbot on YouMagine on 2014-07-31 (https://www.youmagine.com/designs/printrbot-plus-1311). The CC BY-SA 3.0 licence text is in Printrbot's own zip; YouMagine's page showed CC BY-SA 4.0 on 2026-12-22. Listed here under the earlier 3.0. Credit Printrbot."
+    origin_url: https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-plus-1311.zip
+    retrieved: 2026-12-22
+    storage:
+      - { type: repo, path: files/Plus_1311_Creative_Commons.dxf }
+      - { type: origin, url: "https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-plus-1311.zip" }
+  - id: plus-1404-dxf
+    name: "Plus_v4_Creative_Commons.dxf"
+    kind: cad
+    description: "Printrbot's laser-cutting drawing for the 6 mm birch plywood parts (DXF), model 1404"
+    status: archived
+    sha256: 58810340d7eb46fe9e38259144af1c7dc808d51f436259573c6230ebf96bd3d2
+    size: 1263583
+    licence: CC-BY-SA-3.0
+    licence_note: "Published by Printrbot on YouMagine on 2014-07-31 (https://www.youmagine.com/designs/printrbot-plus-1404). The CC BY-SA 3.0 licence text is in Printrbot's own zip; YouMagine's page showed CC BY-SA 4.0 on 2026-12-22. Listed here under the earlier 3.0. Credit Printrbot."
+    origin_url: https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-plus-1404.zip
+    retrieved: 2026-12-22
+    storage:
+      - { type: repo, path: files/Plus_v4_Creative_Commons.dxf }
+      - { type: origin, url: "https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-plus-1404.zip" }
+  - id: plus-super-z-dxf
+    name: "Plus-Super-Z_Rev_2.dxf"
+    kind: cad
+    description: "Printrbot's laser-cutting drawing for the Super Z height upgrade, Plus v1 (DXF)"
+    status: archived
+    sha256: 6dec0bf66add748367e6d37b14552559c2d753ab05eb850d4080187fe9d33366
+    size: 1351711
+    licence: CC-BY-SA-3.0
+    licence_note: "Published by Printrbot on YouMagine on 2015-07-24 (https://www.youmagine.com/designs/printrbot-plus-v1-super-z). The CC BY-SA 3.0 licence text is in Printrbot's own zip; YouMagine's page showed CC BY-SA 4.0 on 2026-12-22. Listed here under the earlier 3.0. Credit Printrbot."
+    origin_url: https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-plus-v1-super-z.zip
+    retrieved: 2026-12-22
+    storage:
+      - { type: repo, path: files/Plus-Super-Z_Rev_2.dxf }
+      - { type: origin, url: "https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-plus-v1-super-z.zip" }
+  - id: plus-z-x-dxf
+    name: "Z_X_Upgrade.dxf"
+    kind: cad
+    description: "Printrbot's laser-cutting drawing for the Z X upgrade, models 1303, 1306 and 1311 (DXF)"
+    status: archived
+    sha256: cc4235532e6e902b025a839a15db1409df6f902bef32c8e4c7d3f90e53a7606e
+    size: 1035703
+    licence: CC-BY-SA-3.0
+    licence_note: "Published by Printrbot on YouMagine on 2014-07-31 (https://www.youmagine.com/designs/printrbot-plus-z-x-upgrade). The CC BY-SA 3.0 licence text is in Printrbot's own zip; YouMagine's page showed CC BY-SA 4.0 on 2026-12-22. Listed here under the earlier 3.0. Credit Printrbot."
+    origin_url: https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-plus-z-x-upgrade.zip
+    retrieved: 2026-12-22
+    storage:
+      - { type: repo, path: files/Z_X_Upgrade.dxf }
+      - { type: origin, url: "https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-plus-z-x-upgrade.zip" }

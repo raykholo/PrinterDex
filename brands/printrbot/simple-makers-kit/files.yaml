@@ -1,0 +1,15 @@
+files:
+  - id: simple-1405-dxf
+    name: "Simple_1405_Creative_Commons.dxf"
+    kind: cad
+    description: "Printrbot's laser-cutting drawing for the 6 mm birch plywood parts (DXF), model 1405"
+    status: archived
+    sha256: 47d979506e624cedf55f104e79e8a9ec4a2938447b441921891cf02e0673dda5
+    size: 1304395
+    licence: CC-BY-SA-3.0
+    licence_note: "Published by Printrbot on YouMagine on 2014-07-31 (https://www.youmagine.com/designs/printrbot-simple-maker-edition-1405). The CC BY-SA 3.0 licence text is in Printrbot's own zip; YouMagine's page showed CC BY-SA 4.0 on 2026-12-22. Listed here under the earlier 3.0. Credit Printrbot."
+    origin_url: https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-simple-maker-edition-1405.zip
+    retrieved: 2026-12-22
+    storage:
+      - { type: repo, path: files/Simple_1405_Creative_Commons.dxf }
+      - { type: origin, url: "https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-simple-maker-edition-1405.zip" }

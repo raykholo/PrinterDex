@@ -1,0 +1,29 @@
+files:
+  - id: simple-1312-dxf
+    name: "Simple_1312_Creative_Commons.dxf"
+    kind: cad
+    description: "Printrbot's laser-cutting drawing for the 6 mm birch plywood parts (DXF), model 1312"
+    status: archived
+    sha256: afa57d04f9df4ead358cb71791c1e59da6fcefb4c7179cd9bb558c2784834965
+    size: 1106705
+    licence: CC-BY-SA-3.0
+    licence_note: "Published by Printrbot on YouMagine on 2014-07-31 (https://www.youmagine.com/designs/printrbot-simple-maker-edition-1312). The CC BY-SA 3.0 licence text is in Printrbot's own zip; YouMagine's page showed CC BY-SA 4.0 on 2026-12-22. Listed here under the earlier 3.0. Credit Printrbot."
+    origin_url: https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-simple-maker-edition-1312.zip
+    retrieved: 2026-12-22
+    storage:
+      - { type: repo, path: files/Simple_1312_Creative_Commons.dxf }
+      - { type: origin, url: "https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-simple-maker-edition-1312.zip" }
+  - id: simple-1401-dxf
+    name: "Simple_1401_Creative_Commons.dxf"
+    kind: cad
+    description: "Printrbot's laser-cutting drawing for the 6 mm birch plywood parts (DXF), model 1401"
+    status: archived
+    sha256: b42f3730e904128285c3db2baf034a46178279dfbcb274b17926adefbd006ce6
+    size: 1057990
+    licence: CC-BY-SA-3.0
+    licence_note: "Published by Printrbot on YouMagine on 2014-07-31 (https://www.youmagine.com/designs/printrbot-simple-maker-edition-1401). The CC BY-SA 3.0 licence text is in Printrbot's own zip; YouMagine's page showed CC BY-SA 4.0 on 2026-12-22. Listed here under the earlier 3.0. Credit Printrbot."
+    origin_url: https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-simple-maker-edition-1401.zip
+    retrieved: 2026-12-22
+    storage:
+      - { type: repo, path: files/Simple_1401_Creative_Commons.dxf }
+      - { type: origin, url: "https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-simple-maker-edition-1401.zip" }

@@ -1,0 +1,15 @@
+files:
+  - id: go-1212-dxf
+    name: "Go_1212.dxf"
+    kind: cad
+    description: "Printrbot's laser-cutting drawing for the 6 mm birch plywood parts (DXF), Go v1, model 1212"
+    status: archived
+    sha256: 7afd900fe8182e13915b8652e1a93c72ccdfb1cb91f7c97d36f78b2330dc8de0
+    size: 1728064
+    licence: CC-BY-SA-3.0
+    licence_note: "Published by Printrbot on YouMagine on 2014-07-31 (https://www.youmagine.com/designs/printrbot-go-1212). The CC BY-SA 3.0 licence text is in Printrbot's own zip; YouMagine's page showed CC BY-SA 4.0 on 2026-12-22. Listed here under the earlier 3.0. Credit Printrbot."
+    origin_url: https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-go-1212.zip
+    retrieved: 2026-12-22
+    storage:
+      - { type: repo, path: files/Go_1212.dxf }
+      - { type: origin, url: "https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-go-1212.zip" }

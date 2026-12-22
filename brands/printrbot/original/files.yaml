@@ -1,0 +1,15 @@
+files:
+  - id: original-parts
+    name: "printrbot-original.zip"
+    kind: cad
+    description: "Printrbot's own printed parts (STL), their SketchUp sources and the full assembly model, as one zip"
+    status: archived
+    sha256: 325b3c50dc0d773275337ed38fbabce4354c45870f2510c6544a67aeda1a66c6
+    size: 9997371
+    licence: CC-BY-SA-3.0
+    licence_note: "Published by Printrbot on YouMagine on 2016-04-01 (https://www.youmagine.com/designs/printrbot-original). The CC BY-SA 3.0 licence text is in Printrbot's own zip; YouMagine's page showed CC BY-SA 4.0 on 2026-12-22. Listed here under the earlier 3.0. Credit Printrbot."
+    origin_url: https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-original.zip
+    retrieved: 2026-12-22
+    storage:
+      - { type: repo, path: files/printrbot-original.zip }
+      - { type: origin, url: "https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-original.zip" }

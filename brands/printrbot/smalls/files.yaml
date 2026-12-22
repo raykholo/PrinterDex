@@ -1,0 +1,16 @@
+files:
+  - id: smalls-cad
+    name: "Printrbot_Smalls_Printed_Parts_2346852.zip"
+    kind: cad
+    description: "Printrbot's own CAD of the whole Smalls (a 75 MB STEP) with its printed parts (STL), as one zip"
+    status: archived
+    sha256: 71db31404e97102f393681db82852c93736abbc1f722aaf8c82c342fd5196ef4
+    size: 16434342
+    licence: CC-BY-3.0
+    licence_note: "Published by Printrbot's support_pb account on Thingiverse in June 2017 (https://www.thingiverse.com/thing:2346852); the README in the zip names CC BY 3.0. Printrbot also published the STEP on YouMagine under CC BY-SA. Credit Printrbot."
+    origin_url: https://archive.org/details/thingiverse-2346852
+    retrieved: 2026-12-22
+    verified: "SHA-1 matches the Internet Archive's record. The STEP's first 1 MB matches the partial copy of YouMagine's file."
+    storage:
+      - { type: repo, path: files/Printrbot_Smalls_Printed_Parts_2346852.zip }
+      - { type: origin, url: "https://archive.org/details/thingiverse-2346852" }

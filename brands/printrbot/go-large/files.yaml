@@ -1,0 +1,29 @@
+files:
+  - id: go-1408-dxf
+    name: "Go_1408.dxf"
+    kind: cad
+    description: "Printrbot's laser-cutting drawing for the 6 mm birch plywood parts (DXF), Go Large, model 1408"
+    status: archived
+    sha256: 80d69d6db111261cb1c0aa59965eae8d3c0686ddf5c5a504614b0e05e73ffb22
+    size: 2486529
+    licence: CC-BY-SA-3.0
+    licence_note: "Published by Printrbot on YouMagine on 2015-09-05 (https://www.youmagine.com/designs/printrbot-go). The CC BY-SA 3.0 licence text is in Printrbot's own zip; YouMagine's page showed CC BY-SA 4.0 on 2026-12-22. Listed here under the earlier 3.0. Credit Printrbot."
+    origin_url: https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-go.zip
+    retrieved: 2026-12-22
+    storage:
+      - { type: repo, path: files/Go_1408.dxf }
+      - { type: origin, url: "https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-go.zip" }
+  - id: go-1406-dxf
+    name: "Go_1406.dxf"
+    kind: cad
+    description: "Printrbot's laser-cutting drawing for the 6 mm birch plywood parts (DXF), Go Medium, model 1406"
+    status: archived
+    sha256: 254fc686dfda87052d0f731c77feb147caf2ef21f5f8d538e2db31a09749d97b
+    size: 2115292
+    licence: CC-BY-SA-3.0
+    licence_note: "Published by Printrbot on YouMagine on 2015-09-05 (https://www.youmagine.com/designs/printrbot-go). The CC BY-SA 3.0 licence text is in Printrbot's own zip; YouMagine's page showed CC BY-SA 4.0 on 2026-12-22. Listed here under the earlier 3.0. Credit Printrbot."
+    origin_url: https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-go.zip
+    retrieved: 2026-12-22
+    storage:
+      - { type: repo, path: files/Go_1406.dxf }
+      - { type: origin, url: "https://github.com/abdrumm/printrbotdesigns/blob/536a4d75834c1d5c23921a8996a56dd349d62e83/printrbot-go.zip" }

@@ -113,7 +113,7 @@ The UI below is the target; it is rebuilt on the API when the data is in place.
 ## 6. Big files and mirrors
 
 GitHub repos hit limits at about 1 GB soft, 5 GB hard, and 100 MB per file. GitHub Pages does not serve LFS.
-- **Small files** (< 20 MB: configs, docs, small firmware) go in the repo.
+- **Small files** (< 20 MB: configs, docs, small firmware) go in the repo. SolidCraft models may be up to 50 MB.
 - **Large files** go as **GitHub Release assets** (2 GB per file), with a second copy on the **Internet Archive**.
   Each file's `files.yaml` lists every place it lives, plus its sha256. CI verifies the checksums.
 - **Whole-site mirrors (LulzBot, RailCore docs):** the bytes live on our own storage plus Internet Archive items.

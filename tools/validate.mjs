@@ -9,6 +9,7 @@ import addFormats from 'ajv-formats';
 import { ROOT, BRANDS_DIR, loadAll, readYaml, rel } from './lib/data.mjs';
 
 export const LIMITS = {
+  modelBytes: 50 * 1024 * 1024, // .sc models: GitHub warns above 50 MB
   repoFileBytes: 20 * 1024 * 1024, // bigger files go to release assets (SPEC §6)
   imageBytes: 1.5 * 1024 * 1024,
 };
@@ -141,7 +142,10 @@ export function validate({ brands = loadAll(), checkFiles = true } = {}) {
         if (size > LIMITS.imageBytes) err(p, `image is ${(size / 1048576).toFixed(1)} MB; the limit is ${LIMITS.imageBytes / 1048576} MB. Resize it.`);
       }
       const size = fs.statSync(p).size;
-      if (size > LIMITS.repoFileBytes) err(p, `${(size / 1048576).toFixed(0)} MB is over the 20 MB repo limit. Store it as a release asset (SPEC §6).`);
+      const limit = p.endsWith('.sc') ? LIMITS.modelBytes : LIMITS.repoFileBytes;
+      // Renders that tools/render-cad.mjs put next to a model are git-ignored, so the repo limit isn't theirs.
+      const generated = /\/model\/[^/]+\.(step|png)$/.test(p) && fs.existsSync(p.replace(/\.\w+$/, '.sc'));
+      if (size > limit && !generated) err(p, `${(size / 1048576).toFixed(0)} MB is over the ${limit / 1048576} MB repo limit. Store it as a release asset (SPEC §6).`);
     }
   }
   return { errors, warnings };

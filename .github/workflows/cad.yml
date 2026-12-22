@@ -13,11 +13,15 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - uses: ./.github/actions/solidcraft-cli
+      - uses: actions/cache@v4
+        with:
+          path: .cache/cad
+          key: cad-${{ hashFiles('brands/**/model/*.sc') }}
+          restore-keys: cad-
       - run: node tools/render-cad.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: cad-renders
           path: |
-            brands/**/model/preview.png
+            brands/**/model/*.png
             brands/**/model/*.step
-            brands/**/model/*.3mf

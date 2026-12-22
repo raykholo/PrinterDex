@@ -1,8 +1,8 @@
 name: Install solidcraft-cli
 description: Downloads a pinned solidcraft-cli release (cached), checks its sha256 and puts it on PATH.
 inputs:
-  version: { description: SolidCraft release, default: "0.68.0" }
-  sha256: { description: sha256 of solidcraft-cli-<version>-linux-x86_64.tar.gz, default: "84ed8fd2a6be37b5229dd54c8ce30a36759a6752ed6f496594a99c52fe27056c" }
+  version: { description: SolidCraft release, default: "0.69.1" }
+  sha256: { description: sha256 of solidcraft-cli-<version>-linux-x86_64.tar.gz, default: "7a074ace7f8bfff90c2e603c7e943d2888ae869f528a641fb73c448349562912" }
 runs:
   using: composite
   steps:

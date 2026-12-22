@@ -182,7 +182,23 @@ function validateMachine(b, m, { check, err, warn, checkFiles, machineIndex, che
   for (const k of ['predecessor', 'successor']) if (d[k] && !machineIndex.has(`${b.id}/${d[k]}`)) err(m.file, `${k} "${d[k]}" has no machine folder in ${b.id}`);
   if (d.drawing && !fs.existsSync(path.join(m.dir, d.drawing))) err(m.file, `drawing ${d.drawing} does not exist`);
   else if (d.drawing && /\.svg$/.test(d.drawing) && !/<svg[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/.test(fs.readFileSync(path.join(m.dir, d.drawing), 'utf8'))) err(m.file, `drawing ${d.drawing} needs xmlns="http://www.w3.org/2000/svg" on <svg>, or it won't load as an image`);
-  if (d.model?.file && !fs.existsSync(path.join(m.dir, d.model.file))) err(m.file, `model ${d.model.file} does not exist`);
+  // CAD models: every version's file exists, every .sc in model/ is listed, and references resolve.
+  const versions = d.model?.versions || [];
+  dupes(versions.map((v) => v.id)).forEach((x) => err(m.file, `duplicate model version id "${x}"`));
+  dupes(versions.map((v) => v.file)).forEach((x) => err(m.file, `two model versions use ${x}`));
+  const variantIds = new Set((d.variants || []).map((v) => v.id));
+  for (const v of versions) {
+    if (v.file && !fs.existsSync(path.join(m.dir, v.file))) err(m.file, `model ${v.file} does not exist`);
+    for (const x of v.variants || []) if (!variantIds.has(x)) err(m.file, `model version "${v.id}": unknown variant "${x}"`);
+    if (v.based_on) {
+      const src = (m.files?.data.files || []).find((f) => f.id === v.based_on);
+      if (!src) err(m.file, `model version "${v.id}": based_on "${v.based_on}" is not in files.yaml`);
+      else if (/^CC-BY-SA/.test(src.licence) && !/^CC-BY-SA/.test(v.licence || '')) err(m.file, `model version "${v.id}": made from ${src.licence} CAD, so its licence must be CC-BY-SA too, not ${v.licence}`);
+    }
+    if (v.kind === 'factory' && !v.based_on) err(m.file, `model version "${v.id}": a factory model needs based_on, the maker's CAD file in files.yaml`);
+  }
+  const modelDir = path.join(m.dir, 'model');
+  if (fs.existsSync(modelDir)) for (const f of fs.readdirSync(modelDir)) if (f.endsWith('.sc') && !versions.some((v) => v.file === `model/${f}`)) err(m.file, `model/${f} is not listed in model.versions`);
 
   // Files
   const fileIds = new Set();

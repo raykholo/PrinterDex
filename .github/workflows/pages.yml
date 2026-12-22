@@ -24,7 +24,12 @@ jobs:
         if: ${{ !github.event.repository.private }}
         uses: actions/configure-pages@v5
       - uses: ./.github/actions/solidcraft-cli
-      - name: Render SolidCraft models (preview.png, STEP, 3MF)
+      - uses: actions/cache@v4
+        with:
+          path: .cache/cad
+          key: cad-${{ hashFiles('brands/**/model/*.sc') }}
+          restore-keys: cad-
+      - name: Render SolidCraft models (preview, STEP)
         run: node tools/render-cad.mjs
       - name: Export the API
         env:

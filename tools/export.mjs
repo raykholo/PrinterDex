@@ -85,18 +85,20 @@ export function buildApi({ brands = loadAll(), siteUrl = env('PRINTERDEX_SITE_UR
       });
       const photos = photoList(m.photos, m.dir);
       let model = md.model ? { ...md.model } : { status: 'wanted' };
-      if (model.file) {
-        const abs = path.join(m.dir, model.file);
-        model.download = addAsset(abs);
-        const url = absolute(model.download);
-        model.open_url = url ? `${SOLIDCRAFT_APP}?open=${encodeURIComponent(url)}` : null;
-        model.embed_url = url ? `${SOLIDCRAFT_APP}?embed&open=${encodeURIComponent(url)}` : null;
-        const preview = path.join(m.dir, 'model', 'preview.png');
-        if (fs.existsSync(preview)) model.preview = addAsset(preview);
-        for (const ext of ['step', '3mf']) {
-          const exp = abs.replace(/\.sc$/, `.${ext}`);
-          if (fs.existsSync(exp)) (model.exports ||= {})[ext] = addAsset(exp);
-        }
+      if (model.versions) {
+        model.versions = model.versions.map(({ file, ...v }) => {
+          const abs = path.join(m.dir, file);
+          const download = addAsset(abs);
+          const url = absolute(download);
+          const out = { ...v, download, open_url: url ? `${SOLIDCRAFT_APP}?open=${encodeURIComponent(url)}` : null, embed_url: url ? `${SOLIDCRAFT_APP}?embed&open=${encodeURIComponent(url)}` : null };
+          // Rendered next to the .sc by tools/render-cad.mjs.
+          const made = (ext) => abs.replace(/\.sc$/, `.${ext}`);
+          if (fs.existsSync(made('png'))) out.preview = addAsset(made('png'));
+          if (fs.existsSync(made('step'))) out.exports = { step: addAsset(made('step')) };
+          return out;
+        });
+        // The first version is the main one; its links are also on the model itself.
+        for (const k of ['download', 'open_url', 'embed_url', 'preview', 'exports']) if (model.versions[0][k] !== undefined) model[k] = model.versions[0][k];
       }
       const drawing = md.drawing ? addAsset(path.join(m.dir, md.drawing)) : null;
       const archived = files.filter((f) => f.status === 'archived').length;
@@ -125,7 +127,7 @@ export function buildApi({ brands = loadAll(), siteUrl = env('PRINTERDEX_SITE_UR
         model_status: model.status,
         drawing,
         picture: picture(photos.find((p) => p.stock && p.background === 'plain')),
-        thumbnail: model.preview || photos.find((p) => p.stock && p.background === 'plain')?.src || drawing,
+        thumbnail: photos.find((p) => p.stock && p.background === 'plain')?.src || model.preview || drawing,
         health,
         url: `machines/${key}.json`,
         added: history ? (gitFolderHistory(m.dir).at(-1)?.date ?? null) : null,

@@ -27,3 +27,5 @@ figcaption{font-size:13px;color:var(--mut);margin-top:4px}
 .credits{margin-top:2em;font-size:13px;color:var(--mut)}
 .pic.drawn{background:var(--bg)}.pic.drawn img{padding:10px}
 .card.wanted{padding:10px 12px;justify-content:center;min-height:0;align-self:start}
+
+.models .card img{width:100%;aspect-ratio:16/11;object-fit:contain;background:#fff;border-radius:8px}

@@ -104,7 +104,8 @@ specs:
     sources:
       - compare-2016
 model:
-  status: wanted
+  status: in-progress
+  note: Being built in SolidCraft from Printrbot's own CAD (see Files).
 sources:
   - id: make-metal-plus
     title: 'Make: Check out the new all-metal Printrbot Plus'

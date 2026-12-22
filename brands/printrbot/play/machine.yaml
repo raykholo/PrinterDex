@@ -18,6 +18,24 @@ price:
   sources:
     - threedprint-pro-play
     - play-page
+variants:
+  - id: heated-bed
+    name: Heated bed
+    differences: Printrbot's heated bed upgrade, US$49 (September 2015).
+    sources:
+      - threedprint-upgrades
+  - id: extended-bed
+    name: Extended bed
+    differences: Printrbot's longer Y axis, about US$75 (September 2015). Doubles Y for a 4 × 8 × 5 in build volume; heated bed optional.
+    sources:
+      - threedprint-upgrades
+  - id: play-hb
+    name: Extended heated bed
+    differences: Both upgrades together, Printrbot's own extended heated bed. Printrbot's Adaptrboard repo carries a separate Play HB
+      machine configuration for it (thermistor type 7, bed max 120 °C), next to the plain Play.
+    sources:
+      - adaptrboard
+      - threedprint-upgrades
 kinematics: cartesian-bed-y
 kinematics_note: Assumed, not sourced. A source that states it is wanted.
 frame: powder-coated steel and aluminium
@@ -123,8 +141,14 @@ electronics:
       - play-stock-settings
     note: Position measured; offset from M503.
 model:
-  status: wanted
+  status: in-progress
+  note: Being built in SolidCraft from Printrbot's own CAD (see Files).
 sources:
+  - id: threedprint-upgrades
+    title: '3DPrint.com: Printrbot upgrades and features'
+    url: https://3dprint.com/96235/printrbot-upgrades-features/
+    kind: review
+    date: '2015-09-17'
   - id: threedprint-pro-play
     title: '3DPrint.com: Printrbot Pro and Printrbot Play'
     url: https://3dprint.com/65607/printrbot-pro-printrbot-play/
@@ -153,13 +177,6 @@ sources:
     title: "Printrbot/Adaptrboard (806dd92): Play and Play HB configurations"
     url: https://github.com/Printrbot/Adaptrboard/tree/806dd92a8b54106d18c2d31e5b2661109a40df76
     kind: manufacturer
-variants:
-  - id: play-hb
-    name: Play with the extended heated bed
-    differences: Printrbot's own extended heated bed for the Play. Printrbot's Adaptrboard repo carries a separate Play HB
-      machine configuration for it (thermistor type 7, bed max 120 °C), next to the plain Play.
-    sources:
-      - adaptrboard
 firmware:
   mainboard:
     name: Marlin (Printrbot fork)

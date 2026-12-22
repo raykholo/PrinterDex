@@ -94,3 +94,19 @@ test('the UI reads only the API, never the YAML data', () => {
     assert.ok(!/\.ya?ml\b|\.\.\/brands|schema\/fields/.test(text), `ui/${f} refers to the YAML data; it must use api/v1/ only`);
   }
 });
+
+test('model versions: missing files, unknown variants and dropped share-alike are errors', () => {
+  const brands = printrbot();
+  const play = brands[0].machines.find((m) => m.id === 'play');
+  const v = { id: 'factory', kind: 'factory', name: 'Factory CAD', file: 'model/nope.sc', summary: 'x', based_on: 'play-step', licence: 'CC-BY-4.0', variants: ['nope'] };
+  play.data.model = { status: 'done', versions: [v, { ...v, file: 'model/nope-2.sc' }] };
+  const { errors } = validate({ brands, checkFiles: false });
+  for (const re of [/model\/nope\.sc does not exist/, /unknown variant "nope"/, /must be CC-BY-SA too/, /duplicate model version id/]) assert.ok(errors.some((e) => re.test(e.msg)), `${re} in ${JSON.stringify(errors)}`);
+});
+
+test('a done model needs at least one version', () => {
+  const brands = printrbot();
+  brands[0].machines.find((m) => m.id === 'play').data.model = { status: 'done' };
+  const { errors } = validate({ brands, checkFiles: false });
+  assert.ok(errors.some((e) => /versions/.test(e.msg)), JSON.stringify(errors));
+});

@@ -339,9 +339,78 @@
             "done"
           ]
         },
-        "file": {
-          "type": "string",
-          "pattern": "^model/.+\\.sc$"
+        "versions": {
+          "description": "The SolidCraft files, best first: the first one gives the page its picture and its main Open button. Usually a complete model, then the untouched factory import.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "name",
+              "file",
+              "summary",
+              "licence"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "common.schema.json#/$defs/slug"
+              },
+              "kind": {
+                "description": "factory: the maker's CAD imported, untouched. constrained: the same parts in the same places, joined so the axes move. complete: also has what the maker's CAD leaves out (fasteners, belts, wiring) and official variants. modelled: drawn from measurements, with no maker CAD.",
+                "enum": [
+                  "factory",
+                  "constrained",
+                  "complete",
+                  "modelled"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "file": {
+                "type": "string",
+                "pattern": "^model/[a-z0-9]+(-[a-z0-9]+)*\\.sc$"
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1
+              },
+              "based_on": {
+                "description": "Id in files.yaml of the CAD file this was made from.",
+                "$ref": "common.schema.json#/$defs/slug"
+              },
+              "variants": {
+                "description": "Ids of this machine's variants that the file holds as configurations.",
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "$ref": "common.schema.json#/$defs/slug"
+                }
+              },
+              "assumed": {
+                "description": "Sizes or parts that are assumed rather than sourced or measured.",
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "licence": {
+                "description": "SPDX id. A model made from share-alike CAD carries that CAD's licence.",
+                "type": "string",
+                "minLength": 2
+              },
+              "credit": {
+                "$ref": "common.schema.json#/$defs/credit"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
         },
         "note": {
           "type": "string"
@@ -378,7 +447,7 @@
       },
       "then": {
         "required": [
-          "file"
+          "versions"
         ]
       }
     },

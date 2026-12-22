@@ -1,0 +1,14 @@
+files:
+  - id: simple-metal-step
+    name: PB_Simple_v1.03.stp
+    kind: cad
+    description: "Printrbot's own CAD of the whole Simple Metal (STEP)"
+    status: archived
+    sha256: a73865d3a76d84f7b7c46245ace5c1bf388ad9c70a3217731dff7530daf8e9e0
+    size: 8084952
+    licence: CC-BY-SA-3.0
+    licence_note: Published by Printrbot on YouMagine, which no longer shows the licence; the archived page (https://web.archive.org/web/20190824195041/https://www.youmagine.com/designs/printrbot-simple-model) does. Credit Printrbot.
+    origin_url: https://www.youmagine.com/designs/printrbot-simple-model
+    retrieved: 2026-12-10
+    storage:
+      - { type: repo, path: files/PB_Simple_v1.03.stp }

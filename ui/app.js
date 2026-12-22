@@ -86,14 +86,22 @@ async function brand(id) {
 }
 const sourceList = (sources) => (sources.length ? `<h2>Sources</h2><ol>${sources.map((s) => `<li id="src-${esc(s.id)}">${s.url ? `<a href="${esc(s.url)}">${esc(s.title)}</a>` : esc(s.title)}${s.archived_url ? ` (<a href="${esc(s.archived_url)}">archived</a>)` : ''} <span class="note">${esc(s.kind)}${s.date ? ', ' + esc(s.date) : ''}${s.note ? '. ' + esc(s.note) : ''}</span></li>`).join('')}</ol>` : '');
 
+const MODEL_KIND = { factory: 'Factory CAD, untouched', constrained: 'Factory CAD with moving joints', complete: 'Complete stock model', modelled: 'Modelled from measurements' };
+// The SolidCraft models: one row per version, best first.
+function modelSection(m) {
+  const v = m.model.versions || [];
+  if (!v.length) return `<p class="note">3D model: ${esc(m.model.status)}. ${esc(m.model.note || '')}</p>`;
+  const names = (ids) => ids.map((id) => m.variants.find((x) => x.id === id)?.name || id).join(', ');
+  return `<h2>3D models</h2>${m.model.note ? `<p class="note">${esc(m.model.note)}</p>` : ''}<div class="grid models">${v.map((x) => `<div class="card">${x.preview ? `<img src="${new URL(x.preview, API)}" alt="${esc(m.full_name)}, ${esc(x.name)}" loading="lazy">` : ''}<span>${esc(MODEL_KIND[x.kind] || x.kind)}</span><b>${esc(x.name)}</b><p>${esc(x.summary)}</p>${x.variants?.length ? `<p class="note">Configurations: ${esc(names(x.variants))}</p>` : ''}${x.assumed?.length ? `<p class="note">Assumed, not measured: ${esc(x.assumed.join('; '))}</p>` : ''}<p>${x.open_url ? `<a class="btn" href="${esc(x.open_url)}">Open in SolidCraft</a> ` : ''}<a href="${new URL(x.download, API)}">.sc</a>${Object.entries(x.exports || {}).map(([k, u]) => ` · <a href="${new URL(u, API)}">.${esc(k)}</a>`).join('')}</p><p class="note">${esc(x.licence)}${x.credit ? `, ${esc(x.credit)}` : ''}</p></div>`).join('')}</div>`;
+}
+
 async function machine(key) {
   const [m, idx] = await Promise.all([get(`machines/${key}.json`), get('index.json')]);
   document.documentElement.style.setProperty('--accent', m.brand_info.accent);
   const F = idx.fields;
   const flags = m.flags;
   let drawing = '';
-  if (m.model.preview) drawing = `<img src="${new URL(m.model.preview, API)}" alt="${esc(m.full_name)} model" style="max-width:560px;width:100%">`;
-  else if (m.drawing) drawing = await fetch(new URL(m.drawing, API)).then((r) => r.text()).catch(() => '');
+  if (m.drawing && !m.model.versions) drawing = await fetch(new URL(m.drawing, API)).then((r) => r.text()).catch(() => '');
   const identity = { released: m.released, discontinued: m.discontinued, price: m.price };
   app.innerHTML = `<p class="note"><a href="#/">Brands</a> / <a href="#/brand/${m.brand}">${esc(m.brand_name)}</a> / ${esc(m.name)}</p>
   <h1>${esc(m.full_name)}</h1>
@@ -101,7 +109,7 @@ async function machine(key) {
   <p>${esc(m.summary)}</p>
   ${m.photos.filter((p) => p.stock).length ? `<div class="photos">${m.photos.filter((p) => p.stock).map((p) => `<figure>${pic({ ...p, alt: p.alt || p.caption })}<figcaption>${esc(p.caption)}${p.licence ? `. Photo: ${esc(p.credit || 'unknown')}, ${p.licence_url ? `<a href="${esc(p.licence_url)}">${esc(p.licence)}</a>` : esc(p.licence)}${p.origin_url ? `, <a href="${esc(p.origin_url)}">source</a>` : ''}` : ''}</figcaption></figure>`).join('')}</div>` : ''}
   <div class="drawing">${drawing}</div>
-  ${m.model.open_url ? `<p><a class="btn" href="${esc(m.model.open_url)}">Open in SolidCraft</a></p>` : `<p class="note">3D model: ${esc(m.model.status)}. ${esc(m.model.note || '')}</p>`}
+  ${modelSection(m)}
   <h2>Stock specs</h2>${table(factRows(identity, F.identity, m.sources, F.confidence) + factRows(m.specs, F.specs, m.sources, F.confidence))}
   <p class="note">Kinematics: ${esc(F.kinematics[m.kinematics])}${m.frame ? ` · frame: ${esc(m.frame)}` : ''}</p>
   <h2>Electronics</h2>${table(factRows(m.electronics, F.electronics, m.sources, F.confidence))}

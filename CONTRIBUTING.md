@@ -22,7 +22,7 @@ brands/<brand>/<machine>/files/             small files (< 20 MB) stored in the 
 brands/<brand>/<machine>/mods/<id>.yaml     changes to the machine, kept apart from stock
 brands/<brand>/<machine>/photos/photos.yaml + images (≤ 1.5 MB each, licence per photo; the first stock photo is the card picture)
 brands/<brand>/photos/photos.yaml           optional brand picture (otherwise the brand card uses a machine's)
-brands/<brand>/<machine>/model/<id>.sc      SolidCraft model of the stock machine
+brands/<brand>/<machine>/model/<name>.sc    SolidCraft models of the stock machine, listed in machine.yaml
 ```
 
 Start a machine with `npm run new-machine -- <brand> <id> "<Model name>"`. The worked example is
@@ -72,3 +72,24 @@ node tools/add-photo.mjs brands/<brand>/<machine> <url or file> [--plain] --capt
 
 Both resize the photo, record its licence, author and source, and add it to `photos.yaml`. `add-photo` also strips
 metadata (EXIF and GPS) and needs ImageMagick. Every page that shows a photo lists its credit.
+
+## SolidCraft models
+
+Each `.sc` goes in the machine's `model/` folder and is listed in `machine.yaml`, best one first (it gives the page
+its picture). CI makes the preview and a STEP export. Stock machine only: nothing from one person's own printer.
+
+```yaml
+model:
+  status: done                 # in-progress while a better version is still being made
+  versions:
+    - id: complete
+      kind: complete           # factory | constrained | complete | modelled (docs/API.md says what each means)
+      name: Complete stock model
+      file: model/play-complete.sc
+      summary: The factory CAD with moving axes, every screw, belts and the two official bed upgrades.
+      based_on: play-step      # the maker's CAD, an id in files.yaml
+      variants: [heated-bed, play-hb]   # ids in this machine.yaml's variants
+      assumed: [Belt length]   # anything not sourced or measured
+      licence: CC-BY-SA-3.0    # share-alike CAD gives share-alike models; the validator checks
+      credit: Printrbot (original CAD)
+```

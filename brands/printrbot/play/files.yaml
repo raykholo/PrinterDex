@@ -24,3 +24,16 @@ files:
     retrieved: 2026-12-20
     storage:
       - { type: repo, path: files/play-stock-settings.txt }
+  - id: play-step
+    name: PB_Play_v1.00.stp
+    kind: cad
+    description: "Printrbot's own CAD of the whole Play (STEP)"
+    status: archived
+    sha256: a367a25e1c5d884d35ab9c71146f4485a8051dba5ebfa5bc6688d142bb0ae2aa
+    size: 6563286
+    licence: CC-BY-SA-3.0
+    licence_note: Published by Printrbot on YouMagine, which no longer shows the licence; the archived page (https://web.archive.org/web/20170720110921/https://www.youmagine.com/designs/printrbot-play-model) does. Credit Printrbot.
+    origin_url: https://www.youmagine.com/designs/printrbot-play-model
+    retrieved: 2026-12-10
+    storage:
+      - { type: repo, path: files/PB_Play_v1.00.stp }

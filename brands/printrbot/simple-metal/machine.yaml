@@ -123,7 +123,8 @@ electronics:
     sources:
       - simple-metal-page
 model:
-  status: wanted
+  status: in-progress
+  note: Being built in SolidCraft from Printrbot's own CAD (see Files).
 sources:
   - id: make-first-look
     title: 'Make: First Look, Printrbot unveils its all-metal 3D printer'

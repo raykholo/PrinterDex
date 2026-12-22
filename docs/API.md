@@ -39,7 +39,7 @@ when the export knows the site and repo URLs (it does on Pages).
 Brand and machine summaries carry `picture`: `{src, alt, caption, licence, licence_url, credit, origin_url}` or
 null. A machine's picture is its first stock photo with `background: plain` (a catalog-style shot or a cut-out; photos have `background` plain|scene and, when edited, `edit`). A brand's is its own photo, else its `cover` machine's, else the
 first machine in family order that has one. Family and series entries carry the model's `picture` and `thumbnail`
-(the page's model render, photo or drawing). Anything that shows a picture must show its credit and licence.
+(the page's catalog photo, else its model render, else its drawing). Anything that shows a picture must show its credit and licence.
 
 ## Series
 
@@ -67,8 +67,15 @@ Every fact has the same shape everywhere:
 ## SolidCraft models
 
 `model.status` is `wanted`, `in-progress` or `done`. When done: `model.download` (the `.sc`), `model.preview`
-(PNG rendered in CI), `model.exports.step` / `.3mf`, `model.open_url` (opens the SolidCraft app with full history)
+(PNG rendered in CI), `model.exports.step`, `model.open_url` (opens the SolidCraft app with full history)
 and `model.embed_url` (viewer for an iframe: lazy-load it, it boots a wasm app).
+
+A machine can have several models. `model.versions[]` lists them, best first, each with `id`, `kind`, `name`,
+`summary`, `licence`, its own `download`, `open_url`, `embed_url`, `preview` and `exports`, and optionally `credit`,
+`based_on` (an id in `files`), `variants` (ids in `variants` that the file holds as configurations) and `assumed`
+(what was not sourced or measured). `kind` is `factory` (the maker's CAD, untouched), `constrained` (the same, with
+joints so the axes move), `complete` (also fasteners, belts, wiring and official variants) or `modelled` (drawn from
+measurements). The links directly on `model` are those of the first version.
 
 ## Versioning rules
 

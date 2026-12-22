@@ -105,7 +105,16 @@ specs:
       - compare-2016
 model:
   status: in-progress
-  note: Being built in SolidCraft from Printrbot's own CAD (see Files).
+  note: The factory import is ready. A version with moving axes is next.
+  versions:
+    - id: factory
+      kind: factory
+      name: Factory CAD
+      file: model/metal-plus-factory.sc
+      summary: Printrbot's own CAD of the Metal Plus with the dual-extruder carriage, imported as published and stood upright. Every part came in as a solid.
+      based_on: metal-plus-step
+      licence: CC-BY-SA-3.0
+      credit: Printrbot (original CAD)
 sources:
   - id: make-metal-plus
     title: 'Make: Check out the new all-metal Printrbot Plus'

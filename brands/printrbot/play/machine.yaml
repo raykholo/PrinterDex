@@ -156,6 +156,7 @@ model:
         - The direction the Z screw turns is a choice, because the file shows no thread.
         - The belt clamp is taken as fixed to the bed. The file shows no fastener there.
         - The X carriage plate and the two fans are open surfaces in the file, so they are left out of the travel limits.
+      note: The yellow mark on the first History step is SolidCraft's note about seams it adds to round faces on import. No body moved or changed size.
       licence: CC-BY-SA-3.0
       credit: Printrbot (original CAD)
     - id: factory

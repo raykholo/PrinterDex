@@ -10,6 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { loadAll } from './lib/data.mjs';
 
 const cli = process.env.SOLIDCRAFT_CLI || 'solidcraft-cli';
+process.env.SOLIDCRAFT_NO_TELEMETRY = '1'; // inherited by every CLI call below
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
 try {
   execFileSync(cli, ['--help'], { stdio: 'ignore' });

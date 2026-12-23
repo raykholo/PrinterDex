@@ -78,8 +78,11 @@ One command does all of it, resumably: `MIRROR_ROOT=<storage> tools/mirror-lulzb
 
 Then:
 
-4. **Re-run** monthly; the manifest diff shows what changed upstream.
-5. **Internet Archive:** one item per top-level folder, URLs recorded here. Bytes live on our storage and IA; only
+4. **Stores duplicates once** with `tools/dedupe-mirror.mjs`: files with the same bytes, on either server, become hard
+   links to one copy, after a byte-by-byte comparison. Every path stays. About 51 of the first server's 85 GB are
+   duplicates. The manifest keeps each file's own server date. Copy the mirror with `rsync -H` or it grows back.
+5. **Re-run** monthly; the manifest diff shows what changed upstream.
+6. **Internet Archive:** one item per top-level folder, URLs recorded here. Bytes live on our storage and IA; only
    the manifests live in this repo.
 
 The old rsync endpoint (`rsync.alephobjects.com`) did not answer on 2026-12-20 or 2026-12-21, so this uses HTTP.

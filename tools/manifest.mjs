@@ -45,7 +45,9 @@ for (const abs of walk(dir)) {
   const st = fs.statSync(abs);
   const mtime = String(Math.floor(st.mtimeMs / 1000));
   const prev = old.get(p);
-  if (prev && prev.size === st.size && prev.mtime === mtime && prev.sha256) {
+  // A hard-linked file (tools/dedupe-mirror.mjs) shares its mtime with its twins: its line keeps its own. A
+  // downloaded replacement is a new file with one name, so it is hashed again.
+  if (prev && prev.size === st.size && (prev.mtime === mtime || st.nlink > 1) && prev.sha256) {
     rows.set(p, { ...prev, status: prev.status === 'removed' ? 'removed' : 'ok' });
     continue;
   }

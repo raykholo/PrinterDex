@@ -14,4 +14,8 @@ for host in download.lulzbot.com devel.lulzbot.com; do
   echo "== $(date -Is) hashing $host"
   node tools/manifest.mjs "$dest" "$m"
 done
+echo "== $(date -Is) storing duplicate files once"
+node tools/dedupe-mirror.mjs \
+  mirrors/lulzbot/manifest-download.lulzbot.com.tsv "$root/lulzbot/download.lulzbot.com" \
+  mirrors/lulzbot/manifest-devel.lulzbot.com.tsv "$root/lulzbot/devel.lulzbot.com"
 echo "== $(date -Is) all done"

@@ -108,7 +108,7 @@ The UI below is the target; it is rebuilt on the API when the data is in place.
   inline viewer. The "Open in SolidCraft" button links to the SolidCraft viewer with the model URL. Answered by
   solidcraft (2026-12-20): open link `https://docs.solidcraft.io/app/?open=<encoded https URL>`, embed
   `…/app/?embed&open=<url>` (lazy-load it). Headless: `solidcraft-cli snapshot --in m.sc --out preview.png` and
-  `solidcraft-cli run --in m.sc --out m.step` (no GLB; a 3MF of a whole printer is about 90 MB, so none). CI pins solidcraft-cli 0.69.1 by sha256.
+  `solidcraft-cli run --in m.sc --out m.step` (no GLB; a 3MF of a whole printer is about 90 MB, so none). CI pins solidcraft-cli 0.70.0 by sha256.
 
 ## 6. Big files and mirrors
 

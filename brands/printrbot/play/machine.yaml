@@ -148,12 +148,13 @@ model:
       kind: constrained
       name: Working axes
       file: model/play-constrained.sc
-      summary: The factory CAD with joints added, so X, Y and Z move and turning a motor shaft moves its axis. X travels 100 mm, Y 103 mm and Z 136 mm. All 292 bodies start where Printrbot's file has them, and no parts were added.
+      summary: The factory CAD with joints added, so X, Y and Z move and turning a motor shaft moves its axis. X travels 100 mm, Y 103 mm and Z 136 mm. All 292 bodies start where Printrbot's file has them, and no parts were added. The Z screw carries a drawn 1/4"-16 Acme thread, which SolidCraft shows with fewer turns than the real one.
       based_on: play-step
       assumed:
         - The joints are ours, worked out from the shapes in Printrbot's STEP. Its file has none.
-        - The Z screw's lead comes from the published steps per mm, because the file shows a plain rod.
-        - The direction the Z screw turns is a choice, because the file shows no thread.
+        - The Z screw moves 1.584 mm per turn, worked out from the published steps per mm. The file shows a plain rod.
+        - The 1/4"-16 Acme thread is worked out from the part's name (Acme Screw) and its 6.35 mm size. Its true lead would be 1.5875 mm.
+        - The Z thread is taken as right-hand, because the file shows no thread.
         - The belt clamp is taken as fixed to the bed. The file shows no fastener there.
         - The X carriage plate and the two fans are open surfaces in the file, so they are left out of the travel limits.
       note: The yellow mark on the first History step is SolidCraft's note about seams it adds to round faces on import. No body moved or changed size.

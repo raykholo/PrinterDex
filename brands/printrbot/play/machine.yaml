@@ -142,8 +142,22 @@ electronics:
     note: Position measured; offset from M503.
 model:
   status: in-progress
-  note: The factory import is ready. A version with moving axes is next.
+  note: The factory import and a version with working axes are ready. A complete version, with the missing fasteners and belts, is next.
   versions:
+    - id: constrained
+      kind: constrained
+      name: Working axes
+      file: model/play-constrained.sc
+      summary: The factory CAD with joints added, so X, Y and Z move and turning a motor shaft moves its axis. X travels 100 mm, Y 103 mm and Z 136 mm. All 292 bodies start where Printrbot's file has them, and no parts were added.
+      based_on: play-step
+      assumed:
+        - The joints are ours, worked out from the shapes in Printrbot's STEP. Its file has none.
+        - The Z screw's lead comes from the published steps per mm, because the file shows a plain rod.
+        - The direction the Z screw turns is a choice, because the file shows no thread.
+        - The belt clamp is taken as fixed to the bed. The file shows no fastener there.
+        - The X carriage plate and the two fans are open surfaces in the file, so they are left out of the travel limits.
+      licence: CC-BY-SA-3.0
+      credit: Printrbot (original CAD)
     - id: factory
       kind: factory
       name: Factory CAD

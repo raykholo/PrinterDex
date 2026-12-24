@@ -8,3 +8,4 @@ build/
 brands/**/model/*.png
 brands/**/model/*.step
 mirrors/**/*.state.json
+mirrors/**/manifest-*.tsv

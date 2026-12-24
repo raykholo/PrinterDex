@@ -133,8 +133,7 @@ GitHub repos hit limits at about 1 GB soft, 5 GB hard, and 100 MB per file. GitH
   - The old `rsync.alephobjects.com` didn't answer today.
 - **Plan:** a polite, resumable mirror of both servers with `wget --mirror` (rate-limited), then a manifest with
   checksums, a copy on our storage, and Internet Archive items.
-  - Expect around 330 GB.
-  - Stored on a dedicated 1 TB drive on the archive host (Ray, 2026-12-21); running since then.
+  - Done 2026-12-23: 366,991 files, 222 GB, checksums verified, on our NAS. Internet Archive items still to do.
   - Then a machine page for every LulzBot model: AO-100/101, TAZ 1-6, Workhorse, Pro, Mini 1/2, SideKick, KITTAZ.
 
 ## 8. Jeff's wooden printers
@@ -160,7 +159,7 @@ Jeff has many wooden printer models to contribute.
    Pages deploy. **Done 2026-12-20; on GitHub, public with Pages, 2026-12-21.**
 2. **Printrbot brand + Simple Pro page.** All the data is in the 3d-printers repo, `printers/printrbot-simple-pro-2/`.
    Then the Play (Play #3 Extended is a variant: the official extended heated bed).
-3. **LulzBot mirror:** running (see mirrors/lulzbot/README.md). Then LulzBot machine pages.
+3. **LulzBot mirror:** done 2026-12-23 (see mirrors/lulzbot/README.md). Then LulzBot machine pages.
 4. **RailCore brand page** linking railcore.org, plus a docs backup mirror. Coordinate with the RailCore session.
 5. **Onboard Jeff:** a contributor guide and the first wooden printer through the full issue → PR → merge flow.
 6. MakerBot, Creality, and Ray's other machines from Cobblr (stock data only).

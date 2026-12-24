@@ -4,9 +4,8 @@ LulzBot (Aleph Objects, now FAME 3D) published every design file, firmware build
 two servers. Both were still up on 2026-12-20. PrinterDex plans a resumable,
 checksummed mirror of both. This file is the plan in data terms.
 
-Status: **running** since 2026-12-21. The bytes go to a dedicated 1 TB drive on the archive host
-(`/var/mnt/pny/printerdex/lulzbot/<server>/`), run by `tools/mirror-lulzbot.sh` as the user service
-`printerdex-lulzbot-mirror` (see `mirror:` in `brands/lulzbot/brand.yaml`).
+Status: **complete** on 2026-12-23. Both servers in full: 366,991 files, 222 GB, every file checked against its
+sha256 after the copy to our storage (a NAS). There is one copy; the Internet Archive items (step 6) are still to do.
 
 ## The two servers
 
@@ -86,12 +85,13 @@ Then:
    the manifests live in this repo.
 
 The old rsync endpoint (`rsync.alephobjects.com`) did not answer on 2026-12-20 or 2026-12-21, so this uses HTTP.
-Progress: `journalctl --user -u printerdex-lulzbot-mirror -f` on the archive host.
+The first run took from 2026-12-21 to 2026-12-23. For a refresh, `MIRROR_ROOT` must be the storage that already
+holds the archive: files that aren't there are downloaded again.
 
 ## Manifest format
 
-One tab-separated file per server: `mirrors/lulzbot/manifest-download.lulzbot.com.tsv` and
-`mirrors/lulzbot/manifest-devel.lulzbot.com.tsv`. UTF-8, LF line endings, a header line, one line per file,
+One tab-separated file per server, compressed: `mirrors/lulzbot/manifest-download.lulzbot.com.tsv.xz` and
+`mirrors/lulzbot/manifest-devel.lulzbot.com.tsv.xz` (`xz -dk` unpacks; the plain files are git-ignored). UTF-8, LF line endings, a header line, one line per file,
 sorted by `path`. Written by `tools/list-remote.mjs` and `tools/manifest.mjs`.
 
 | Column | Meaning |

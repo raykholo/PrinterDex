@@ -77,9 +77,9 @@ family:
       series: taz
     }
 mirror:
-  status: running
+  status: complete
   manifest: mirrors/lulzbot/README.md
-  note: About 330 GB across both servers. Downloading since 2026-12-21 onto the archive's own drive.
+  note: Both servers in full, 366,991 files and 222 GB, saved from 2026-12-21 to 2026-12-23. Every file's checksum is listed.
 sources:
   - {
       id: wikipedia-aleph,

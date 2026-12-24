@@ -21,8 +21,8 @@ kinematics: cartesian-bed-y
 kinematics_note: The product pages do not name the motion system; cartesian-bed-y is read from the bed-slinger layout
   and is not stated in a cited source.
 key_facts:
-  - value: 152 × 152 × 158
-    label: build volume, mm
+  - value: 300 °C
+    label: max hotend temperature
   - value: US$1,350
     label: launch price
   - value: 8.55 kg
@@ -33,17 +33,16 @@ flags:
     (devel-copying); per-model release folders are on download.lulzbot.com (download-index).
 specs:
   build_volume:
-    value:
-      x: 152
-      y: 152
-      z: 158
-    display: 152 × 152 × 158 mm (6 × 6 × 6.2 in)
     unit: mm
-    confidence: sourced
-    sources:
-      - mini-press
-      - mini-page
-    note: The manual gives the print surface as X 160, Y 160.
+    confidence: disputed
+    values:
+      - value: { x: 152, y: 152, z: 158 }
+        display: 152 × 152 × 158 mm (6 × 6 × 6.2 in)
+        sources: [ mini-press, mini-page ]
+      - value: { x: 155, y: 155, z: 155 }
+        display: 155 × 155 × 155 mm (6.1 × 6.1 × 6.1 in)
+        sources: [ mini-spec-list ]
+    note: "LulzBot's product page and its own specification list disagree. The 1.0 manual gives the size of the print surface as X 160, Y 160."
   bed:
     value: Heated borosilicate glass with PEI
     confidence: sourced
@@ -59,9 +58,8 @@ specs:
     display: 0.5 mm
     unit: mm
     confidence: sourced
-    sources:
-      - mini-manual
-    note: 'Manual: "The Mini ships with a 0.5mm nozzle."'
+    sources: [ mini-manual, mini-manual-104, mini-bom ]
+    note: "The 1.0 manual says: The Mini ships with a 0.5mm nozzle."
   filament:
     value: 3.0
     display: '3 mm (usable sizes: standard 3 mm)'
@@ -113,6 +111,50 @@ specs:
     confidence: sourced
     sources:
       - mini-page
+  hotend:
+    value: LulzBot Hexagon, all metal
+    confidence: sourced
+    sources: [ mini-bom, mini-page ]
+    note: "The parts list has a 0.5 mm nozzle for 3 mm filament, a 24 V 30 W heater and a Semitec GT2 thermistor (release 1.04)."
+  homing:
+    value: X at its minimum end, Y and Z at their maximum ends
+    confidence: sourced
+    sources: [ mini-fw-config ]
+    note: "From the 2019 firmware settings."
+electronics:
+  mainboard:
+    value: UltiMachine Mini RAMBo 1.3a
+    confidence: sourced
+    sources: [ mini-bom ]
+    note: "From the release 1.04 parts list. Earlier releases were not checked."
+  probe:
+    value: The nozzle touches the four bed corners and makes an electrical contact
+    confidence: sourced
+    sources: [ mini-manual-104 ]
+    note: "It wipes the nozzle first and tries up to three times."
+  motion:
+    value: 100.5 steps/mm on X and Y, 1600 on Z, 833 on the extruder
+    confidence: sourced
+    sources: [ mini-fw-config ]
+    note: "From the 2019 firmware settings (1.1.9.34), not from the 1.1.0.11 build in the release 1.04 folder. Release 1.04 uses Moons' motors on all axes (change list) and a 10 mm Z screw with 2 mm lead (parts list)."
+  motor_current:
+    value: 1.30 A on X and Y, 1.63 A on Z, 1.25 A on the extruder
+    confidence: sourced
+    sources: [ mini-fw-config ]
+    note: "Firmware setting PWM_MOTOR_CURRENT 1300, 1630, 1250, read as milliamps."
+  psu:
+    value: 24 V, 150 W
+    confidence: sourced
+    sources: [ mini-spec-list, mini-bom ]
+    note: "Delta PMC-24V150W1AA in the release 1.04 parts list."
+firmware:
+  mainboard:
+    name: Marlin
+    version: 1.1.0.11
+    rollback_file: firmware-hex
+    confidence: sourced
+    sources: [ mini-firmware ]
+    note: The build in the release 1.04 folder. Earlier releases shipped other builds.
 model:
   status: wanted
 sources:
@@ -144,3 +186,34 @@ sources:
     kind: archive
     date: '2026-12-20'
     note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.
+  - id: mini-spec-list
+    title: 'LulzBot Mini specifications list v1.0 (release 1.04 folder)'
+    url: https://download.lulzbot.com/Mini/1.04/production_docs/Mini_Specifications_list_v1.0.odt
+    kind: manufacturer
+    note: "Read 2026-12-23."
+  - id: mini-bom
+    title: 'Mini bill of materials, North America (release 1.04, Gladiola)'
+    url: https://download.lulzbot.com/Mini/1.04/production_docs/Mini_Gladiola_BOM_OCA_NA.ods
+    kind: manufacturer
+    note: "Read 2026-12-23."
+  - id: mini-changes
+    title: 'Mini 1.04 change list'
+    url: https://download.lulzbot.com/Mini/1.04/production_docs/Mini-1.04_changelist.odt
+    kind: manufacturer
+    note: "Read 2026-12-23."
+  - id: mini-manual-104
+    title: 'LulzBot Mini manual, inside pages (release 1.04)'
+    url: https://download.lulzbot.com/Mini/1.04/documentation/Manual/interior_9780989378468.pdf
+    kind: manufacturer
+    note: "Read 2026-12-23."
+  - id: mini-firmware
+    title: 'Mini firmware image, Marlin 1.1.0.11 (release 1.04)'
+    url: https://download.lulzbot.com/Mini/1.04/software/firmware/Mini-Single-or-Flexystruder-LBHexagon-v1.1.0.11.hex
+    kind: manufacturer
+    note: "Version and machine name read from the text in the image. Read 2026-12-23."
+  - id: mini-fw-config
+    title: 'Mini firmware settings, Marlin 1.1.9.34, stock single extruder (2019)'
+    url: https://download.lulzbot.com/Software/Marlin/1.1.9.34/Marlin_Mini_SingleExtruder_1.1.9.34_5f9c029d1.config
+    kind: source-code
+    date: '2019-02-19'
+    note: "The settings file published with the build, not the source code. Read 2026-12-23."

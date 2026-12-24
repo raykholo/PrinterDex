@@ -1,0 +1,119 @@
+files:
+  - id: manual
+    name: "TAZ_Workhorse_Manual.pdf"
+    kind: manual
+    description: "User manual, from release 1.0.2 (2019)"
+    status: pending
+    sha256: 1bb8b35e2fa99c3866cbe717be2781d5e52a0efb0d2d25dacc2fc5ac22f91af5
+    size: 25574426
+    licence: "CC-BY-SA-4.0"
+    licence_note: "The manual says: CC BY-SA 4.0."
+    origin_url: "https://download.lulzbot.com/TAZ/TAZ_WE/v1.0.2/documentation/Manual/TAZ_Workhorse_Manual.pdf"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/TAZ_WE/v1.0.2/documentation/Manual/TAZ_Workhorse_Manual.pdf" }
+  - id: quick-start
+    name: "TAZ_Workhorse_QuickStartGuide_08-2019.pdf"
+    kind: manual
+    description: "Quick start guide (August 2019)"
+    status: pending
+    sha256: a29c2761a26040b84727021e531508e1d483ad6b6966718c92defa2f64b04282
+    size: 68965372
+    licence: "GPL-3.0-or-later and/or CC-BY-SA-4.0"
+    licence_note: "The COPYING file in this release folder says: GPLv3 or later and/or CC BY SA 4.0, unless otherwise noted."
+    origin_url: "https://download.lulzbot.com/TAZ/TAZ_WE/v1.0.2/documentation/Quick_Start_Guide/TAZ_Workhorse_QuickStartGuide_08-2019.pdf"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/TAZ_WE/v1.0.2/documentation/Quick_Start_Guide/TAZ_Workhorse_QuickStartGuide_08-2019.pdf" }
+  - id: bom
+    name: "KT-PR0051NA_TAZ_Workhorse_OCA_BOM.csv"
+    kind: docs
+    description: "Bill of materials, North American version, release 1.0.2"
+    status: pending
+    sha256: 1124ed53deacfa27543bfcd399ebd870948946e2d032fad4cee77e9145da6805
+    size: 101400
+    licence: "GPL-3.0-or-later and/or CC-BY-SA-4.0"
+    licence_note: "The COPYING file in this release folder says: GPLv3 or later and/or CC BY SA 4.0, unless otherwise noted."
+    origin_url: "https://download.lulzbot.com/TAZ/TAZ_WE/v1.0.2/production_docs/bom/KT-PR0051NA_TAZ_Workhorse_OCA_BOM.csv"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/TAZ_WE/v1.0.2/production_docs/bom/KT-PR0051NA_TAZ_Workhorse_OCA_BOM.csv" }
+  - id: firmware-hex
+    name: "Marlin_TAZWorkhorse_HardenedExtruder_2.0.0.144_aded3b617.hex"
+    kind: firmware
+    description: "Marlin 2.0.0.144 (July 2019) for the 0.5 mm hardened steel tool head in the 2019 parts list and manual"
+    status: pending
+    sha256: 0a442234eb9dd562deb3326634e571903e29df8f04792583a7adfa7f45a7c0e8
+    size: 501896
+    licence: "GPL-3.0"
+    licence_note: "A Marlin build. Marlin is GPL."
+    origin_url: "https://download.lulzbot.com/Software/Marlin/2.0.0.144/Marlin_TAZWorkhorse_HardenedExtruder_2.0.0.144_aded3b617.hex"
+    retrieved: 2026-12-22
+    verified: "Text read from the image: \"FIRMWARE_VERSION:2.0.0.144\", \"TAZ Workhorse Edition\", \"HardenedExtruder\"."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Software/Marlin/2.0.0.144/Marlin_TAZWorkhorse_HardenedExtruder_2.0.0.144_aded3b617.hex" }
+  - id: firmware-hex-se
+    name: "Marlin_TAZWorkhorse_SingleExtruderAeroV2_2.0.0.144_aded3b617.hex"
+    kind: firmware
+    description: "Marlin 2.0.0.144 (July 2019), the SingleExtruderAeroV2 build"
+    status: pending
+    sha256: 54aa69f8a1661dfd475e1389d5d50d5b9c376d9acb854be4e26dfbdeece9f3be
+    size: 501920
+    licence: "GPL-3.0"
+    licence_note: "A Marlin build. Marlin is GPL."
+    origin_url: "https://download.lulzbot.com/Software/Marlin/2.0.0.144/Marlin_TAZWorkhorse_SingleExtruderAeroV2_2.0.0.144_aded3b617.hex"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Software/Marlin/2.0.0.144/Marlin_TAZWorkhorse_SingleExtruderAeroV2_2.0.0.144_aded3b617.hex" }
+  - id: firmware-config
+    name: "Marlin_TAZWorkhorse_HardenedExtruder_2.0.0.144_aded3b617.config"
+    kind: config
+    description: "Settings the 2.0.0.144 firmware was built with"
+    status: pending
+    sha256: 2c6b111bce45389c1d09d53beb46671ee5f5ff47c91e577cd2fd1af2ed2be7c2
+    size: 13665
+    licence: "GPL-3.0"
+    licence_note: "A Marlin build. Marlin is GPL."
+    origin_url: "https://download.lulzbot.com/Software/Marlin/2.0.0.144/Marlin_TAZWorkhorse_HardenedExtruder_2.0.0.144_aded3b617.config"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Software/Marlin/2.0.0.144/Marlin_TAZWorkhorse_HardenedExtruder_2.0.0.144_aded3b617.config" }
+  - id: firmware-source
+    name: "Marlin-src_2.0.0.144_aded3b617.zip"
+    kind: source
+    description: "Source of the 2.0.0.144 firmware (commit aded3b617), for all printers of the time"
+    status: pending
+    sha256: 8f2cf240f1f44b6c4141c02132147d2f2063a87b3807659635c002f862391eeb
+    size: 24914133
+    licence: "GPL-3.0"
+    licence_note: "A Marlin build. Marlin is GPL."
+    origin_url: "https://download.lulzbot.com/Software/Marlin/2.0.0.144/Marlin-src_2.0.0.144_aded3b617.zip"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Software/Marlin/2.0.0.144/Marlin-src_2.0.0.144_aded3b617.zip" }
+  - id: superslicer-profiles
+    name: "LulzBot_Beta_v9.ini"
+    kind: profile
+    description: "LulzBot's SuperSlicer profiles, beta 9. One file for several LulzBot printers; it has entries for the TAZ Workhorse"
+    status: pending
+    sha256: a5298358c6add6dd9adbacf79f6adb87bbf5fab14fc048f989629bc9ee8228c5
+    size: 31113
+    licence: "AGPL-3.0"
+    licence_note: "From the LICENSE file at the top of the print-profiles folder."
+    origin_url: "https://download.lulzbot.com/print-profiles/SuperSlicer/LulzBot_Beta_v9.ini"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/print-profiles/SuperSlicer/LulzBot_Beta_v9.ini" }
+  - id: assembly-fcstd
+    name: "final_assembly.fcstd"
+    kind: cad
+    description: "CAD of the whole TAZ Workhorse (FreeCAD)"
+    status: pending
+    sha256: 5c797b250c57a282af8e15da7f22bcb55b5b9f65104bc64f98d0006ffc072fd0
+    size: 5730138
+    licence: "GPL-3.0-or-later and/or CC-BY-SA-4.0"
+    licence_note: "The COPYING file in this release folder says: GPLv3 or later and/or CC BY SA 4.0, unless otherwise noted."
+    origin_url: "https://download.lulzbot.com/TAZ/TAZ_WE/v1.0.2/production_parts/assemblies/sub_assemblies/final_assembly.fcstd"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/TAZ_WE/v1.0.2/production_parts/assemblies/sub_assemblies/final_assembly.fcstd" }

@@ -90,6 +90,35 @@ specs:
     confidence: sourced
     sources:
       - pros-page
+  footprint:
+    value: 832 × 720 mm
+    display: 83.2 × 72 cm (32.76 × 28 in) operating area
+    unit: mm
+    confidence: sourced
+    sources: [ pros-qsg ]
+  connectivity:
+    value: USB port and USB flash drive (4 GB drive included)
+    confidence: sourced
+    sources: [ pros-qsg, pros-page ]
+  max_speed:
+    confidence: needs-source
+    note: "Not on the 2020 or 2022 product pages or in the quick start guide."
+  weight:
+    confidence: needs-source
+    note: "Not on the 2020 or 2022 product pages or in the quick start guide."
+electronics:
+  mainboard:
+    confidence: needs-source
+    note: "The 2022 product page says only enhanced 32-bit electronics. No Pro S parts list was found on the download server."
+  display:
+    value: 5 in colour touchscreen, resistive
+    confidence: sourced
+    sources: [ pros-page-2022, pros-qsg ]
+  psu:
+    value: 24 V, 500 W
+    confidence: sourced
+    sources: [ pros-page ]
+    note: "The page does not name the maker or part."
 model:
   status: wanted
 sources:
@@ -121,3 +150,9 @@ sources:
     kind: archive
     date: '2026-12-20'
     note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.
+  - id: pros-page-2022
+    title: 'lulzbot.com TAZ Pro S product page (archived 16 May 2022)'
+    url: https://web.archive.org/web/20220516193517/https://lulzbot.com/store/taz-pro-s
+    kind: manufacturer
+    date: '2022-05-16'
+    note: "By then the tool head was the M175 v2. Read 2026-12-23."

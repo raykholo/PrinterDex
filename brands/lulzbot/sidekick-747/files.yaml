@@ -1,0 +1,77 @@
+files:
+  - id: user-guide
+    name: "SK_User_Guide.pdf"
+    kind: manual
+    description: "User guide 1.2 (February 2022), for the 289 and the 747"
+    status: pending
+    sha256: 9ef45d18ff84f91cee609b584bac2a16299b00cb321474e771c2f520ffaf55b6
+    size: 4721260
+    licence: "CC-BY-SA-4.0"
+    licence_note: "The guide says: CC BY-SA 4.0 International, LulzBot 2022."
+    origin_url: "https://download.lulzbot.com/SideKick/Documents/SK_User_Guide.pdf"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/SideKick/Documents/SK_User_Guide.pdf" }
+  - id: quick-start
+    name: "TAZ SideKick Unpacking_Instructions.pdf"
+    kind: manual
+    description: "Unpacking sheet and ten-step set-up guide (July 2021). LulzBot also ships it as the quick start guide"
+    status: pending
+    sha256: b39b49d4d1f4163face60cccbaf87e97560ef3fb37ab2db7836d537002a39437
+    size: 2471019
+    licence: "GPL-3.0 and/or CC-BY-SA-4.0"
+    licence_note: "LulzBot's general statement (https://devel.lulzbot.com/COPYING): GPLv3 and/or CC BY SA 4.0, unless otherwise noted. The file itself was not checked for its own notice."
+    origin_url: "https://download.lulzbot.com/SideKick/Documents/TAZ%20SideKick%20Unpacking_Instructions.pdf"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/SideKick/Documents/TAZ%20SideKick%20Unpacking_Instructions.pdf" }
+  - id: brochure
+    name: "SideKick 747 Brochure v3.pdf"
+    kind: docs
+    description: "Brochure with the specification table"
+    status: pending
+    sha256: 938fe77be4f85ae370ae2f1a7d012880e257b65dba158ffae228ebbe1bb24d79
+    size: 6812425
+    licence: "not stated"
+    licence_note: "The brochure does not state a licence."
+    origin_url: "https://download.lulzbot.com/SideKick/Documents/SideKick%20747%20Brochure%20v3.pdf"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/SideKick/Documents/SideKick%20747%20Brochure%20v3.pdf" }
+  - id: superslicer-profiles
+    name: "LulzBot_Beta_v9.ini"
+    kind: profile
+    description: "LulzBot's SuperSlicer profiles, beta 9. One file for several LulzBot printers; it has entries for the SideKick 747"
+    status: pending
+    sha256: a5298358c6add6dd9adbacf79f6adb87bbf5fab14fc048f989629bc9ee8228c5
+    size: 31113
+    licence: "AGPL-3.0"
+    licence_note: "From the LICENSE file at the top of the print-profiles folder."
+    origin_url: "https://download.lulzbot.com/print-profiles/SuperSlicer/LulzBot_Beta_v9.ini"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/print-profiles/SuperSlicer/LulzBot_Beta_v9.ini" }
+  - id: assembly-sldasm
+    name: "Assem1.SLDASM"
+    kind: cad
+    description: "CAD assembly in the SideKick project (SolidWorks). It needs the part files from the same project. Not opened, so which size it shows is not known"
+    status: pending
+    commit: ae98165b99c3f5d7a26518409a052f852012410b
+    licence: "GPL-3.0 and/or CC-BY-SA-4.0"
+    licence_note: "LulzBot's user guide says its hardware designs and software are under GPLv3 and/or CC BY-SA 4.0. The project holds LICENSE-GPL and LICENSE-CC files; their text was not opened."
+    origin_url: "https://gitlab.com/lulzbot3d/printers/taz-sidekick/-/blob/ae98165b99c3f5d7a26518409a052f852012410b/Assem1.SLDASM"
+    retrieved: 2026-12-23
+    storage:
+      - { type: origin, url: "https://gitlab.com/lulzbot3d/printers/taz-sidekick/-/blob/ae98165b99c3f5d7a26518409a052f852012410b/Assem1.SLDASM" }
+  - id: source-files
+    name: "lulzbot3d/printers/taz-sidekick"
+    kind: hardware
+    description: "LulzBot's project with the SideKick source files, 289 and 747: parts, wiring drawings and a note on where the firmware source is"
+    status: pending
+    commit: ae98165b99c3f5d7a26518409a052f852012410b
+    licence: "GPL-3.0 and/or CC-BY-SA-4.0"
+    licence_note: "LulzBot's user guide says its hardware designs and software are under GPLv3 and/or CC BY-SA 4.0. The project holds LICENSE-GPL and LICENSE-CC files; their text was not opened."
+    origin_url: "https://gitlab.com/lulzbot3d/printers/taz-sidekick/-/tree/ae98165b99c3f5d7a26518409a052f852012410b"
+    retrieved: 2026-12-23
+    storage:
+      - { type: origin, url: "https://gitlab.com/lulzbot3d/printers/taz-sidekick/-/tree/ae98165b99c3f5d7a26518409a052f852012410b" }

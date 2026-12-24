@@ -1,0 +1,39 @@
+files:
+  - id: quick-start
+    name: "TAZ_Pro_S_QuickStartGuide_DC-MN0021.pdf"
+    kind: manual
+    description: "Quick start guide DC-MN0021"
+    status: pending
+    sha256: 9a576ec5984b5d778cb162393b25ef30a027a31fabb53928e777c6df623559cb
+    size: 15744736
+    licence: "CC-BY-SA-4.0"
+    licence_note: "The guide says: CC BY-SA 4.0 International, LulzBot 2020."
+    origin_url: "https://download.lulzbot.com/TAZ/TAZ_Pro_S/TAZ_Pro_S_QuickStartGuide_DC-MN0021.pdf"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/TAZ_Pro_S/TAZ_Pro_S_QuickStartGuide_DC-MN0021.pdf" }
+  - id: superslicer-profiles
+    name: "LulzBot_Beta_v9.ini"
+    kind: profile
+    description: "LulzBot's SuperSlicer profiles, beta 9. One file for several LulzBot printers; it has entries for the TAZ Pro with the M175 tool head"
+    status: pending
+    sha256: a5298358c6add6dd9adbacf79f6adb87bbf5fab14fc048f989629bc9ee8228c5
+    size: 31113
+    licence: "AGPL-3.0"
+    licence_note: "From the LICENSE file at the top of the print-profiles folder."
+    origin_url: "https://download.lulzbot.com/print-profiles/SuperSlicer/LulzBot_Beta_v9.ini"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/print-profiles/SuperSlicer/LulzBot_Beta_v9.ini" }
+  - id: source-files
+    name: "lulzbot3d/printers/quiver"
+    kind: hardware
+    description: "LulzBot's project with the TAZ Pro source files. LulzBot's links sheet for the Pro S points here. No parts list for the Pro S itself was found in it"
+    status: pending
+    commit: b7a9c9922d3cd13898ef93d7b120b4d259d06f7f
+    licence: "GPL-3.0 and/or CC-BY-SA-4.0"
+    licence_note: "LulzBot's user guide says its hardware designs and software are under GPLv3 and/or CC BY-SA 4.0. The project holds LICENSE-GPL and LICENSE-CC files; their text was not opened."
+    origin_url: "https://gitlab.com/lulzbot3d/printers/quiver/-/tree/b7a9c9922d3cd13898ef93d7b120b4d259d06f7f"
+    retrieved: 2026-12-23
+    storage:
+      - { type: origin, url: "https://gitlab.com/lulzbot3d/printers/quiver/-/tree/b7a9c9922d3cd13898ef93d7b120b4d259d06f7f" }

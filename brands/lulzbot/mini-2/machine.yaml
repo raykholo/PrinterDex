@@ -13,12 +13,11 @@ released:
     - mini2-ships
 predecessor: mini
 price:
-  value: 1495
-  display: US$1,495 (store page, Nov 2020)
+  value: 1500
+  display: US$1,500 (store page, Dec 2018); US$1,495 in Nov 2020
   confidence: sourced
-  sources:
-    - mini2-page
-  note: Launch price in 2018 not found.
+  sources: [ mini2-page-2018, mini2-page ]
+  note: The earliest price found, six months after shipping began. No page read gives the price on launch day.
 kinematics: cartesian-bed-y
 kinematics_note: The product pages do not name the motion system; cartesian-bed-y is read from the bed-slinger layout
   and is not stated in a cited source.
@@ -118,18 +117,47 @@ specs:
     confidence: sourced
     sources:
       - mini2-specs
+  homing:
+    value: X at its minimum end, Y and Z at their maximum ends; sensorless homing is on
+    confidence: sourced
+    sources: [ mini2-fw-config ]
 electronics:
   mainboard:
-    value: Einsy RAMBo with Trinamic drivers
+    value: UltiMachine Einsy Retro (Einsy RAMBo)
     confidence: sourced
-    sources:
-      - 3dpi-mini2
+    sources: [ mini2-bom, 3dpi-mini2 ]
+    note: "LulzBot's parts list calls it Einsy Retro Board. 3D Printing Industry calls it EinsyRambo."
+  drivers:
+    value: Trinamic TMC2130
+    confidence: sourced
+    sources: [ mini2-page-2018 ]
+  display:
+    value: Graphic LCD controller with an SD card slot
+    confidence: sourced
+    sources: [ mini2-page-2018, mini2-bom ]
+    note: "UltiMachine LB_GLCD in the parts list."
+  motion:
+    value: 100 steps/mm on X and Y, 200 on Z, 420 on the extruder
+    confidence: sourced
+    sources: [ mini2-fw-config ]
+    note: "Moons' NEMA 17 motors, with a half-height one on the extruder (parts list)."
+  motor_current:
+    value: 920 mA on X and Y, 960 mA on Z and the extruder
+    confidence: sourced
+    sources: [ mini2-fw-config ]
+    note: "Firmware settings."
+  psu:
+    value: Delta PMC-24V150W1AA, 24 V 150 W
+    confidence: sourced
+    sources: [ mini2-bom, mini2-specs ]
 firmware:
   mainboard:
     name: Marlin
+    version: 1.1.9.16
+    rollback_file: firmware-hex
     confidence: sourced
-    sources:
-      - mini2-specs
+    sources: [ mini2-fw-config, mini2-specs ]
+    note: The build in the release 2.0.7 folder. Earlier releases may have shipped other builds.
 model:
   status: wanted
 sources:
@@ -150,7 +178,7 @@ sources:
     date: '2020-11-26'
   - id: mini2-specs
     title: lulzbot.com Mini 2 specifications (archived 26 Nov 2020)
-    url: https://web.archive.org/web/20201126101314/https://www.lulzbot.com/store/printers/lulzbot-mini-2/specifications
+    url: https://web.archive.org/web/20201126133515/https://www.lulzbot.com/store/printers/lulzbot-mini-2/specifications
     kind: manufacturer
     date: '2020-11-26'
   - id: devel-copying
@@ -166,3 +194,19 @@ sources:
     kind: archive
     date: '2026-12-20'
     note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.
+  - id: mini2-page-2018
+    title: 'lulzbot.com Mini 2 product page (archived 30 Dec 2018)'
+    url: https://web.archive.org/web/20181230122418/https://www.lulzbot.com/store/printers/lulzbot-mini-2
+    kind: manufacturer
+    date: '2018-12-30'
+    note: "Read 2026-12-23."
+  - id: mini2-bom
+    title: 'Mini 2 bill of materials, North America (release 2.0.7)'
+    url: https://download.lulzbot.com/Mini/2.0.7/production_docs/BoM_Mini_2_KT-PR0047NA_OCA.ods
+    kind: manufacturer
+    note: "Read 2026-12-23."
+  - id: mini2-fw-config
+    title: 'Mini 2 firmware settings, Marlin 1.1.9.16, standard tool head (release 2.0.7)'
+    url: https://download.lulzbot.com/Mini/2.0.7/software/marlin/Marlin_Mini2_AerostruderV2_1.1.9.16_8e42edfc2.config
+    kind: source-code
+    note: "The settings file published with the build, not the source code. Read 2026-12-23."

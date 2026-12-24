@@ -1,0 +1,119 @@
+files:
+  - id: manual
+    name: "interior_9780989378468.pdf"
+    kind: manual
+    description: "User manual, inside pages, from release 1.04"
+    status: pending
+    sha256: 6397c5c342d65722794ad339810e5f3b3ba276ef54a9a3dbb211c3a27c753bd7
+    size: 5249346
+    licence: "CC-BY-SA-4.0"
+    licence_note: "The manual says: CC BY-SA 4.0."
+    origin_url: "https://download.lulzbot.com/Mini/1.04/documentation/Manual/interior_9780989378468.pdf"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Mini/1.04/documentation/Manual/interior_9780989378468.pdf" }
+  - id: quick-start
+    name: "Mini_1.04_Quick_Start_Guide_FINAL.pdf"
+    kind: manual
+    description: "Quick start guide for release 1.04"
+    status: pending
+    sha256: ed8f8cf4a65b123c66855d14a9af427b0840342220d1af70623a05d748541282
+    size: 24589229
+    licence: "GPL-3.0 and/or CC-BY-SA-4.0"
+    licence_note: "LulzBot's general statement (https://devel.lulzbot.com/COPYING): GPLv3 and/or CC BY SA 4.0, unless otherwise noted. The file itself was not checked for its own notice."
+    origin_url: "https://download.lulzbot.com/Mini/1.04/documentation/Quick_Start_Guide/Mini_1.04_Quick_Start_Guide_FINAL.pdf"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Mini/1.04/documentation/Quick_Start_Guide/Mini_1.04_Quick_Start_Guide_FINAL.pdf" }
+  - id: spec-list
+    name: "Mini_Specifications_list_v1.0.odt"
+    kind: docs
+    description: "LulzBot's own specification list for the Mini"
+    status: pending
+    sha256: bc3751065a630f904f74394ac0be8decb7e17aaffb36840a09e28574399e29a5
+    size: 28206
+    licence: "GPL-3.0 and/or CC-BY-SA-4.0"
+    licence_note: "LulzBot's general statement (https://devel.lulzbot.com/COPYING): GPLv3 and/or CC BY SA 4.0, unless otherwise noted. The file itself was not checked for its own notice."
+    origin_url: "https://download.lulzbot.com/Mini/1.04/production_docs/Mini_Specifications_list_v1.0.odt"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Mini/1.04/production_docs/Mini_Specifications_list_v1.0.odt" }
+  - id: bom
+    name: "Mini_Gladiola_BOM_OCA_NA.ods"
+    kind: docs
+    description: "Bill of materials, North American version, release 1.04"
+    status: pending
+    sha256: 18ee66218431939dd55b37a1790677a57e486980b0a723aa70a422ce2a70f678
+    size: 31982
+    licence: "GPL-3.0 and/or CC-BY-SA-4.0"
+    licence_note: "LulzBot's general statement (https://devel.lulzbot.com/COPYING): GPLv3 and/or CC BY SA 4.0, unless otherwise noted. The file itself was not checked for its own notice."
+    origin_url: "https://download.lulzbot.com/Mini/1.04/production_docs/Mini_Gladiola_BOM_OCA_NA.ods"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Mini/1.04/production_docs/Mini_Gladiola_BOM_OCA_NA.ods" }
+  - id: firmware-hex
+    name: "Mini-Single-or-Flexystruder-LBHexagon-v1.1.0.11.hex"
+    kind: firmware
+    description: "Stock firmware of release 1.04: Marlin 1.1.0.11 for the single extruder with the LulzBot Hexagon hot end"
+    status: pending
+    sha256: 804333c515c7aa559eb600bfff37cf816af5969b5331f260a4e7405ba9e97ac3
+    size: 238797
+    licence: "GPL-3.0"
+    licence_note: "A Marlin build. Marlin is GPL."
+    origin_url: "https://download.lulzbot.com/Mini/1.04/software/firmware/Mini-Single-or-Flexystruder-LBHexagon-v1.1.0.11.hex"
+    retrieved: 2026-12-22
+    verified: "Text read from the image: \"Marlin 1.1.0.11\" and \"MACHINE_TYPE:LulzBot Mini\"."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Mini/1.04/software/firmware/Mini-Single-or-Flexystruder-LBHexagon-v1.1.0.11.hex" }
+  - id: firmware-source
+    name: "Marlin_Mini_Source_v1.1.0.11_fb1929d.tar.gz"
+    kind: source
+    description: "Source of the 1.1.0.11 firmware (commit fb1929d)"
+    status: pending
+    sha256: d723a330e1e63df70f018e67f1d84b2c65bb92b575926dc40dcacf1063cfe113
+    size: 6359876
+    licence: "GPL-3.0"
+    licence_note: "A Marlin build. Marlin is GPL."
+    origin_url: "https://download.lulzbot.com/Mini/1.04/software/firmware/Marlin_Mini_Source_v1.1.0.11_fb1929d.tar.gz"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Mini/1.04/software/firmware/Marlin_Mini_Source_v1.1.0.11_fb1929d.tar.gz" }
+  - id: cura-pla-profile
+    name: "PLA-polylite_medium-quality_Mini_single-extruder-v2_0.5noz_cura.ini"
+    kind: profile
+    description: "Cura profile for PolyLite PLA, medium quality, 0.5 mm nozzle. Profiles for other plastics are in the same folder"
+    status: pending
+    sha256: 7542cf8ca5f5cffe667b4817561602ac961399fb6ba8593fae8d2f670aa8db75
+    size: 13028
+    licence: "AGPL-3.0"
+    licence_note: "From the LICENSE file in this print-profiles folder."
+    origin_url: "https://download.lulzbot.com/Mini/1.04/software/print-profiles/cura/Mini_single_extruder_v2/PLA-polylite_medium-quality_Mini_single-extruder-v2_0.5noz_cura.ini"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Mini/1.04/software/print-profiles/cura/Mini_single_extruder_v2/PLA-polylite_medium-quality_Mini_single-extruder-v2_0.5noz_cura.ini" }
+  - id: cura-windows
+    name: "cura_21.03-69de.exe"
+    kind: profile
+    description: "Cura LulzBot Edition 21.03 for Windows, shipped with release 1.04. The profile above is a Cura .ini file from the same release"
+    status: pending
+    sha256: 5e87a5f6a91be24ab65ecbcb29be00cceed84ada16dd91ac283518523227d825
+    size: 25440850
+    licence: "not checked"
+    licence_note: "Cura is free software; the licence inside this installer was not opened."
+    origin_url: "https://download.lulzbot.com/Mini/1.04/software/cura/cura_21.03-69de.exe"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Mini/1.04/software/cura/cura_21.03-69de.exe" }
+  - id: assembly-fcstd
+    name: "mini-gladiola_v1.fcstd"
+    kind: cad
+    description: "CAD of the assembled Mini (FreeCAD), from the Gladiola development folder. Gladiola is release 1.04. The release folder has the parts only"
+    status: pending
+    sha256: 1cfd9b3dec3fbe66a2dd775828f9b02c3f7aaf9355976c1f9edd2b60aed0a9b0
+    size: 9106425
+    licence: "GPL-3.0 and/or CC-BY-SA-4.0"
+    licence_note: "LulzBot's general statement (https://devel.lulzbot.com/COPYING): GPLv3 and/or CC BY SA 4.0, unless otherwise noted. The file itself was not checked for its own notice."
+    origin_url: "https://devel.lulzbot.com/mini/Gladiola/Assembly/mini-gladiola_v1.fcstd"
+    retrieved: 2026-12-23
+    storage:
+      - { type: origin, url: "https://devel.lulzbot.com/mini/Gladiola/Assembly/mini-gladiola_v1.fcstd" }

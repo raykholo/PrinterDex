@@ -19,11 +19,10 @@ price:
     - workhorse-page
 variants:
   - id: hs-tool-head
-    name: Pre-Aug 2020 HS tool head
-    differences: Units made before August 2020 shipped with the HS tool head; later units ship with the SE tool head (2.85
-      mm, 0.5 mm).
-    sources:
-      - workhorse-page
+    name: Pre-Aug 2020 hardened steel tool head
+    differences: Units made before August 2020 shipped with a hardened steel 0.5 mm tool head. The 2020 product page calls
+      it HS; the 2019 manual calls it HE 0.5 mm. Later units ship with the SE tool head (2.85 mm, 0.5 mm, nickel-plated copper).
+    sources: [ workhorse-page, workhorse-manual, workhorse-bom, workhorse-specs ]
 kinematics: cartesian-bed-y
 kinematics_note: The product pages do not name the motion system; cartesian-bed-y is read from the bed-slinger layout
   and is not stated in a cited source.
@@ -62,11 +61,10 @@ specs:
       - workhorse-specs
   nozzle:
     value: 0.5
-    display: 0.5 mm (nickel-plated copper)
+    display: 0.5 mm (nickel-plated copper; hardened steel before Aug 2020)
     unit: mm
     confidence: sourced
-    sources:
-      - workhorse-specs
+    sources: [ workhorse-specs, workhorse-bom ]
   filament:
     value: 2.85
     display: 2.85 mm
@@ -123,12 +121,48 @@ specs:
     confidence: sourced
     sources:
       - workhorse-specs
+  homing:
+    value: X and Y at their minimum ends, Z at its maximum end
+    confidence: sourced
+    sources: [ workhorse-fw-config ]
+electronics:
+  mainboard:
+    value: UltiMachine RAMBo 1.4
+    confidence: sourced
+    sources: [ workhorse-bom ]
+    note: "The parts list calls it RAMBo v1.4L and gives UltiMachine's reference as RAMBo 1.4a-NoKit."
+  display:
+    value: Graphic LCD controller
+    confidence: sourced
+    sources: [ workhorse-bom ]
+    note: "UltiMachine LB_GLCD."
+  probe:
+    value: The nozzle touches the four bed corners and makes an electrical contact
+    confidence: sourced
+    sources: [ workhorse-manual ]
+  motion:
+    value: 100 steps/mm on X and Y, 500 on Z, 420 on the extruder
+    confidence: sourced
+    sources: [ workhorse-fw-config ]
+    note: "Moons' motors (parts list)."
+  motor_current:
+    value: 975 mA on X, Y and Z, 960 mA on the extruder
+    confidence: sourced
+    sources: [ workhorse-fw-config ]
+    note: "The target currents in the firmware settings."
+  psu:
+    value: Mean Well RSP-500-24, 24 V 500 W
+    confidence: sourced
+    sources: [ workhorse-bom, workhorse-specs ]
 firmware:
   mainboard:
     name: Marlin
+    version: 2.0.0.144
+    rollback_file: firmware-hex
     confidence: sourced
-    sources:
-      - workhorse-specs
+    sources: [ workhorse-fw-config, workhorse-specs ]
+    note: The newest Workhorse build on the download server (July 2019), for the hardened steel tool head. Later SE units use the
+      SingleExtruderAeroV2 build. Units may have shipped with other builds.
 model:
   status: wanted
 sources:
@@ -143,10 +177,10 @@ sources:
     kind: manufacturer
     date: '2020-11-26'
   - id: workhorse-specs
-    title: lulzbot.com TAZ Workhorse specifications (archived 26 Nov 2020)
-    url: https://web.archive.org/web/20201126101018/https://www.lulzbot.com/store/printers/lulzbot-taz-workhorse/specifications
+    title: lulzbot.com TAZ Workhorse specifications (archived 27 Nov 2020)
+    url: https://web.archive.org/web/20201127120220/https://www.lulzbot.com/store/printers/lulzbot-taz-workhorse/specifications
     kind: manufacturer
-    date: '2020-11-26'
+    date: '2020-11-27'
   - id: workhorse-manual
     title: LulzBot TAZ Workhorse manual
     url: https://download.lulzbot.com/TAZ/TAZ_WE/v1.0.2/documentation/Manual/TAZ_Workhorse_Manual.pdf
@@ -166,3 +200,15 @@ sources:
     kind: archive
     date: '2026-12-20'
     note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.
+  - id: workhorse-bom
+    title: 'TAZ Workhorse bill of materials, North America (release 1.0.2)'
+    url: https://download.lulzbot.com/TAZ/TAZ_WE/v1.0.2/production_docs/bom/KT-PR0051NA_TAZ_Workhorse_OCA_BOM.csv
+    kind: manufacturer
+    date: '2019-09-30'
+    note: "Read 2026-12-23."
+  - id: workhorse-fw-config
+    title: 'TAZ Workhorse firmware settings, Marlin 2.0.0.144, hardened tool head'
+    url: https://download.lulzbot.com/Software/Marlin/2.0.0.144/Marlin_TAZWorkhorse_HardenedExtruder_2.0.0.144_aded3b617.config
+    kind: source-code
+    date: '2019-07-22'
+    note: "The settings file published with the build, not the source code. Read 2026-12-23."

@@ -113,16 +113,60 @@ specs:
     sources:
       - pro-specs
   connectivity:
-    value: USB serial or USB flash drive (4 GB drive included)
+    value: USB serial or USB flash drive
     confidence: sourced
-    sources:
-      - pro-specs
+    sources: [ pro-specs, pro-qsg-2023 ]
+    note: "The specifications page says a 4 GB drive is included. The August 2019 parts list has a 16 GB one."
+  homing:
+    value: X at its minimum end, Y and Z at their maximum ends; sensorless homing is on
+    confidence: sourced
+    sources: [ pro-fw-config ]
+electronics:
+  mainboard:
+    value: UltiMachine Archim 2.2b
+    confidence: sourced
+    sources: [ pro-bom ]
+  drivers:
+    value: Trinamic TMC2130
+    confidence: sourced
+    sources: [ pro-fw-config ]
+    note: "Set for X, Y, Z and both extruders."
+  display:
+    value: 5 in colour touchscreen, resistive
+    confidence: sourced
+    sources: [ pro-bom, pro-qsg-2023 ]
+    note: "BOE VTFT050MRNT01, WVGA."
+  probe:
+    value: The nozzle touches the four bed corners and makes an electrical contact
+    confidence: sourced
+    sources: [ pro-manual, pro-qsg-2023 ]
+  motion:
+    value: 100 steps/mm on X and Y, 500 on Z, 420 on the extruders
+    confidence: sourced
+    sources: [ pro-fw-config ]
+    note: "Moons' motors; the Z motor type 4118S-08P-07RO appears once in the parts list. Two Actuonix PQ12 linear servos lift the hot ends."
+  motor_current:
+    value: 975 mA on X, Y and Z, 960 mA on the extruders
+    confidence: sourced
+    sources: [ pro-fw-config ]
+    note: "Firmware settings."
+  psu:
+    confidence: disputed
+    values:
+      - value: Mean Well RSP-500-24, 24 V 500 W
+        sources: [ pro-bom ]
+      - value: PMC-24V150W1AA, output 24 V 500 W
+        sources: [ pro-specs ]
+        note: "The parts lists of the Mini 2 and Mini describe this Delta part as 24 V 150 W."
+    note: "Both give 24 V, 500 W and 21 A. Only the part named differs."
 firmware:
   mainboard:
     name: Marlin
+    version: 2.0.0.144
+    rollback_file: firmware-bin
     confidence: sourced
-    sources:
-      - pro-specs
+    sources: [ pro-fw-config, pro-specs ]
+    note: The newest TAZ Pro build on the download server (July 2019). Units may have shipped with other builds.
 model:
   status: wanted
 sources:
@@ -142,10 +186,10 @@ sources:
     kind: manufacturer
     date: '2020-11-11'
   - id: pro-specs
-    title: lulzbot.com TAZ Pro specifications (archived 11 Nov 2020)
-    url: https://web.archive.org/web/20201111213845/https://www.lulzbot.com/store/printers/lulzbot-taz-pro/specifications
+    title: lulzbot.com TAZ Pro specifications (archived 26 Nov 2020)
+    url: https://web.archive.org/web/20201126124643/https://www.lulzbot.com/store/printers/lulzbot-taz-pro/specifications
     kind: manufacturer
-    date: '2020-11-11'
+    date: '2020-11-26'
   - id: pro-manual
     title: LulzBot TAZ Pro manual
     url: https://download.lulzbot.com/TAZ/TAZ_Pro/v1.0.7/documentation/manual/TAZPro_Manual.pdf
@@ -164,3 +208,21 @@ sources:
     kind: archive
     date: '2026-12-20'
     note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.
+  - id: pro-bom
+    title: 'TAZ Pro bill of materials, North America (release 1.0.7)'
+    url: https://download.lulzbot.com/TAZ/TAZ_Pro/v1.0.7/production_docs/bom/BoM_TAZ_Pro_KT-PR0050NA_OCA.csv
+    kind: manufacturer
+    date: '2019-08-22'
+    note: "Read 2026-12-23."
+  - id: pro-qsg-2023
+    title: 'TAZ Pro quick start guide (2023 edition)'
+    url: https://download.lulzbot.com/TAZ/TAZ_Pro/QSG/TAZProQSG_2_10_23.pdf
+    kind: manufacturer
+    date: '2023'
+    note: "Read 2026-12-23."
+  - id: pro-fw-config
+    title: 'TAZ Pro firmware settings, Marlin 2.0.0.144, dual extruder'
+    url: https://download.lulzbot.com/Software/Marlin/2.0.0.144/Marlin_TAZPro_DualExtruder_2.0.0.144_aded3b617.config
+    kind: source-code
+    date: '2019-07-22'
+    note: "The settings file published with the build, not the source code. Read 2026-12-23."

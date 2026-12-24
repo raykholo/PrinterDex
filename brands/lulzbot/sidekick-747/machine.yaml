@@ -10,6 +10,12 @@ released:
   confidence: sourced
   sources:
   - sidekick-launch
+price:
+  value: 1195
+  display: US$1,195 (starting price, Jul 2021)
+  confidence: sourced
+  sources: [ sk747-page ]
+  note: The price before options. The tool head, bed and screen are chosen on the order page.
 kinematics: cartesian-bed-y
 kinematics_note: The product pages do not name the motion system; cartesian-bed-y is read from the bed-slinger layout and
   is not stated in a cited source. The brochure says motion is belt driven in all axes.
@@ -49,12 +55,17 @@ specs:
     sources:
     - sk747-sheet
   max_bed_temp:
-    value: 110
-    display: 110 °C
     unit: °C
-    confidence: sourced
-    sources:
-    - sk747-sheet
+    confidence: disputed
+    values:
+      - value: 110
+        display: 110 °C
+        sources: [ sk747-sheet, sk747-page, sk-guide ]
+        note: "The product page says this in its key specifications."
+      - value: 120
+        display: 120 °C
+        sources: [ sk747-page ]
+        note: "The same product page says this in its features list."
   build_volume:
     value:
       x: 231
@@ -81,10 +92,29 @@ specs:
     sources:
     - sk747-sheet
   connectivity:
-    value: USB; gLCD controller optional
+    value: USB, and an 8 GB SD card
     confidence: sourced
-    sources:
-    - sk747-sheet
+    sources: [ sk747-page ]
+    note: "The SD card slot is on the LCD controller, which is optional (user guide)."
+  nozzle:
+    value: Set by the tool head
+    display: 0.5 mm with the SK175 or SK285 tool head; 0.25 to 1.2 mm with others
+    unit: mm
+    confidence: sourced
+    sources: [ sk-guide ]
+    note: "The SK175 and SK285 are the tool heads made only for the SideKick. Both have a brass nozzle."
+  max_hotend_temp:
+    value: 290
+    display: 290 °C
+    unit: °C
+    confidence: sourced
+    sources: [ sk747-page ]
+  max_speed:
+    confidence: needs-source
+    note: "Not in the 747 brochure, the user guide or the July 2021 product page. The firmware settings were not reached (GitLab refused requests on 2026-12-23)."
+  layer_height:
+    confidence: needs-source
+    note: "The product page says only that it varies with the tool head. The user guide says the SL tool head goes down to 50 microns."
 model:
   status: wanted
 sources:
@@ -121,12 +151,32 @@ sources:
   kind: archive
   date: '2026-12-20'
   note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.
+- id: sk747-page
+  title: 'shop.lulzbot.com SideKick 747 product page (archived 8 Jul 2021)'
+  url: https://web.archive.org/web/20210708221823/https://shop.lulzbot.com/sidekick747
+  kind: manufacturer
+  date: '2021-07-08'
+  note: "Read 2026-12-23."
 electronics:
   psu:
-    value: MEAN WELL LRS-350-24, 24 V 350 W
+    confidence: disputed
+    values:
+      - value: MEAN WELL LRS-350-24, 24 V 350 W
+        sources: [ sk747-sheet, sk-guide ]
+      - value: MEAN WELL RSP-350-24, 24 V 350 W
+        sources: [ sk747-page ]
+    note: "All three agree on 24 V, 350 W and 14.6 A."
+  mainboard:
+    confidence: needs-source
+    note: "Not named in the brochure, user guide or product page. LulzBot's SideKick project on GitLab holds a part file named MiniRambo1.3, but no parts list or wiring sheet read names the board."
+  probe:
+    value: ANTCLABS BLTouch
     confidence: sourced
-    sources:
-    - sk747-sheet
+    sources: [ sk747-sheet, sk-guide ]
+  display:
+    value: Optional graphic LCD controller with an SD card slot
+    confidence: sourced
+    sources: [ sk747-sheet, sk-guide ]
 firmware:
   mainboard:
     name: Marlin

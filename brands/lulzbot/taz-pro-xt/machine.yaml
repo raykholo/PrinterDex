@@ -1,42 +1,127 @@
 id: taz-pro-xt
 brand: lulzbot
 name: TAZ Pro XT
-tagline: Higher-end TAZ Pro with a reinforced nozzle
-summary: A higher-end TAZ Pro sold from 2021, described by 3D Printing Industry as having a reinforced nozzle and a large
-  heater block for high-strength materials. It has its own quick start guide. Most specs here still need a source.
+tagline: Taller TAZ Pro with a 1.2 mm nozzle
+summary: A taller TAZ Pro sold from 2021, with a 280 × 280 × 586 mm build volume. It shipped with one HS+ tool head with
+  a 1.2 mm hardened steel nozzle, for fast, large prints.
 released:
   confidence: needs-source
   note: The XT quick start guide in the download folder is dated 12 Feb 2021 in the directory listing, but no page opened
-    states a launch date.
+    states a launch date. Also looked at the July 2022 product page. A web search was not possible.
 predecessor: taz-pro
 price:
   value: 5495
-  display: US$5,495 (Jul 2021)
+  display: US$5,495 (Jul 2021 and Jul 2022)
   confidence: sourced
-  sources:
-  - 3dpi-sidekick-pricing
+  sources: [ 3dpi-sidekick-pricing, proxt-page ]
 kinematics: cartesian-bed-y
 kinematics_note: The product pages do not name the motion system; cartesian-bed-y is read from the bed-slinger layout and
   is not stated in a cited source.
+key_facts:
+- value: 280 × 280 × 586
+  label: build volume, mm
+- value: 1.2 mm
+  label: nozzle
+- value: US$5,495
+  label: price, Jul 2021
 flags:
   open_hardware: full
   open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0 (devel-copying);
     per-model release folders are on download.lulzbot.com (download-index).
 specs:
   build_volume:
-    confidence: needs-source
-    note: Expected to match the TAZ Pro (280 × 280 × 285 mm) but no XT page opened states it.
+    value: { x: 280, y: 280, z: 586 }
+    display: 280 × 280 × 586 mm (11.02 × 11.02 × 23.07 in)
+    unit: mm
+    confidence: sourced
+    sources: [ proxt-page ]
   filament:
     value: 2.85
     display: 2.85 mm
     unit: mm
     confidence: sourced
-    sources:
-    - proxt-qsg
-    note: 'QSG: 2.85 mm guide tube and sample coil.'
+    sources: [ proxt-page, proxt-qsg ]
   extruder:
+    value: HS+ tool head, single (E3D Titan Aero)
+    confidence: sourced
+    sources: [ proxt-page ]
+    note: "A dual extruder was sold separately."
+  nozzle:
+    value: 1.2
+    display: 1.2 mm (hardened steel)
+    unit: mm
+    confidence: sourced
+    sources: [ proxt-page ]
+  bed:
+    value: Modular heated borosilicate glass with PEI
+    confidence: sourced
+    sources: [ proxt-page ]
+  bed_levelling:
+    value: Automatic compensation
+    confidence: sourced
+    sources: [ proxt-page ]
+  max_hotend_temp:
+    value: 290
+    display: 290 °C
+    unit: °C
+    confidence: sourced
+    sources: [ proxt-page ]
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources: [ proxt-page ]
+  max_speed:
+    value: 200
+    display: 200 mm/s (travel)
+    unit: mm/s
+    confidence: sourced
+    sources: [ proxt-page ]
+  layer_height:
+    value: 0.6–1.0 mm
+    confidence: sourced
+    sources: [ proxt-page ]
+  weight:
+    value: 16.78
+    display: 16.78 kg (37 lb) without a spool
+    unit: kg
+    confidence: sourced
+    sources: [ proxt-page ]
+    note: "The same figure as the shorter TAZ Pro, so it may be copied from that page."
+  footprint:
+    confidence: disputed
+    values:
+      - value: 832 × 720 × 914 mm
+        display: 83.2 × 72 × 91.4 cm operating area
+        sources: [ proxt-qsg ]
+      - value: 832 × 710 × 520 mm
+        display: 83.2 × 71 × 52 cm operating footprint
+        sources: [ proxt-page ]
+        note: "The same figures as the TAZ Pro. 52 cm is less than the 58.6 cm build height."
+  connectivity:
+    value: USB serial or USB flash drive (4 GB drive included)
+    confidence: sourced
+    sources: [ proxt-page ]
+electronics:
+  mainboard:
     confidence: needs-source
-    note: The QSG refers to a Dual Extruder option; the stock tool head is not named.
+    note: "Not named on the July 2022 product page or in the quick start guide. No Pro XT parts list was found on the download server."
+  display:
+    value: Colour touchscreen
+    confidence: sourced
+    sources: [ proxt-qsg ]
+  psu:
+    value: 24 V, 500 W
+    confidence: sourced
+    sources: [ proxt-page ]
+    note: "The page also names the part PMC-24V150W1AA. The Mini and Mini 2 parts lists describe that as a 150 W unit, so the part number is doubtful."
+firmware:
+  mainboard:
+    name: Marlin
+    confidence: sourced
+    sources: [ proxt-page ]
+    note: The version is not known. The download server has no Pro XT build.
 model:
   status: wanted
 sources:
@@ -63,3 +148,9 @@ sources:
   kind: archive
   date: '2026-12-20'
   note: Directory listing read 2026-12-20; per-model folders hold manuals, production docs and source files.
+- id: proxt-page
+  title: 'lulzbot.com TAZ Pro XT product page (archived 5 Jul 2022)'
+  url: https://web.archive.org/web/20220705091433/https://lulzbot.com/store/lulzbot-taz-3d-printer-pro-xt-boxed-for-retail-na-kt-pr0056na
+  kind: manufacturer
+  date: '2022-07-05'
+  note: "Read 2026-12-23."

@@ -1,0 +1,119 @@
+files:
+  - id: manual
+    name: "TAZPro_Manual.pdf"
+    kind: manual
+    description: "User manual, from release 1.0.7 (2019)"
+    status: pending
+    sha256: 62672f7c8c2e71035d87f2c98a6e790364d1ea9bf88b741475bd35d9f3e7d940
+    size: 23583114
+    licence: "CC-BY-SA-4.0"
+    licence_note: "The manual says: CC BY-SA 4.0."
+    origin_url: "https://download.lulzbot.com/TAZ/TAZ_Pro/v1.0.7/documentation/manual/TAZPro_Manual.pdf"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/TAZ_Pro/v1.0.7/documentation/manual/TAZPro_Manual.pdf" }
+  - id: quick-start
+    name: "TAZProQSG_2_10_23.pdf"
+    kind: manual
+    description: "Quick start guide, 2023 edition, the newest on the server"
+    status: pending
+    sha256: 32e02ca1deee98834097f10718b23402c738215c8c8beb1a1437e4443e108bac
+    size: 11252453
+    licence: "CC-BY-SA-4.0"
+    licence_note: "The guide says: CC BY-SA 4.0 International, LulzBot 2023."
+    origin_url: "https://download.lulzbot.com/TAZ/TAZ_Pro/QSG/TAZProQSG_2_10_23.pdf"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/TAZ_Pro/QSG/TAZProQSG_2_10_23.pdf" }
+  - id: bom
+    name: "BoM_TAZ_Pro_KT-PR0050NA_OCA.csv"
+    kind: docs
+    description: "Bill of materials, North American version, release 1.0.7 (August 2019)"
+    status: pending
+    sha256: 6db3b942a4b17e3e0f1cd2098f35b005aef710380fad1671beb6f714cfac600c
+    size: 111029
+    licence: "GPL-3.0-or-later and/or CC-BY-SA-4.0"
+    licence_note: "The COPYING file in this release folder says: GPLv3 or later and/or CC BY SA 4.0, unless otherwise noted."
+    origin_url: "https://download.lulzbot.com/TAZ/TAZ_Pro/v1.0.7/production_docs/bom/BoM_TAZ_Pro_KT-PR0050NA_OCA.csv"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/TAZ_Pro/v1.0.7/production_docs/bom/BoM_TAZ_Pro_KT-PR0050NA_OCA.csv" }
+  - id: firmware-bin
+    name: "Marlin_TAZPro_DualExtruder_2.0.0.144_aded3b617.bin"
+    kind: firmware
+    description: "Marlin 2.0.0.144 for the stock dual extruder (July 2019), the newest build on the download server. The board takes a .bin, not a .hex"
+    status: pending
+    sha256: 908efc7ca373744dad7dfa4aaf680fccb224b6c24909f1d754d1dea046a433ab
+    size: 327156
+    licence: "GPL-3.0"
+    licence_note: "A Marlin build. Marlin is GPL."
+    origin_url: "https://download.lulzbot.com/Software/Marlin/2.0.0.144/Marlin_TAZPro_DualExtruder_2.0.0.144_aded3b617.bin"
+    retrieved: 2026-12-22
+    verified: "Text read from the image: \"FIRMWARE_VERSION:2.0.0.144\", \"LulzBot TAZ Pro\", \"DualExtruder\"."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Software/Marlin/2.0.0.144/Marlin_TAZPro_DualExtruder_2.0.0.144_aded3b617.bin" }
+  - id: firmware-config
+    name: "Marlin_TAZPro_DualExtruder_2.0.0.144_aded3b617.config"
+    kind: config
+    description: "Settings the 2.0.0.144 firmware was built with"
+    status: pending
+    sha256: 5c54151687d049cf807cb7969dc0598710218b5f73e7f0945404efb9a7491c38
+    size: 15661
+    licence: "GPL-3.0"
+    licence_note: "A Marlin build. Marlin is GPL."
+    origin_url: "https://download.lulzbot.com/Software/Marlin/2.0.0.144/Marlin_TAZPro_DualExtruder_2.0.0.144_aded3b617.config"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Software/Marlin/2.0.0.144/Marlin_TAZPro_DualExtruder_2.0.0.144_aded3b617.config" }
+  - id: firmware-source
+    name: "Marlin-src_2.0.0.144_aded3b617.zip"
+    kind: source
+    description: "Source of the 2.0.0.144 firmware (commit aded3b617), for all printers of the time"
+    status: pending
+    sha256: 8f2cf240f1f44b6c4141c02132147d2f2063a87b3807659635c002f862391eeb
+    size: 24914133
+    licence: "GPL-3.0"
+    licence_note: "A Marlin build. Marlin is GPL."
+    origin_url: "https://download.lulzbot.com/Software/Marlin/2.0.0.144/Marlin-src_2.0.0.144_aded3b617.zip"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Software/Marlin/2.0.0.144/Marlin-src_2.0.0.144_aded3b617.zip" }
+  - id: superslicer-profiles
+    name: "LulzBot_Beta_v9.ini"
+    kind: profile
+    description: "LulzBot's SuperSlicer profiles, beta 9. One file for several LulzBot printers; it has entries for the TAZ Pro with the dual extruder"
+    status: pending
+    sha256: a5298358c6add6dd9adbacf79f6adb87bbf5fab14fc048f989629bc9ee8228c5
+    size: 31113
+    licence: "AGPL-3.0"
+    licence_note: "From the LICENSE file at the top of the print-profiles folder."
+    origin_url: "https://download.lulzbot.com/print-profiles/SuperSlicer/LulzBot_Beta_v9.ini"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/print-profiles/SuperSlicer/LulzBot_Beta_v9.ini" }
+  - id: assembly-fcstd
+    name: "final_with_fasteners.fcstd"
+    kind: cad
+    description: "CAD of the whole TAZ Pro with its fasteners (FreeCAD)"
+    status: pending
+    sha256: 2f37f82eaa3638cb6f02132502fff7a78329b57caf87acfcd6d3685bb8c1233d
+    size: 17322384
+    licence: "GPL-3.0-or-later and/or CC-BY-SA-4.0"
+    licence_note: "The COPYING file in this release folder says: GPLv3 or later and/or CC BY SA 4.0, unless otherwise noted."
+    origin_url: "https://download.lulzbot.com/TAZ/TAZ_Pro/v1.0.7/production_parts/assemblies/sub_assemblies/final_with_fasteners.fcstd"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/TAZ_Pro/v1.0.7/production_parts/assemblies/sub_assemblies/final_with_fasteners.fcstd" }
+  - id: assembly-iges
+    name: "final_assembly.iges"
+    kind: cad
+    description: "CAD of the whole TAZ Pro (IGES)"
+    status: pending
+    sha256: 3dc73d9b305eb497dacd9f3e4120ce09d0f3f9dc2640bdfe3aa1c2518f3b21ad
+    size: 75619251
+    licence: "GPL-3.0-or-later and/or CC-BY-SA-4.0"
+    licence_note: "The COPYING file in this release folder says: GPLv3 or later and/or CC BY SA 4.0, unless otherwise noted."
+    origin_url: "https://download.lulzbot.com/TAZ/TAZ_Pro/v1.0.7/production_parts/assemblies/sub_assemblies/final_assembly.iges"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/TAZ_Pro/v1.0.7/production_parts/assemblies/sub_assemblies/final_assembly.iges" }

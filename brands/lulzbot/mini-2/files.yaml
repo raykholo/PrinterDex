@@ -1,0 +1,119 @@
+files:
+  - id: quick-start
+    name: "Mini_2_Quick_Start_Guide_10-24-18_Hibiscus_Draft_Extended.pdf"
+    kind: manual
+    description: "Quick start guide (October 2018). The release folder has no separate user manual"
+    status: pending
+    sha256: 7121d1c4fe798d81ac80a09d3d75ccfb5f26a4957deaa89142e0b003d42b6c95
+    size: 36790460
+    licence: "GPL-3.0-or-later and/or CC-BY-SA-4.0"
+    licence_note: "The COPYING file in this release folder says: GPLv3 or later and/or CC BY SA 4.0, unless otherwise noted."
+    origin_url: "https://download.lulzbot.com/Mini/2.0.7/documentation/quick_start_guide/Mini_2_Quick_Start_Guide_10-24-18_Hibiscus_Draft_Extended.pdf"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Mini/2.0.7/documentation/quick_start_guide/Mini_2_Quick_Start_Guide_10-24-18_Hibiscus_Draft_Extended.pdf" }
+  - id: bom
+    name: "BoM_Mini_2_KT-PR0047NA_OCA.ods"
+    kind: docs
+    description: "Bill of materials, North American version, release 2.0.7"
+    status: pending
+    sha256: 88c39671efb7df731c6781ff12c7d007e27a2b869658c810b4d62e73099944bc
+    size: 42014
+    licence: "GPL-3.0-or-later and/or CC-BY-SA-4.0"
+    licence_note: "The COPYING file in this release folder says: GPLv3 or later and/or CC BY SA 4.0, unless otherwise noted."
+    origin_url: "https://download.lulzbot.com/Mini/2.0.7/production_docs/BoM_Mini_2_KT-PR0047NA_OCA.ods"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Mini/2.0.7/production_docs/BoM_Mini_2_KT-PR0047NA_OCA.ods" }
+  - id: firmware-hex
+    name: "Marlin_Mini2_AerostruderV2_1.1.9.16_8e42edfc2.hex"
+    kind: firmware
+    description: "Stock firmware of release 2.0.7: Marlin 1.1.9.16 for the standard tool head"
+    status: pending
+    sha256: 2152876ffd782cb8156f858a76eae21cfb54a11301cef40d32709a6303a3635c
+    size: 477424
+    licence: "GPL-3.0"
+    licence_note: "A Marlin build. Marlin is GPL."
+    origin_url: "https://download.lulzbot.com/Mini/2.0.7/software/marlin/Marlin_Mini2_AerostruderV2_1.1.9.16_8e42edfc2.hex"
+    retrieved: 2026-12-22
+    verified: "Text read from the image: \"FIRMWARE_VERSION:1.1.9.16\" and \"Mini 2\"."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Mini/2.0.7/software/marlin/Marlin_Mini2_AerostruderV2_1.1.9.16_8e42edfc2.hex" }
+  - id: firmware-config
+    name: "Marlin_Mini2_AerostruderV2_1.1.9.16_8e42edfc2.config"
+    kind: config
+    description: "Settings the 1.1.9.16 firmware was built with"
+    status: pending
+    sha256: 8039945cab83bbfa0e12b3f2825ab8f003330f98f751b38d5d8c4fad09641384
+    size: 11783
+    licence: "GPL-3.0"
+    licence_note: "A Marlin build. Marlin is GPL."
+    origin_url: "https://download.lulzbot.com/Mini/2.0.7/software/marlin/Marlin_Mini2_AerostruderV2_1.1.9.16_8e42edfc2.config"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Mini/2.0.7/software/marlin/Marlin_Mini2_AerostruderV2_1.1.9.16_8e42edfc2.config" }
+  - id: firmware-source
+    name: "Marlin-src_1.1.9.16_8e42edfc2.zip"
+    kind: source
+    description: "Source of the 1.1.9.16 firmware"
+    status: pending
+    sha256: 01c9a20372cfde4ecdb726bc2460a2fbf5ad84876207ebeda789b9f34472d058
+    size: 5092478
+    licence: "GPL-3.0"
+    licence_note: "A Marlin build. Marlin is GPL."
+    origin_url: "https://download.lulzbot.com/Software/Marlin/1.1.9.16/Marlin-src_1.1.9.16_8e42edfc2.zip"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Software/Marlin/1.1.9.16/Marlin-src_1.1.9.16_8e42edfc2.zip" }
+  - id: superslicer-profiles
+    name: "LulzBot_Beta_v9.ini"
+    kind: profile
+    description: "LulzBot's SuperSlicer profiles, beta 9. One file for several LulzBot printers; it has entries for the Mini 2"
+    status: pending
+    sha256: a5298358c6add6dd9adbacf79f6adb87bbf5fab14fc048f989629bc9ee8228c5
+    size: 31113
+    licence: "AGPL-3.0"
+    licence_note: "From the LICENSE file at the top of the print-profiles folder."
+    origin_url: "https://download.lulzbot.com/print-profiles/SuperSlicer/LulzBot_Beta_v9.ini"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/print-profiles/SuperSlicer/LulzBot_Beta_v9.ini" }
+  - id: cura-windows
+    name: "cura-lulzbot_3.2.27_win32.exe"
+    kind: profile
+    description: "Cura LulzBot Edition 3.2.27 for Windows. Its source, in the same folder, holds the Mini 2 printer definitions"
+    status: pending
+    sha256: 1dbb7a1beec7a30370f6fe21f9307150062d62da603d36919a34a13d80635e7c
+    size: 160065290
+    licence: "not checked"
+    licence_note: "The licence inside this installer was not opened."
+    origin_url: "https://download.lulzbot.com/Mini/2.0.7/software/cura_lulzbot_edition/cura-lulzbot_3.2.27_win32.exe"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Mini/2.0.7/software/cura_lulzbot_edition/cura-lulzbot_3.2.27_win32.exe" }
+  - id: assembly-fcstd
+    name: "hibiscus_assembled.fcstd"
+    kind: cad
+    description: "CAD of the whole Mini 2 (FreeCAD)"
+    status: pending
+    sha256: af4a4e22957c95f4bc040c876db8cf528c8a9f83a0e76039cac6c142ec121fea
+    size: 7969541
+    licence: "GPL-3.0-or-later and/or CC-BY-SA-4.0"
+    licence_note: "The COPYING file in this release folder says: GPLv3 or later and/or CC BY SA 4.0, unless otherwise noted."
+    origin_url: "https://download.lulzbot.com/Mini/2.0.7/production_parts/assemblies/hibiscus_assembled.fcstd"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Mini/2.0.7/production_parts/assemblies/hibiscus_assembled.fcstd" }
+  - id: frame-step
+    name: "hibiscus_frame_assembled.step"
+    kind: cad
+    description: "CAD of the assembled frame only (STEP)"
+    status: pending
+    sha256: 0c66a1e227710da566351a3588fedaf228890671a0d6182103ee2b69c8448d14
+    size: 3315273
+    licence: "GPL-3.0-or-later and/or CC-BY-SA-4.0"
+    licence_note: "The COPYING file in this release folder says: GPLv3 or later and/or CC BY SA 4.0, unless otherwise noted."
+    origin_url: "https://download.lulzbot.com/Mini/2.0.7/production_parts/machined_parts/hibiscus_frame_assembled.step"
+    retrieved: 2026-12-22
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/Mini/2.0.7/production_parts/machined_parts/hibiscus_frame_assembled.step" }

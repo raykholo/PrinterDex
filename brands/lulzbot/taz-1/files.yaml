@@ -1,0 +1,83 @@
+files:
+  - id: taz-1-manual
+    name: "LulzBot_TAZ-User_Manual-ebook.pdf"
+    kind: manual
+    description: "The last TAZ 1 user manual (2013)"
+    status: archived
+    sha256: f290aaf4166d458c76664df4e43262332a62d5a7c8c43d1e7abeb9a90c8a0ee5
+    size: 25396472
+    licence: CC-BY-SA-3.0
+    licence_note: "The manual says so on its copyright page. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/1.0/documentation/current/LulzBot_TAZ-User_Manual-ebook.pdf"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/1.0/documentation/current/LulzBot_TAZ-User_Manual-ebook.pdf" }
+  - id: taz-1-bom
+    name: "TAZ-BOM.ods"
+    kind: hardware
+    description: "Bill of materials (OpenDocument spreadsheet)"
+    status: archived
+    sha256: 8ee94fc22170d00461eb663aa97c3ddbb2760d672fd4dc5f55485d6595f205e5
+    size: 15294
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/1.0/hardware/TAZ-BOM.ods"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/1.0/hardware/TAZ-BOM.ods" }
+  - id: taz-1-marlin-hex
+    name: "Marlin-12v.cpp.hex"
+    kind: firmware
+    description: "Stock Marlin firmware image for the 12 V TAZ 1 (RAMBo board)"
+    status: archived
+    sha256: be73e1aa8667217c5e9a9657f81ca85a96ffd30583f1e4cca3c1e9a36d354050
+    size: 131201
+    licence: GPL-3.0
+    licence_note: "A Marlin build by Aleph Objects."
+    origin_url: "https://download.lulzbot.com/TAZ/1.0/software/current/firmware/Marlin-12v.cpp.hex"
+    retrieved: "2026-12-22"
+    verified: "Strings in the image: configuration version 2013-03-06, compiled 17 Apr 2015, machine type \"Mendel\"."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/1.0/software/current/firmware/Marlin-12v.cpp.hex" }
+  - id: taz-1-marlin-source
+    name: "Marlin.tar.bz2"
+    kind: source
+    description: "Stock Marlin source with the TAZ 1 configuration in it"
+    status: archived
+    sha256: 0bd9aae3b06ed0016212e94fdc4eddf7df76c68bffc7d9c1b1902d94b0210374
+    size: 10224496
+    licence: GPL-3.0
+    licence_note: "Marlin, as changed by Aleph Objects."
+    origin_url: "https://download.lulzbot.com/TAZ/1.0/software/current/firmware/Marlin.tar.bz2"
+    retrieved: "2026-12-22"
+    verified: "The configuration in the same folder is dated 2013-03-06."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/1.0/software/current/firmware/Marlin.tar.bz2" }
+  - id: taz-1-slic3r
+    name: "config.zip"
+    kind: profile
+    description: "Six Slic3r profiles, among them draft, high quality and high speed"
+    status: archived
+    sha256: 19080cc205f95a38a42ea3c3c3ad6e0badaf102fbedc6c1967cb5abdf8a96420
+    size: 7421
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/1.0/software/current/slic3r/config.zip"
+    retrieved: "2026-12-22"
+    verified: "The list of files inside the zip was read."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/1.0/software/current/slic3r/config.zip" }
+  - id: taz-1-assembly
+    name: "TK0_Assembly.fcstd"
+    kind: cad
+    description: "LulzBot's FreeCAD assembly file. TK-0 was the working name of the TAZ."
+    status: archived
+    sha256: d304a885d6572931d5197b21df541ea029f580fdd5c5373b34fbe8e40e85be41
+    size: 1024035
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/1.0/hardware/printed_parts/FreeCAD/FCStd/TK0_Assembly.fcstd"
+    retrieved: "2026-12-22"
+    verified: "Not opened in FreeCAD, so how complete it is was not checked."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/1.0/hardware/printed_parts/FreeCAD/FCStd/TK0_Assembly.fcstd" }

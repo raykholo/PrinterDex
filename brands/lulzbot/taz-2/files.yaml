@@ -1,0 +1,69 @@
+files:
+  - id: taz-2-manual
+    name: "LulzBot_TAZ_2.1-User_Manual-ebook.pdf"
+    kind: manual
+    description: "User manual for the last TAZ 2 release (2.1)"
+    status: archived
+    sha256: 7aaecf53327f258a041ec18a726b8069888ffea572931e3d2c74bce64f11f01f
+    size: 33096214
+    licence: CC-BY-SA-3.0
+    licence_note: "The manual says so on its copyright page. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/2.1/documentation/2013Q4/LulzBot_TAZ_2.1-User_Manual-ebook.pdf"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/2.1/documentation/2013Q4/LulzBot_TAZ_2.1-User_Manual-ebook.pdf" }
+  - id: taz-2-bom
+    name: "TAZ-BOM-version2.1.ods"
+    kind: hardware
+    description: "Bill of materials for release 2.1 (OpenDocument spreadsheet)"
+    status: archived
+    sha256: 1e9ebb19d60b3fa265541dd897e4843b43657b0259906b763c44e0d1ce60d361
+    size: 35001
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/2.1/production_docs/TAZ-BOM-version2.1.ods"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/2.1/production_docs/TAZ-BOM-version2.1.ods" }
+  - id: taz-2-marlin-source
+    name: "Marlin-RAMBo_1-1b_GLCD.tar.gz"
+    kind: source
+    description: "Stock Marlin source for release 2.0, for the RAMBo board and the graphic LCD"
+    status: archived
+    sha256: a418a02819e4f96411864382d9df92f0fd384a352f61f0620f7d308877888b9a
+    size: 2463573
+    licence: GPL-3.0
+    licence_note: "Marlin, as changed by Aleph Objects."
+    origin_url: "https://download.lulzbot.com/TAZ/2.0/software/2013Q4/firmware/Marlin-RAMBo_1-1b_GLCD.tar.gz"
+    retrieved: "2026-12-22"
+    verified: "The configuration in the unpacked folder next to it was read."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/2.0/software/2013Q4/firmware/Marlin-RAMBo_1-1b_GLCD.tar.gz" }
+  - id: taz-2-marlin-config
+    name: "Configuration.h"
+    kind: config
+    description: "The Marlin configuration of release 2.1. The rest of the 2.1 source is in the same folder, unpacked."
+    status: archived
+    sha256: 2c9e46c93c7866e38fb5fdf3d4d61b185b8ab508b2621155113cd977bc58be01
+    size: 24251
+    licence: GPL-3.0
+    licence_note: "Marlin, as changed by Aleph Objects."
+    origin_url: "https://download.lulzbot.com/TAZ/2.1/software/current/firmware/marlin_taz/Marlin/Configuration.h"
+    retrieved: "2026-12-22"
+    verified: "It names a different bed sensor type (1) than the 2.0 configuration (7)."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/2.1/software/current/firmware/marlin_taz/Marlin/Configuration.h" }
+  - id: taz-2-slic3r
+    name: "medium_ABS_no-support_pt35nzl_pt2-layer-height_config.ini"
+    kind: profile
+    description: "Slic3r profile for ABS, 0.35 mm nozzle, 0.2 mm layers. Fast and fine profiles are in the same folder."
+    status: archived
+    sha256: 7168b7519cc59bd60de0256e9fba6bd183ac4e075dca62942231571395368c90
+    size: 2992
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/2.1/software/current/slic3r/config/pt35mm-nozzle/medium_ABS_no-support_pt35nzl_pt2-layer-height_config.ini"
+    retrieved: "2026-12-22"
+    verified: "Opened. It sets both temperatures to 0, so set them yourself."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/2.1/software/current/slic3r/config/pt35mm-nozzle/medium_ABS_no-support_pt35nzl_pt2-layer-height_config.ini" }

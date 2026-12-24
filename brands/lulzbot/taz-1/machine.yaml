@@ -1,20 +1,35 @@
 id: taz-1
 brand: lulzbot
 name: TAZ 1
+aliases:
+- TAZ
+- TK-0
 tagline: The first TAZ, with a 298 × 275 mm bed
-summary: The first TAZ, which replaced the AO-101 in May 2013. It has a 298 × 275 × 250 mm build area and the Budaschnozzle
-  hot end. The download server files it as TAZ 1.0.
+summary: The first TAZ, which replaced the AO-101 in May 2013. It has a 298 × 275 × 250 mm build area, a Budaschnozzle hot
+  end with a 0.35 mm nozzle and 12 V electronics. LulzBot sold it as the TAZ; the download server files it as TAZ 1.0.
 released:
-  value: 2013
+  value: 2013-05
+  display: May 2013
   confidence: sourced
   sources:
+  - taz-changelog
+  - taz1-blog
   - reprap-ao101
   - taz1-infosheet
-  note: The RepRap wiki dates the AO-101 end of life to May 2013 and says the TAZ replaced it. The infosheet is dated 11 May
-    2013.
+  note: The changelog says May 2013. The infosheet is dated 11 May 2013. The launch post says the TAZ was "formerly known
+    as TK-0".
 predecessor: ao-101
+successor: taz-2
+price:
+  value: 2195
+  display: US$2,195 (Jun 2013)
+  confidence: sourced
+  sources:
+  - taz1-page
 kinematics: cartesian-bed-y
-kinematics_note: Moving bed on Y is assumed from the TAZ layout; the infosheet does not name the motion system.
+kinematics_note: The manual has you put the Y axis back on the frame and plug in the bed along with it, which fits a bed that
+  moves in Y (taz1-manual). It does not say so outright; the TAZ 2.1 manual does.
+frame: Black aluminium extrusion (20 × 20 mm) joined by printed connectors
 key_facts:
 - value: 298 × 275 × 250
   label: build volume, mm
@@ -35,14 +50,25 @@ specs:
     confidence: sourced
     sources:
     - taz1-infosheet
+    - taz1-page
+    - taz1-firmware
   bed:
-    value: Heated, max 120 °C
+    value: Heated borosilicate glass covered with PET film
     confidence: sourced
     sources:
-    - taz1-infosheet
+    - taz1-page
+    - taz1-manual
+    - taz1-bom
   nozzle:
-    confidence: needs-source
-    note: The 2013 infosheet gives layer thickness 0.075–0.35 mm but not the fitted nozzle.
+    value: 0.35
+    display: 0.35 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - taz1-manual
+    - taz1-page
+    - taz1-bom
+    note: 'Manual: "ships with a standard 0.35mm nozzle".'
   filament:
     value: 3.0
     display: 3 mm standard
@@ -50,12 +76,20 @@ specs:
     confidence: sourced
     sources:
     - taz1-infosheet
-  hotend:
-    value: Budaschnozzle
+    - taz1-page
+  extruder:
+    value: Wade Reloaded geared extruder
     confidence: sourced
     sources:
+    - taz1-bom
+  hotend:
+    value: Budaschnozzle 2.0
+    confidence: sourced
+    sources:
+    - taz1-bom
     - taz1-infosheet
-    note: 'Infosheet: no-maintenance Budaschnozzle hot end.'
+    - taz1-page
+    note: The parts list gives the version.
   max_hotend_temp:
     value: 240
     display: 240 °C
@@ -63,6 +97,7 @@ specs:
     confidence: sourced
     sources:
     - taz1-infosheet
+    - taz1-page
   max_bed_temp:
     value: 120
     display: 120 °C
@@ -70,6 +105,13 @@ specs:
     confidence: sourced
     sources:
     - taz1-infosheet
+    - taz1-page
+  homing:
+    value: X, Y and Z home to their minimum ends, on mechanical switches
+    confidence: sourced
+    sources:
+    - taz1-firmware
+    - taz1-manual
   max_speed:
     value: 200
     display: 200 mm/s top print speed
@@ -77,11 +119,19 @@ specs:
     confidence: sourced
     sources:
     - taz1-infosheet
+    - taz1-page
   layer_height:
-    value: 0.075–0.35 mm
-    confidence: sourced
-    sources:
-    - taz1-infosheet
+    confidence: disputed
+    values:
+    - value: 0.075–0.35 mm
+      sources:
+      - taz1-infosheet
+      - taz1-page
+      note: Spec tables.
+    - value: 0.075–0.3 mm
+      sources:
+      - taz1-infosheet
+      note: Text of the same infosheet, which adds 0.75 mm with an optional 0.75 mm nozzle.
   weight:
     value: 11
     display: 11 kg (24.25 lb)
@@ -89,12 +139,75 @@ specs:
     confidence: sourced
     sources:
     - taz1-infosheet
+    - taz1-page
   footprint:
     value: 680 × 520 × 515 mm
     display: 680 × 520 × 515 mm overall (26.8 × 20.5 × 20.3 in)
     confidence: sourced
     sources:
     - taz1-infosheet
+    - taz1-page
+  connectivity:
+    value: USB (115200 baud)
+    confidence: sourced
+    sources:
+    - taz1-manual
+    - taz1-firmware
+    note: The LCD controller and its SD card slot came with the TAZ 2 (taz-changelog).
+electronics:
+  mainboard:
+    value: RAMBo (UltiMachine)
+    confidence: sourced
+    sources:
+    - taz1-bom
+    - taz1-manual
+  mcu:
+    value: ATmega2560
+    confidence: sourced
+    sources:
+    - taz1-rambo-bom
+  drivers:
+    value: soldered
+    display: Soldered, five Allegro A4982 on the board
+    confidence: sourced
+    sources:
+    - taz1-rambo-bom
+  display:
+    value: No display
+    confidence: sourced
+    sources:
+    - taz-changelog
+    note: The changelog lists the LCD controller as new on the TAZ 2.
+  motion:
+    value: 100.5 steps/mm on X and Y, 800 on Z and the extruder
+    confidence: sourced
+    sources:
+    - taz1-firmware
+  motor_current:
+    value: Digital setting 165 on X and Y, 220 on Z, 135 on the extruder
+    confidence: sourced
+    sources:
+    - taz1-firmware-adv
+    note: The firmware comment says 135 is about 0.75 A and 185 is about 1 A.
+  psu:
+    value: 12 V, 30 A
+    display: 12 V DC, 30 A
+    confidence: sourced
+    sources:
+    - taz1-bom
+    note: Mains input has a 115/230 V switch (taz1-manual).
+electronics_note: Five Soyo SY42STH47-1504A NEMA 17 motors. The Z axis runs on two M6 threaded rods, X and Y on GT2 belts
+  (taz1-bom).
+firmware:
+  mainboard:
+    name: Marlin
+    version: '2013-03-06'
+    config: TAZ/1.0/software/current/firmware/Marlin/Marlin/Configuration.h
+    rollback_file: taz-1-marlin-hex
+    confidence: sourced
+    sources:
+    - taz1-firmware
+    note: The version is the date in the configuration file. The ready-made image was compiled on 17 Apr 2015.
 model:
   status: wanted
 sources:
@@ -103,17 +216,58 @@ sources:
   url: https://download.lulzbot.com/TAZ/1.0/documentation/current/LulzBot_TAZ-Infosheet.pdf
   kind: manufacturer
   date: '2013-05-11'
+  note: Read 2026-12-23.
 - id: taz1-manual
   title: LulzBot TAZ user manual (2013)
   url: https://download.lulzbot.com/TAZ/1.0/documentation/current/LulzBot_TAZ-User_Manual-ebook.pdf
   kind: manufacturer
   date: '2013-07-29'
+  note: Read 2026-12-23.
 - id: reprap-ao101
   title: 'RepRap wiki: LulzBot/AO-101'
   url: https://reprap.org/wiki/LulzBot/AO-101
   kind: community
   date: '2013-05-31'
-  note: Says the AO-101 reached end of life in May 2013 and was replaced by the TAZ.
+  note: Says the AO-101 reached end of life in May 2013 and was replaced by the TAZ. Read 2026-12-23.
+- id: taz-changelog
+  title: LulzBot TAZ changelog, TAZ 1 to TAZ 6
+  url: https://devel.lulzbot.com/TAZ/TAZ_changelog.odt
+  kind: manufacturer
+  date: '2016-02-11'
+  note: LulzBot's own list of what changed from model to model. Read 2026-12-23.
+- id: taz1-page
+  title: lulzbot.com TAZ product page (archived 8 Jun 2013)
+  url: https://web.archive.org/web/20130608005701/http://www.lulzbot.com/?q=products/taz-3d-printer
+  kind: manufacturer
+  date: '2013-06-08'
+  note: Read 2026-12-23.
+- id: taz1-blog
+  title: 'LulzBot blog: The LulzBot TAZ Has Arrived (archived 8 Jun 2013)'
+  url: https://web.archive.org/web/20130608040659/http://www.lulzbot.com:80/?q=blog/lulzbot-taz-has-arrived
+  kind: manufacturer
+  date: 2013-05
+  note: No date on the post; it is the TAZ launch post and its first comment is from 24 May 2013. Read 2026-12-23.
+- id: taz1-bom
+  title: TAZ 1.0 bill of materials
+  url: https://download.lulzbot.com/TAZ/1.0/hardware/TAZ-BOM.ods
+  kind: manufacturer
+  note: Read 2026-12-23.
+- id: taz1-firmware
+  title: TAZ 1.0 Marlin configuration
+  url: https://download.lulzbot.com/TAZ/1.0/software/current/firmware/Marlin/Marlin/Configuration.h
+  kind: source-code
+  date: '2013-03-06'
+  note: Read 2026-12-23.
+- id: taz1-firmware-adv
+  title: TAZ 1.0 Marlin advanced configuration
+  url: https://download.lulzbot.com/TAZ/1.0/software/current/firmware/Marlin/Marlin/Configuration_adv.h
+  kind: source-code
+  note: Read 2026-12-23.
+- id: taz1-rambo-bom
+  title: RAMBo board parts list in the TAZ 1.0 release
+  url: https://download.lulzbot.com/TAZ/1.0/hardware/electronics/RAMBo/board/RAMBoBOM.ods
+  kind: manufacturer
+  note: Read 2026-12-23.
 - id: devel-copying
   title: devel.lulzbot.com COPYING (licence statement)
   url: https://devel.lulzbot.com/COPYING

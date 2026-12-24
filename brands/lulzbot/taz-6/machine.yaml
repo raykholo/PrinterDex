@@ -2,14 +2,15 @@ id: taz-6
 brand: lulzbot
 name: TAZ 6
 tagline: Self-leveling, self-cleaning, 280 × 280 × 250 mm
-summary: The sixth TAZ added self-leveling, nozzle self-cleaning, an integrated power supply and a modular tool head.
-  The server holds 6.0 through 6.03 releases.
+summary: The sixth TAZ added self-leveling, nozzle self-cleaning, an integrated power supply and a modular tool head. The
+  server holds 6.0 through 6.03 releases.
 released:
   value: 2016-05
   display: 17 May 2016
   confidence: sourced
   sources:
     - lulzbot-taz6
+  note: The changelog says the first half of 2016 (taz-changelog).
 predecessor: taz-5
 successor: taz-workhorse
 price:
@@ -19,18 +20,20 @@ price:
   sources:
     - lulzbot-taz6
 kinematics: cartesian-bed-y
-kinematics_note: Same TAZ layout assumed from the TAZ 1; not restated in the TAZ 6 pages.
+kinematics_note: The quick start guide has you plug in the Y-axis motor with the print surface at the front, and the manual
+  puts the belts under the Y-axis plate (taz6-quick-start, taz6-manual).
+frame: Aluminium extrusion (20 × 20 mm) with aluminium corner brackets
 key_facts:
   - value: 280 × 280 × 250
     label: build volume, mm
   - value: Auto
     label: leveling and nozzle cleaning
-  - value: 290 °C
-    label: max hot end
+  - value: 0.5 mm
+    label: nozzle fitted
 flags:
   open_hardware: full
-  open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0
-    (devel-copying); per-model release folders are on download.lulzbot.com (download-index).
+  open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0 (devel-copying);
+    per-model release folders are on download.lulzbot.com (download-index).
 specs:
   build_volume:
     value:
@@ -43,16 +46,20 @@ specs:
     sources:
       - taz6-specs
       - taz6-page
+      - taz6-spec-sheet
+    note: The firmware lets the head travel further than this, X -20 to 300, Y -20 to 303 and Z 0 to 270 (taz6-firmware).
   bed:
     value: Heated borosilicate glass with PEI
     confidence: sourced
     sources:
       - taz6-specs
   bed_levelling:
-    value: Automatic compensation with nozzle self-cleaning
+    value: 'Automatic: wipes the nozzle, then probes a metal washer at each bed corner'
     confidence: sourced
     sources:
+      - taz602-manual
       - taz6-specs
+    note: If a probe fails it wipes and probes again, up to three times.
   nozzle:
     value: 0.5
     display: 0.50 mm (beryllium copper)
@@ -60,6 +67,8 @@ specs:
     confidence: sourced
     sources:
       - taz6-specs
+      - taz6-manual
+      - taz6-spec-sheet
   filament:
     value: 2.85
     display: 2.85 mm
@@ -67,6 +76,8 @@ specs:
     confidence: sourced
     sources:
       - taz6-specs
+      - taz6-manual
+      - taz6-spec-sheet
   extruder:
     value: TAZ Single Extruder Tool Head v2.1
     confidence: sourced
@@ -77,32 +88,63 @@ specs:
     confidence: sourced
     sources:
       - taz6-specs
+      - taz6-bom
+    note: The spec sheet calls it "LulzBot v2 All Metal Hot End" (taz6-spec-sheet).
   max_hotend_temp:
-    value: 290
-    display: 290 °C
     unit: °C
-    confidence: sourced
-    sources:
-      - taz6-specs
+    confidence: disputed
+    values:
+      - value: 290
+        display: 290 °C
+        sources:
+          - taz6-specs
+          - taz6-spec-sheet
+      - value: 300
+        display: 300 °C
+        sources:
+          - taz6-manual
+          - taz602-manual
+    note: The firmware cuts off at 305 °C (taz6-firmware).
   max_bed_temp:
-    value: 120
-    display: 120 °C
     unit: °C
+    confidence: disputed
+    values:
+      - value: 120
+        display: 120 °C
+        sources:
+          - taz6-specs
+          - taz6-spec-sheet
+      - value: 125
+        display: 125 °C
+        sources:
+          - taz6-manual
+      - value: 135
+        display: 135 °C
+        sources:
+          - taz602-manual
+  homing:
+    value: X and Z home to their minimum ends, Y to its maximum end
     confidence: sourced
     sources:
-      - taz6-specs
+      - taz6-firmware
   max_speed:
-    value: 200
-    display: 200 mm/s (non-printing moves, firmware limit)
     unit: mm/s
-    confidence: sourced
-    sources:
-      - taz6-specs
+    confidence: disputed
+    values:
+      - value: 200
+        display: 200 mm/s (non-printing moves, firmware limit)
+        sources:
+          - taz6-specs
+      - value: 300
+        display: 300 mm/s maximum movement speed
+        sources:
+          - taz6-spec-sheet
   layer_height:
     value: 0.05–0.4 mm
     confidence: sourced
     sources:
       - taz6-specs
+      - taz6-spec-sheet
   weight:
     value: 14.97
     display: 14.97 kg (33 lb), without a spool
@@ -110,30 +152,90 @@ specs:
     confidence: sourced
     sources:
       - taz6-specs
+      - taz6-spec-sheet
   footprint:
-    value: 820 × 655 × 520 mm
-    display: 82 × 65.5 × 52 cm
-    confidence: sourced
-    sources:
-      - taz6-specs
+    confidence: disputed
+    values:
+      - value: 820 × 655 × 520 mm
+        display: 82 × 65.5 × 52 cm
+        sources:
+          - taz6-specs
+      - value: 820 × 630 × 520 mm
+        display: 82 × 63 × 52 cm, with reel
+        sources:
+          - taz6-spec-sheet
+        note: From the drawing. The table in the same sheet gives an 82 × 65.5 cm footprint.
   connectivity:
     value: USB serial and an included 8 GB SD card
     confidence: sourced
     sources:
       - taz6-specs
+      - taz6-spec-sheet
+    note: The firmware talks at 250000 baud (taz6-firmware).
 electronics:
   mainboard:
     value: RAMBo
+    display: RAMBo 1.3L (6.0), RAMBo 1.4L (6.03)
     confidence: sourced
     sources:
       - taz6-manual
-    note: 'Manual: "The RAMBo control electronics currently only supports two hot ends."'
+      - taz6-bom
+      - taz603-bom
+    note: The board versions are from the parts lists.
+  mcu:
+    value: ATmega2560
+    confidence: sourced
+    sources:
+      - taz6-rambo-bom
+  drivers:
+    value: soldered
+    display: Soldered, five Allegro A4982 on the board
+    confidence: sourced
+    sources:
+      - taz6-rambo-bom
+  display:
+    value: RepRapDiscount Full Graphic Smart Controller
+    display: Graphic LCD (RepRapDiscount Full Graphic Smart Controller)
+    confidence: sourced
+    sources:
+      - taz6-bom
+      - taz6-firmware
+  probe:
+    value: The nozzle itself, by electrical contact with washers at the four bed corners
+    confidence: sourced
+    sources:
+      - taz602-manual
+  motion:
+    value: 100.5 steps/mm on X and Y, 1600 on Z, 830 on the extruder
+    confidence: sourced
+    sources:
+      - taz6-firmware
+  motor_current:
+    value: Digital setting 175 on X and Y, 200 on Z, 135 on the extruder
+    confidence: sourced
+    sources:
+      - taz6-firmware-adv
+    note: The firmware comment says 135 is about 0.75 A and 185 is about 1 A.
+  psu:
+    value: 24 V, 21 A
+    display: 24 V DC, 21 A, 500 W (Mean Well RSP-500-24)
+    confidence: sourced
+    sources:
+      - taz6-spec-sheet
+      - taz6-bom
+    note: Built into the printer. Mains input is 100–240 V AC.
+electronics_note: Five Moons' MS17HD6P4150 NEMA 17 motors, Misumi lead screws on Z and 12 mm smooth rods on X (taz6-bom).
 firmware:
   mainboard:
     name: Marlin
+    version: 1.0.2.22
+    config: TAZ/6.02/software/firmware/Marlin_Oliveoil_Tilapia_v1.0.2.22_60d344d/Marlin/Configuration.h
+    rollback_file: taz-6-marlin-1-0-2-22-hex
     confidence: sourced
     sources:
+      - taz6-firmware
       - taz6-specs
+    note: 1.0.2.22 is in the 6.02 and 6.03 releases. Release 6.0 had 1.0.2.19 and release 6.01 had 1.0.2.20.
 model:
   status: wanted
 sources:
@@ -142,28 +244,79 @@ sources:
     url: https://lulzbot.com/learn/lulzbot-taz-6-desktop-3d-printer-available-today
     kind: manufacturer
     date: '2016-05-17'
+    note: Read 2026-12-23.
   - id: taz6-page
     title: lulzbot.com TAZ 6 product page (archived 19 Jan 2022)
     url: https://web.archive.org/web/20220119011220/https://www.lulzbot.com/store/printers/lulzbot-taz-6
     kind: manufacturer
     date: '2022-01-19'
+    note: Read 2026-12-23.
   - id: taz6-specs
-    title: lulzbot.com TAZ 6 specifications (archived 19 Jan 2022)
-    url: https://web.archive.org/web/20220119011220/https://www.lulzbot.com/store/printers/lulzbot-taz-6/specifications
+    title: lulzbot.com TAZ 6 specifications (archived 22 Jan 2021)
+    url: https://web.archive.org/web/20210122125018/https://www.lulzbot.com/store/printers/lulzbot-taz-6/specifications
     kind: manufacturer
-    date: '2022-01-19'
+    date: '2021-01-22'
+    note: Read 2026-12-23.
   - id: taz6-manual
     title: LulzBot TAZ 6 manual
     url: https://download.lulzbot.com/TAZ/6.0/documentation/manual/TAZ-6-Manual.pdf
     kind: manufacturer
     date: '2016-03-22'
+    note: Read 2026-12-23.
+  - id: taz-changelog
+    title: LulzBot TAZ changelog, TAZ 1 to TAZ 6
+    url: https://devel.lulzbot.com/TAZ/TAZ_changelog.odt
+    kind: manufacturer
+    date: '2016-02-11'
+    note: LulzBot's own list of what changed from model to model. Read 2026-12-23.
+  - id: taz602-manual
+    title: LulzBot TAZ 6 manual, revision 6.02
+    url: https://download.lulzbot.com/TAZ/6.03/documentation/manual/9780989378482_interior_r6.02.pdf
+    kind: manufacturer
+    date: 2017
+    note: Read 2026-12-23.
+  - id: taz6-quick-start
+    title: TAZ 6 quick start guide, unboxing
+    url: https://download.lulzbot.com/TAZ/6.03/documentation/guide/PDFs_for_web/TAZ_6_QSG_Unboxing_WEB.pdf
+    kind: manufacturer
+    note: Read 2026-12-23.
+  - id: taz6-spec-sheet
+    title: LulzBot TAZ 6 spec sheet
+    url: https://download.lulzbot.com/TAZ/6.02/documentation/Spec_Sheet/TAZ6_SpecSheet_FINAL.pdf
+    kind: manufacturer
+    date: '2018-09-05'
+    note: Read 2026-12-23.
+  - id: taz6-bom
+    title: TAZ 6.0 bill of materials
+    url: https://download.lulzbot.com/TAZ/6.0/production_docs/TAZ6-BOM.ods
+    kind: manufacturer
+    note: Read 2026-12-23.
+  - id: taz603-bom
+    title: TAZ 6.03 bill of materials
+    url: https://download.lulzbot.com/TAZ/6.03/production_docs/BoM_KT-PR0041NA_OCA.ods
+    kind: manufacturer
+    note: Read 2026-12-23.
+  - id: taz6-firmware
+    title: TAZ 6 Marlin configuration (1.0.2.22)
+    url: https://download.lulzbot.com/TAZ/6.02/software/firmware/Marlin_Oliveoil_Tilapia_v1.0.2.22_60d344d/Marlin/Configuration.h
+    kind: source-code
+    note: Read 2026-12-23.
+  - id: taz6-firmware-adv
+    title: TAZ 6 Marlin advanced configuration (1.0.2.22)
+    url: https://download.lulzbot.com/TAZ/6.02/software/firmware/Marlin_Oliveoil_Tilapia_v1.0.2.22_60d344d/Marlin/Configuration_adv.h
+    kind: source-code
+    note: Read 2026-12-23.
+  - id: taz6-rambo-bom
+    title: RAMBo 1.3L board parts list in the TAZ 6.0 release
+    url: https://download.lulzbot.com/TAZ/6.0/production_parts/electronics/RAMBo/board/RAMBoBOM.ods
+    kind: manufacturer
+    note: Read 2026-12-23.
   - id: devel-copying
     title: devel.lulzbot.com COPYING (licence statement)
     url: https://devel.lulzbot.com/COPYING
     kind: manufacturer
     date: '2014-09-26'
-    note: '"Unless otherwise noted, all files in this archive are licensed under the GPLv3 and/or CC BY SA 4.0." Read
-      2026-12-20.'
+    note: '"Unless otherwise noted, all files in this archive are licensed under the GPLv3 and/or CC BY SA 4.0." Read 2026-12-20.'
   - id: download-index
     title: download.lulzbot.com top-level index
     url: https://download.lulzbot.com/

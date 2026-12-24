@@ -2,20 +2,37 @@ id: taz-3
 brand: lulzbot
 name: TAZ 3
 tagline: The 24 V TAZ, with a faster-heating bed
-summary: The third TAZ, with a 24 V power supply for a faster-heating bed. It kept the 298 × 275 × 250 mm build area and the
-  3 mm filament of its predecessors. The download server holds both a 3.0 and a 3.1 release.
+summary: The third TAZ, which moved from a 12 V to a 24 V power supply and got a better heat pad for a faster-heating bed.
+  It kept the 298 × 275 × 250 mm build area and the 3 mm filament of the TAZ 2. The download server holds a 3.0 and a 3.1
+  release.
 released:
   value: 2013-12
-  display: Dec 2013 (first shipping report)
+  display: Dec 2013
   confidence: sourced
   sources:
+  - taz-changelog
   - 3dpi-taz3
-  note: 3D Printing Industry reported it shipping on 20 Dec 2013. Other coverage dates the press release to 8 Jan 2014; a
-    launch day is wanted.
+  - taz3-page
+  note: The product page archived on 20 Dec 2013 has a shipping note dated 17 Dec 2013. 3D Printing Industry reported it shipping
+    on 20 Dec 2013. A launch day is wanted.
 predecessor: taz-2
 successor: taz-4
+price:
+  value: 2195
+  display: US$2,195 (Dec 2013)
+  confidence: sourced
+  sources:
+  - taz3-page
+  - 3dpi-taz3
 kinematics: cartesian-bed-y
-kinematics_note: Same TAZ layout assumed from the TAZ 1; not restated in the TAZ 3 sources.
+kinematics_note: The 3.0 manual treats connecting the print surface as part of fitting the Y axis (taz30-manual), and the
+  TAZ 2.1 manual says the bed moves in Y.
+frame: Aluminium extrusion (20 × 20 mm) joined by laser-cut connectors
+key_facts:
+- value: 24 V
+  label: power supply
+- value: 298 × 275 × 250
+  label: build volume, mm
 flags:
   open_hardware: full
   open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0 (devel-copying);
@@ -31,7 +48,21 @@ specs:
     confidence: sourced
     sources:
     - 3dpi-taz3
+    - taz3-page
+    - taz3-firmware
     note: The 3.1 manual gives bed travel as X 298, Y 280 in the configuration wizard.
+  bed:
+    value: Heated borosilicate glass covered with PET film
+    confidence: sourced
+    sources:
+    - taz3-page
+    note: The parts list gives a 24 V, 360 W silicone heater (taz3-bom).
+  bed_levelling:
+    value: By hand, on springs
+    confidence: sourced
+    sources:
+    - taz3-checklist
+    note: The factory checklist asks whether the "bed leveling springs/posts" are in place.
   nozzle:
     value: 0.35
     display: 0.35 mm default
@@ -39,6 +70,8 @@ specs:
     confidence: sourced
     sources:
     - taz31-manual
+    - taz3-page
+    - taz3-bom
     note: 'Manual: "The default nozzle size on the TAZ hot end is 0.35mm."'
   filament:
     value: 3.0
@@ -47,6 +80,33 @@ specs:
     confidence: sourced
     sources:
     - 3dpi-taz3
+    - taz3-page
+  hotend:
+    value: Budaschnozzle 2.0c
+    confidence: sourced
+    sources:
+    - taz3-bom
+    - taz3-page
+    note: The parts list gives the version.
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - taz3-page
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - taz3-page
+  homing:
+    value: X, Y and Z home to their minimum ends, on switches
+    confidence: sourced
+    sources:
+    - taz3-firmware
   max_speed:
     value: 200
     display: 200 mm/s top print speed
@@ -54,17 +114,92 @@ specs:
     confidence: sourced
     sources:
     - 3dpi-taz3
+    - taz3-page
   layer_height:
     value: 0.075–0.35 mm
     confidence: sourced
     sources:
     - 3dpi-taz3
+    - taz3-page
+  weight:
+    value: 11
+    display: 11 kg (24.25 lb)
+    unit: kg
+    confidence: sourced
+    sources:
+    - taz3-page
   footprint:
     value: 680 × 520 × 515 mm
     display: 680 × 520 × 515 mm overall
     confidence: sourced
     sources:
     - 3dpi-taz3
+    - taz3-page
+  connectivity:
+    value: USB (115200 baud), plus LCD controller with SD card reader
+    confidence: sourced
+    sources:
+    - taz31-manual
+    - taz3-page
+    - taz3-bom
+electronics:
+  mainboard:
+    value: RAMBo (UltiMachine)
+    confidence: sourced
+    sources:
+    - taz3-bom
+    - taz3-firmware
+    note: The firmware names itself for RAMBo 1.2e. The 3.1 parts list notes 1.2c boards on order.
+  mcu:
+    value: ATmega2560
+    confidence: sourced
+    sources:
+    - taz3-rambo-bom
+  drivers:
+    value: soldered
+    display: Soldered, five Allegro A4982 on the board
+    confidence: sourced
+    sources:
+    - taz3-rambo-bom
+  display:
+    value: RepRapDiscount Full Graphic Smart Controller
+    display: Graphic LCD (RepRapDiscount Full Graphic Smart Controller)
+    confidence: sourced
+    sources:
+    - taz3-bom
+    - taz3-firmware
+  motion:
+    value: 100.5 steps/mm on X and Y, 800 on Z and the extruder
+    confidence: sourced
+    sources:
+    - taz3-firmware
+  motor_current:
+    value: Digital setting 175 on X and Y, 220 on Z, 135 on the extruder
+    confidence: sourced
+    sources:
+    - taz3-firmware-adv
+    note: The firmware comment says 135 is about 0.75 A and 185 is about 1 A.
+  psu:
+    value: 24 V, 15 A
+    display: 24 V DC, 15 A
+    confidence: sourced
+    sources:
+    - taz3-bom
+    - taz-changelog
+    - taz3-page
+    note: The changelog and the product page say 24 V. The current is from the parts list, which gives it the part number
+      S-360-12, the same as the 12 V supply of the TAZ 2. Mains input is 110–220 V AC (taz3-page).
+electronics_note: Soyo SY42STH47-1504A NEMA 17 motors. The Z axis runs on M6 threaded rods, X and Y on GT2 belts (taz3-bom).
+firmware:
+  mainboard:
+    name: Marlin
+    version: MendelMax_2-0_RAMBo_1-2e_GLCD_v1_24V
+    config: TAZ/3.1/software/current/firmware/marlin_taz/Marlin/Configuration.h
+    confidence: sourced
+    sources:
+    - taz3-firmware
+    note: The version is the text LulzBot put in the configuration file. LulzBot published the source only; no ready-made
+      firmware image was found in the 3.0 or 3.1 folders.
 model:
   status: wanted
 sources:
@@ -73,12 +208,57 @@ sources:
   url: https://3dprintingindustry.com/news/taz-3-3d-printer-good-enough-get-spin-21560/
   kind: review
   date: '2013-12-20'
-  note: Includes the spec list and says the TAZ 3 was shipping.
+  note: Includes the spec list and says the TAZ 3 was shipping. Read 2026-12-23.
 - id: taz31-manual
   title: LulzBot TAZ 3.1 user manual
   url: https://download.lulzbot.com/TAZ/3.1/documentation/2014Q1/LulzBot_TAZ_3.1-User_Manual-ebook.pdf
   kind: manufacturer
   date: '2014-01-07'
+  note: Read 2026-12-23.
+- id: taz-changelog
+  title: LulzBot TAZ changelog, TAZ 1 to TAZ 6
+  url: https://devel.lulzbot.com/TAZ/TAZ_changelog.odt
+  kind: manufacturer
+  date: '2016-02-11'
+  note: LulzBot's own list of what changed from model to model. Read 2026-12-23.
+- id: taz3-page
+  title: lulzbot.com TAZ 3 product page (archived 20 Dec 2013)
+  url: https://web.archive.org/web/20131220013600/http://www.lulzbot.com:80/products/lulzbot-taz-3-3d-printer
+  kind: manufacturer
+  date: '2013-12-20'
+  note: Read 2026-12-23.
+- id: taz30-manual
+  title: LulzBot TAZ 3.0 user manual
+  url: https://download.lulzbot.com/TAZ/3.0/documentation/current/LulzBot_TAZ_3.0-User_Manual-ebook.pdf
+  kind: manufacturer
+  date: 2013
+  note: Read 2026-12-23.
+- id: taz3-bom
+  title: TAZ 3.1 bill of materials
+  url: https://download.lulzbot.com/TAZ/3.1/production_docs/TAZ-BOM-version3.1.ods
+  kind: manufacturer
+  note: Read 2026-12-23.
+- id: taz3-checklist
+  title: TAZ 3.0 factory quality checklist
+  url: https://download.lulzbot.com/TAZ/3.0/production_docs/quality_checklist_3.0.pdf
+  kind: manufacturer
+  note: Read 2026-12-23.
+- id: taz3-firmware
+  title: TAZ 3.1 Marlin configuration
+  url: https://download.lulzbot.com/TAZ/3.1/software/current/firmware/marlin_taz/Marlin/Configuration.h
+  kind: source-code
+  date: '2013-12-16'
+  note: Read 2026-12-23.
+- id: taz3-firmware-adv
+  title: TAZ 3.1 Marlin advanced configuration
+  url: https://download.lulzbot.com/TAZ/3.1/software/current/firmware/marlin_taz/Marlin/Configuration_adv.h
+  kind: source-code
+  note: Read 2026-12-23.
+- id: taz3-rambo-bom
+  title: RAMBo board parts list in the TAZ 3.1 release
+  url: https://download.lulzbot.com/TAZ/3.1/production_parts/electronics/RAMBo/board/RAMBoBOM.ods
+  kind: manufacturer
+  note: Read 2026-12-23.
 - id: devel-copying
   title: devel.lulzbot.com COPYING (licence statement)
   url: https://devel.lulzbot.com/COPYING

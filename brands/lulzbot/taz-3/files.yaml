@@ -1,0 +1,67 @@
+files:
+  - id: taz-3-manual
+    name: "LulzBot_TAZ_3.1-User_Manual-ebook.pdf"
+    kind: manual
+    description: "User manual for the last TAZ 3 release (3.1)"
+    status: archived
+    sha256: 6a5c01a4875c04126afae5b431d2170ba4005f568232f5038f01e2c54d455024
+    size: 13661731
+    licence: CC-BY-SA-3.0
+    licence_note: "The manual says so on its copyright page. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/3.1/documentation/2014Q1/LulzBot_TAZ_3.1-User_Manual-ebook.pdf"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/3.1/documentation/2014Q1/LulzBot_TAZ_3.1-User_Manual-ebook.pdf" }
+  - id: taz-3-bom
+    name: "TAZ-BOM-3.1.pdf"
+    kind: hardware
+    description: "Bill of materials for release 3.1 (PDF)"
+    status: archived
+    sha256: 6553ff9aebd0ddc52fcfe586048ed9f6c5a3c95f31403570f4a9ccbff70588ca
+    size: 160585
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/3.1/production_docs/TAZ-BOM-3.1.pdf"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/3.1/production_docs/TAZ-BOM-3.1.pdf" }
+  - id: taz-3-bom-ods
+    name: "TAZ-BOM-version3.1.ods"
+    kind: hardware
+    description: "Bill of materials for release 3.1 with makers and part numbers (OpenDocument spreadsheet)"
+    status: archived
+    sha256: ee876401bd9ca45cedc452516fc9918f673ab71eff93a7221f4083eed8b11181
+    size: 35608
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/3.1/production_docs/TAZ-BOM-version3.1.ods"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/3.1/production_docs/TAZ-BOM-version3.1.ods" }
+  - id: taz-3-marlin-config
+    name: "Configuration.h"
+    kind: config
+    description: "The stock Marlin configuration for the 24 V TAZ 3. The rest of the source is in the same folder, unpacked; there is no single archive of it."
+    status: archived
+    sha256: ec3995cc212e5b5ffab437bfb3c96cfea91bc11705adb90b8ddee583886564c8
+    size: 24863
+    licence: GPL-3.0
+    licence_note: "Marlin, as changed by Aleph Objects."
+    origin_url: "https://download.lulzbot.com/TAZ/3.1/software/current/firmware/marlin_taz/Marlin/Configuration.h"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/3.1/software/current/firmware/marlin_taz/Marlin/Configuration.h" }
+  - id: taz-3-slic3r
+    name: "medium_ABS_no-support_pt35nzl_pt22layer.ini"
+    kind: profile
+    description: "Slic3r profile for ABS, 0.35 mm nozzle, 0.22 mm layers. A fast profile is in the same folder."
+    status: archived
+    sha256: a4298f9bd4f521935ccad84a9bec1262fb574045e8a9a0c5bb9ded6543c1485b
+    size: 3262
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/3.1/software/current/slic3r/config/medium_ABS_no-support_pt35nzl_pt22layer.ini"
+    retrieved: "2026-12-22"
+    verified: "Opened. It sets both temperatures to 0, so set them yourself."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/3.1/software/current/slic3r/config/medium_ABS_no-support_pt35nzl_pt22layer.ini" }

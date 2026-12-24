@@ -2,18 +2,42 @@ id: taz-5
 brand: lulzbot
 name: TAZ 5
 tagline: The TAZ with the 300 °C Hexagon hot end
-summary: The fifth TAZ, released in February 2015 with the Hexagon all-metal hot end, which reaches 300 °C. The build area
-  stayed at 298 × 275 × 250 mm. The download server has 5.0, 5.0.1 and a 0.5 mm-nozzle 5.0 folder.
+summary: The fifth TAZ, released in February 2015 with the all-metal Hexagon hot end, which reaches 300 °C, and a PEI bed
+  surface. The build area stayed at 298 × 275 × 250 mm. It shipped with a 0.35 mm nozzle at first and a 0.5 mm nozzle later.
+  The download server has 5.0, 5.0.1 and a 0.5 mm-nozzle 5.0 folder.
 released:
   value: 2015-02
   display: 12 Feb 2015
   confidence: sourced
   sources:
   - lulzbot-taz5
+  - taz-changelog
 predecessor: taz-4
 successor: taz-6
+price:
+  value: 2200
+  display: US$2,200 (Feb 2015)
+  confidence: sourced
+  sources:
+  - taz5-page
+variants:
+- id: nozzle-0-5
+  name: TAZ 5 with 0.5 mm nozzle
+  differences: Later production (release folders 5.0_0.5noz and 5.0.1). LulzBot changed the fitted nozzle from 0.35 mm to
+    0.5 mm during the run. The parts lists of these releases also give a 24 V, 500 W power supply in place of the 400 W one.
+  sources:
+  - taz-changelog
+  - taz501-manual
+  - taz5-bom-0-5
+  - taz501-bom
 kinematics: cartesian-bed-y
-kinematics_note: Same TAZ layout assumed from the TAZ 1; not restated in the TAZ 5 sources.
+kinematics_note: The quick start guide calls the print bed assembly the "Y axis" (taz5-quick-start).
+frame: Black aluminium extrusion (20 × 20 mm) joined by laser-cut connectors
+key_facts:
+- value: 298 × 275 × 250
+  label: build volume, mm
+- value: 300 °C
+  label: max hot end
 flags:
   open_hardware: full
   open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0 (devel-copying);
@@ -29,19 +53,53 @@ specs:
     confidence: sourced
     sources:
     - lulzbot-taz5
+    - taz5-page
+    - taz5-firmware
+  bed:
+    value: Heated borosilicate glass with PEI
+    confidence: sourced
+    sources:
+    - taz5-page
+    - taz-changelog
+    - taz5-bom
+  bed_levelling:
+    value: No automatic levelling
+    confidence: sourced
+    sources:
+    - taz-changelog
+    note: The changelog lists automatic levelling as new on the TAZ 6.
   nozzle:
     value: 0.35
-    display: 0.35 mm default
+    display: 0.35 mm at first, 0.5 mm in later production
     unit: mm
     confidence: sourced
     sources:
     - taz5-manual
-    note: 'Manual: "The TAZ ships with a 0.35mm nozzle."'
+    - taz5-page
+    - taz5-bom
+    - taz-changelog
+    note: The 5.0 manual says "The TAZ ships with a 0.35mm nozzle"; the 5.0.1 manual says 0.5 mm (taz501-manual). The changelog
+      says LulzBot changed it mid run.
+  filament:
+    value: 3.0
+    display: 3 mm standard
+    unit: mm
+    confidence: sourced
+    sources:
+    - taz5-page
+    - taz5-bom
+  extruder:
+    value: Wade geared extruder, version for the Hexagon hot end
+    confidence: sourced
+    sources:
+    - taz5-bom
   hotend:
     value: LulzBot Hexagon
     confidence: sourced
     sources:
     - lulzbot-taz5
+    - taz5-page
+    - taz5-bom
   max_hotend_temp:
     value: 300
     display: 300 °C
@@ -49,6 +107,20 @@ specs:
     confidence: sourced
     sources:
     - lulzbot-taz5
+    - taz5-page
+    - taz-changelog
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - taz5-page
+  homing:
+    value: X, Y and Z home to their minimum ends, on switches
+    confidence: sourced
+    sources:
+    - taz5-firmware
   max_speed:
     value: 200
     display: 200 mm/s top print speed
@@ -56,11 +128,105 @@ specs:
     confidence: sourced
     sources:
     - lulzbot-taz5
+    - taz5-page
   layer_height:
     value: 0.075–0.35 mm
     confidence: sourced
     sources:
     - lulzbot-taz5
+    - taz5-page
+  weight:
+    value: 11
+    display: 11 kg (24.25 lb)
+    unit: kg
+    confidence: sourced
+    sources:
+    - taz5-page
+  footprint:
+    value: 680 × 520 × 515 mm
+    display: 680 × 520 × 515 mm overall (26.8 × 20.5 × 20.3 in)
+    confidence: sourced
+    sources:
+    - taz5-page
+  connectivity:
+    value: USB (115200 baud), plus LCD controller with SD card
+    confidence: sourced
+    sources:
+    - taz5-page
+    - taz501-manual
+    - taz5-firmware
+electronics:
+  mainboard:
+    value: RAMBo 1.3L (UltiMachine)
+    confidence: sourced
+    sources:
+    - taz5-bom
+    - taz5-test
+  mcu:
+    value: ATmega2560
+    confidence: sourced
+    sources:
+    - taz6-rambo-bom
+    note: From the parts list of the same RAMBo 1.3L board in the TAZ 6.0 release.
+  drivers:
+    value: soldered
+    display: Soldered, five Allegro A4982 on the board
+    confidence: sourced
+    sources:
+    - taz6-rambo-bom
+    note: From the parts list of the same RAMBo 1.3L board in the TAZ 6.0 release.
+  display:
+    value: RepRapDiscount Full Graphic Smart Controller
+    display: Graphic LCD (RepRapDiscount Full Graphic Smart Controller)
+    confidence: sourced
+    sources:
+    - taz5-bom
+    - taz5-firmware
+  motion:
+    confidence: disputed
+    values:
+    - value: 100.5 steps/mm on X and Y, 1600 on Z, 850 on the extruder
+      sources:
+      - taz5-firmware
+      note: Source in the 5.0 release (2015 Q1).
+    - value: 100.5 steps/mm on X and Y, 400 on Z
+      sources:
+      - taz5-test
+      note: Factory test record of the 5.0 release, which also names Marlin 2015-Q1.
+    note: The two also differ in Z microsteps. Later releases keep 1600 on Z and use 800 (2015 Q3) and 833 (1.0.0.1) on the
+      extruder.
+  motor_current:
+    confidence: disputed
+    values:
+    - value: Digital setting 175 on X and Y, 240 on Z, 135 on the extruder
+      sources:
+      - taz5-firmware-adv
+    - value: Digital setting 175 on X and Y, 220 on Z
+      sources:
+      - taz5-test
+    note: The firmware comment says 135 is about 0.75 A and 185 is about 1 A.
+  psu:
+    value: 24 V, 400 W
+    display: 24 V DC, 400 W at first, 500 W in later production
+    confidence: sourced
+    sources:
+    - taz5-bom
+    - taz-changelog
+    note: The parts lists of the 0.5 mm nozzle releases give a 24 V, 500 W supply (taz5-bom-0-5, taz501-bom). Mains input
+      is 100–240 V AC (taz5-page).
+electronics_note: Five SY42STH47-1504A NEMA 17 motors. The Z axis runs on Misumi 12 mm lead screws with resin nuts (taz5-bom).
+firmware:
+  mainboard:
+    name: Marlin
+    version: 2015-Q1
+    config: TAZ/5.0/software/2015Q1/firmware/Marlin_2015Q1_TAZ5/Configuration.h
+    rollback_file: taz-5-marlin-1-0-0-1-hex
+    confidence: sourced
+    sources:
+    - taz5-test
+    - taz5-firmware
+    note: The first machines had 2015-Q1. No ready-made 2015-Q1 image was found in the 5.0 folder. The file here is LulzBot's
+      last one, 1.0.0.1 from 2016; the 2015 Q3 image is in the files list too.
 model:
   status: wanted
 sources:
@@ -69,11 +235,73 @@ sources:
   url: https://lulzbot.com/learn/introducing-the-lulzbot-taz-5
   kind: manufacturer
   date: '2015-02-12'
+  note: Read 2026-12-23.
 - id: taz5-manual
   title: LulzBot TAZ 5 user manual
   url: https://download.lulzbot.com/TAZ/5.0/documentation/manual/9780989378475_interior.pdf
   kind: manufacturer
   date: '2015-01-28'
+  note: Read 2026-12-23.
+- id: taz-changelog
+  title: LulzBot TAZ changelog, TAZ 1 to TAZ 6
+  url: https://devel.lulzbot.com/TAZ/TAZ_changelog.odt
+  kind: manufacturer
+  date: '2016-02-11'
+  note: LulzBot's own list of what changed from model to model. Read 2026-12-23.
+- id: taz5-page
+  title: lulzbot.com TAZ 5 product page (archived 20 Feb 2015)
+  url: https://web.archive.org/web/20150220143235/https://www.lulzbot.com/products/lulzbot-taz-5-3d-printer
+  kind: manufacturer
+  date: '2015-02-20'
+  note: Read 2026-12-23.
+- id: taz501-manual
+  title: LulzBot TAZ 5 user manual, release 5.0.1
+  url: https://download.lulzbot.com/TAZ/5.0.1/documentation/Manual/Manual.pdf
+  kind: manufacturer
+  date: '2015-09-10'
+  note: Read 2026-12-23.
+- id: taz5-quick-start
+  title: TAZ 5 quick start guide, release 5.0.1
+  url: https://download.lulzbot.com/TAZ/5.0.1/documentation/Quick_Start_Guide/final/quick_start_guide.pdf
+  kind: manufacturer
+  date: '2015-09-15'
+  note: Read 2026-12-23.
+- id: taz5-bom
+  title: TAZ 5.0 bill of materials
+  url: https://download.lulzbot.com/TAZ/5.0/production_docs/TAZ-BOM-Juniper_1500order.ods
+  kind: manufacturer
+  note: Read 2026-12-23.
+- id: taz5-bom-0-5
+  title: TAZ 5.0 (0.5 mm nozzle) bill of materials
+  url: https://download.lulzbot.com/TAZ/5.0_0.5noz/production_docs/TAZ-BOM-juniperberry_1500order.ods
+  kind: manufacturer
+  note: Read 2026-12-23.
+- id: taz501-bom
+  title: TAZ 5.0.1 bill of materials
+  url: https://download.lulzbot.com/TAZ/5.0.1/production_docs/TAZ-BOM-juniperbush_3000order.ods
+  kind: manufacturer
+  note: Read 2026-12-23.
+- id: taz5-test
+  title: TAZ 5.0 factory test record (blank form)
+  url: https://download.lulzbot.com/TAZ/5.0/production_docs/TestAcceptanceRecord_5.0.pdf
+  kind: manufacturer
+  date: '2015-01-29'
+  note: Read 2026-12-23.
+- id: taz5-firmware
+  title: TAZ 5.0 Marlin configuration (2015 Q1)
+  url: https://download.lulzbot.com/TAZ/5.0/software/2015Q1/firmware/Marlin_2015Q1_TAZ5/Configuration.h
+  kind: source-code
+  note: Read 2026-12-23.
+- id: taz5-firmware-adv
+  title: TAZ 5.0 Marlin advanced configuration (2015 Q1)
+  url: https://download.lulzbot.com/TAZ/5.0/software/2015Q1/firmware/Marlin_2015Q1_TAZ5/Configuration_adv.h
+  kind: source-code
+  note: Read 2026-12-23.
+- id: taz6-rambo-bom
+  title: RAMBo 1.3L board parts list in the TAZ 6.0 release
+  url: https://download.lulzbot.com/TAZ/6.0/production_parts/electronics/RAMBo/board/RAMBoBOM.ods
+  kind: manufacturer
+  note: Read 2026-12-23.
 - id: devel-copying
   title: devel.lulzbot.com COPYING (licence statement)
   url: https://devel.lulzbot.com/COPYING

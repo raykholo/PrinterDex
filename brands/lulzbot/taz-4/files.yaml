@@ -1,0 +1,108 @@
+files:
+  - id: taz-4-manual
+    name: "TAZ_4_Manual.pdf"
+    kind: manual
+    description: "The last TAZ 4 user manual"
+    status: archived
+    sha256: 80d286f7f3ea3988170cad239ead02aee3eaa030c4a0e3a02916a511e01da790
+    size: 14731773
+    licence: CC-BY-SA-4.0
+    licence_note: "The manual says so on its copyright page. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/4.0/documentation/current/manual/TAZ_4_Manual.pdf"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/4.0/documentation/current/manual/TAZ_4_Manual.pdf" }
+  - id: taz-4-quick-start
+    name: "quick_start_guide_rev5.pdf"
+    kind: docs
+    description: "Quick start guide, revision 5"
+    status: archived
+    sha256: 6d14dc5e7f6be033b41a5413ebc62d7a1eb828fd75adfbfb0484b705d441887c
+    size: 34354869
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/4.0/documentation/current/setup_guide/quick_start_guide_rev5.pdf"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/4.0/documentation/current/setup_guide/quick_start_guide_rev5.pdf" }
+  - id: taz-4-bom
+    name: "TAZ-BOM-Guava.ods"
+    kind: hardware
+    description: "Bill of materials (OpenDocument spreadsheet). Guava was the working name of the TAZ 4."
+    status: archived
+    sha256: 666ca7716cdf9a6b258a5be05fb4820299b034bd7e8e8aab32cbf373341fc11b
+    size: 65481
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/4.0/production_docs/TAZ-BOM-Guava.ods"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/4.0/production_docs/TAZ-BOM-Guava.ods" }
+  - id: taz-4-marlin-budaschnozzle-hex
+    name: "Taz4-5-Single-or-Flexystruder-Budaschnozzle-2014Q3.hex"
+    kind: firmware
+    description: "Marlin 2014Q3 firmware image for a TAZ 4 with the Budaschnozzle it was sold with. LulzBot shipped it inside Cura."
+    status: archived
+    sha256: 30cb305b1d9b320c39e7f2d48dcc754355107921c166b0723a0d259aa5d8cbe3
+    size: 369805
+    licence: GPL-3.0
+    licence_note: "A Marlin build by Aleph Objects."
+    origin_url: "https://download.lulzbot.com/TAZ/5.0.1/software/2015Q3/cura/source/resources/firmware/Taz4-5-Single-or-Flexystruder-Budaschnozzle-2014Q3.hex"
+    retrieved: "2026-12-22"
+    verified: "Strings in the image: \"Marlin 2014Q3\", machine type TAZ, compiled 20 Feb 2015. It is newer than the 2014Q2 firmware of the first machines."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/5.0.1/software/2015Q3/cura/source/resources/firmware/Taz4-5-Single-or-Flexystruder-Budaschnozzle-2014Q3.hex" }
+  - id: taz-4-marlin-1-0-0-1-hex
+    name: "Marlin_TAZ4_1.0.0.1.hex"
+    kind: firmware
+    description: "LulzBot's last TAZ 4 firmware image. It is set up for the Hexagon hot end, not for the Budaschnozzle the TAZ 4 was sold with."
+    status: archived
+    sha256: a97ea4adec8ed37dfd3662134c872f510c4c8e2857bf6a2182fc91dc1b9e5409
+    size: 409290
+    licence: GPL-3.0
+    licence_note: "A Marlin build by Aleph Objects."
+    origin_url: "https://download.lulzbot.com/TAZ/4.0/software/current/firmware/Marlin/Marlin_TAZ4_1.0.0.1.hex"
+    retrieved: "2026-12-22"
+    verified: "Same file, byte for byte, as the TAZ 5 image Marlin_TAZ5_1.0.0.1.hex. Its source sets hot end sensor type 5 and a 305 °C limit; the 2014Q2 source sets type 7 and 250 °C."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/4.0/software/current/firmware/Marlin/Marlin_TAZ4_1.0.0.1.hex" }
+  - id: taz-4-marlin-1-0-0-1-source
+    name: "Marlin_TAZ4_1.0.0.1.tar.gz"
+    kind: source
+    description: "Source of the 1.0.0.1 firmware (Hexagon hot end)"
+    status: archived
+    sha256: 843251316e6a47478778a33476a4f509b07232f9e8c1f509c72e7fb8b73f199b
+    size: 37308984
+    licence: GPL-3.0
+    licence_note: "Marlin, as changed by Aleph Objects."
+    origin_url: "https://download.lulzbot.com/TAZ/4.0/software/current/firmware/Marlin/Marlin_TAZ4_1.0.0.1.tar.gz"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/4.0/software/current/firmware/Marlin/Marlin_TAZ4_1.0.0.1.tar.gz" }
+  - id: taz-4-marlin-2014q2-config
+    name: "Configuration.h"
+    kind: config
+    description: "The Marlin configuration of the first TAZ 4 firmware (2014 Q2, Budaschnozzle). The rest of the source is in the same folder, unpacked."
+    status: archived
+    sha256: f526d378645588f81e95d0aabe86d950d08b1497fcf42fe403fed201ff96eb51
+    size: 29928
+    licence: GPL-3.0
+    licence_note: "Marlin, as changed by Aleph Objects."
+    origin_url: "https://download.lulzbot.com/TAZ/4.0/software/2014Q2/firmware/Marlin/Marlin/Configuration.h"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/4.0/software/2014Q2/firmware/Marlin/Marlin/Configuration.h" }
+  - id: taz-4-slic3r
+    name: "fast_ABS_no-support_pt35nzl_pt27layer-11s.ini"
+    kind: profile
+    description: "Slic3r profile for ABS, 0.35 mm nozzle, 0.27 mm layers. More profiles are in the folders beside it."
+    status: archived
+    sha256: abdc11c763ff6339d147db5fd99ebec77b7bf9dfe11742796a52555b342e2df3
+    size: 3284
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/4.0/software/2014Q2/slic3r/config/ABS/fast_ABS_no-support_pt35nzl_pt27layer/fast_ABS_no-support_pt35nzl_pt27layer-11s.ini"
+    retrieved: "2026-12-22"
+    verified: "Opened. It sets both temperatures to 0, so set them yourself."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/4.0/software/2014Q2/slic3r/config/ABS/fast_ABS_no-support_pt35nzl_pt27layer/fast_ABS_no-support_pt35nzl_pt27layer-11s.ini" }

@@ -1,0 +1,81 @@
+files:
+  - id: ao-101-manual
+    name: "AO-101-User_Manual.pdf"
+    kind: manual
+    description: "The last AO-101 user manual"
+    status: archived
+    sha256: 5447a64166abcce533878c0775b43ddfea5bb8296305bc44ab61b714339c5ae7
+    size: 18065753
+    licence: CC-BY-SA-3.0
+    licence_note: "The manual says so on its copyright page. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/AO-101/documentation/current/AO-101-User_Manual.pdf"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/AO-101/documentation/current/AO-101-User_Manual.pdf" }
+  - id: ao-101-quick-start
+    name: "QuickStart.odt"
+    kind: docs
+    description: "Quick start sheet (OpenDocument text)"
+    status: archived
+    sha256: 69a652721628836804c48dbb63eb70416d1ca6c66c5a6b3e11a7959a4193018d
+    size: 2339434
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/AO-101/documentation/current/QuickStart.odt"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/AO-101/documentation/current/QuickStart.odt" }
+  - id: ao-101-bom
+    name: "AO-101_bom.pdf"
+    kind: hardware
+    description: "Bill of materials (PDF)"
+    status: archived
+    sha256: f821a8a499d72f835edd9f9b64278903694dc1c7af05506087a82e90b6adc1e2
+    size: 57437
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/AO-101/hardware/AO-101_bom.pdf"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/AO-101/hardware/AO-101_bom.pdf" }
+  - id: ao-101-bom-rev-d
+    name: "AO-101_bom_cm_rev-d.ods"
+    kind: hardware
+    description: "Bill of materials, revision D, with part numbers and makers (OpenDocument spreadsheet)"
+    status: archived
+    sha256: 01e1d3c34f182dec74a08da4bb758c2488535e6b80f939cd9cc645575d160f6d
+    size: 21617
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/AO-101/hardware/AO-101_bom_cm_rev-d.ods"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/AO-101/hardware/AO-101_bom_cm_rev-d.ods" }
+  - id: ao-101-marlin-source
+    name: "Marlin.tar.gz"
+    kind: source
+    description: "Stock Marlin source for the RAMBo board, with the AO-101 configuration in it"
+    status: archived
+    sha256: 964039452199d2f13f13ce538520d8b4cdfd37944519b8b2cc72db809bbdf6af
+    size: 9071443
+    licence: GPL-3.0
+    licence_note: "Marlin, as changed by Aleph Objects."
+    origin_url: "https://download.lulzbot.com/AO-101/software/current/firmware/Marlin.tar.gz"
+    retrieved: "2026-12-22"
+    verified: "The configuration in the same folder is dated 2012-11-26."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/AO-101/software/current/firmware/Marlin.tar.gz" }
+  - id: ao-101-slic3r-0-5
+    name: "3mm_pt5-nzl_pt3-lyr.ini"
+    kind: profile
+    description: "Slic3r profile for the 0.5 mm nozzle, 0.3 mm layers. A 0.4 mm layer profile is in the same folder."
+    status: archived
+    sha256: b5ebee0e3eb77725350e6dedd2fc3c4c47aeb5a1085649dee086fd71c9f488e0
+    size: 2409
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/AO-101/software/current/slic3r/config/3mm_pt5-nzl_pt3-lyr.ini"
+    retrieved: "2026-12-22"
+    verified: "Opened. It sets both temperatures to 0, so set them yourself."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/AO-101/software/current/slic3r/config/3mm_pt5-nzl_pt3-lyr.ini" }

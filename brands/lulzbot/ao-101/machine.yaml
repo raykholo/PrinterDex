@@ -1,57 +1,91 @@
 id: ao-101
 brand: lulzbot
 name: AO-101
-tagline: The AO-100 with a Budaschnozzle hot end
-summary: A MendelMax-derived printer sold assembled by Aleph Objects from late 2012 until May 2013. It has the same 200 ×
-  190 × 100 mm build area as the AO-100 and a hot end the brochure calls maintenance-free, and the TAZ replaced it.
+tagline: The AO-100 with a RAMBo board and a new power supply
+summary: A MendelMax-derived printer sold assembled by Aleph Objects from late 2012 until May 2013. It kept the frame and
+  design of the AO-100 and added a RAMBo board in a closed case, a new power supply and a revised Z axis. The TAZ replaced
+  it.
 released:
   value: 2012
   confidence: sourced
   sources:
+  - ao101-page
+  - ao101-blog
   - ao101-brochure
-  note: Brochure dated 20 Dec 2012; the download server folder is dated Q4 2012.
-predecessor: ao-100
-successor: taz-1
+  note: The product page was archived on sale on 26 Dec 2012. The brochure is dated 20 Dec 2012. The launch post, "The AO-101
+    is Here", carries no date in the archived copy.
 discontinued:
   value: 2013-05
   display: May 2013 (end of life, replaced by the TAZ)
   confidence: sourced
   sources:
   - reprap-ao101
+predecessor: ao-100
+successor: taz-1
+price:
+  value: 1725
+  display: US$1,725 (Dec 2012 and Jun 2013)
+  confidence: sourced
+  sources:
+  - ao101-page
+  - taz1-page
 kinematics: cartesian-bed-y
-kinematics_note: The RepRap wiki calls it a tweaked MendelMax, which is a bed-on-Y design.
+kinematics_note: The RepRap wiki calls it a tweaked MendelMax, which is a bed-on-Y design. LulzBot says most of the frame
+  and design is the same as the AO-100 (ao101-blog).
+frame: Aluminium extrusion (20 × 20 mm) joined by printed corner parts
 key_facts:
-- value: 200 × 190 × 100
-  label: build volume, mm
-- value: 240 °C
-  label: max hot end
+- value: 0.5 mm
+  label: nozzle fitted
+- value: 8.18 kg
+  label: weight
 flags:
   open_hardware: full
   open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0 (devel-copying);
     per-model release folders are on download.lulzbot.com (download-index).
 specs:
   build_volume:
-    value:
-      x: 200
-      y: 190
-      z: 100
-    display: 200 × 190 × 100 mm usable (7.9 × 7.5 × 3.9 in)
     unit: mm
-    confidence: sourced
-    sources:
-    - ao101-brochure
-    - reprap-ao101
+    confidence: disputed
+    values:
+    - value:
+        x: 200
+        y: 190
+        z: 100
+      display: 200 × 190 × 100 mm usable (7.9 × 7.5 × 3.9 in)
+      sources:
+      - ao101-brochure
+      - ao101-page
+      - reprap-ao101
+    - value:
+        x: 190
+        y: 200
+        z: 100
+      display: 190 × 200 × 100 mm
+      sources:
+      - ao101-firmware
+      - ao101-slic3r
+      note: Travel limits in the stock firmware, and the bed size in the stock Slic3r profile (190 × 200).
+    note: X and Y are swapped between the sales pages and the stock software.
   bed:
-    value: Heated
+    value: Heated borosilicate glass with a PET sheet
     confidence: sourced
     sources:
-    - ao101-brochure
+    - ao101-bom
+    - ao101-manual
+  bed_levelling:
+    value: By hand, checked with a printed bed calibration object
+    confidence: sourced
+    sources:
+    - ao101-quick-start
   nozzle:
     value: 0.5
     display: 0.5 mm installed (0.25 and 0.35 mm included)
     unit: mm
     confidence: sourced
     sources:
+    - ao101-brochure
+    - ao101-page
+    - ao101-manual
     - reprap-ao101
   filament:
     value: 3.0
@@ -60,11 +94,20 @@ specs:
     confidence: sourced
     sources:
     - ao101-brochure
-  hotend:
-    value: Budaschnozzle
+    - ao101-page
+  extruder:
+    value: Wade Reloaded geared extruder with printed herringbone gears
     confidence: sourced
     sources:
+    - ao101-bom
+  hotend:
+    value: Budaschnozzle 1.2a
+    confidence: sourced
+    sources:
+    - ao101-blog
     - ao101-brochure
+    - ao101-bom
+    note: The launch post gives the version. The brochure and the parts list say Budaschnozzle.
   max_hotend_temp:
     value: 240
     display: 240 °C
@@ -72,6 +115,8 @@ specs:
     confidence: sourced
     sources:
     - ao101-brochure
+    - ao101-page
+    note: The firmware cuts off at 250 °C (ao101-firmware).
   max_bed_temp:
     value: 120
     display: 120 °C
@@ -79,6 +124,13 @@ specs:
     confidence: sourced
     sources:
     - ao101-brochure
+    - ao101-page
+  homing:
+    value: X, Y and Z home to their minimum ends, on three mechanical switches
+    confidence: sourced
+    sources:
+    - ao101-firmware
+    - ao101-manual
   max_speed:
     value: 200
     display: 200 mm/s top print speed
@@ -86,6 +138,18 @@ specs:
     confidence: sourced
     sources:
     - ao101-brochure
+    - ao101-page
+  layer_height:
+    confidence: disputed
+    values:
+    - value: 0.075–0.45 mm
+      sources:
+      - ao101-brochure
+      note: 0.075–0.2 mm with the 0.25 mm nozzle, 0.1–0.3 mm with the 0.35 mm nozzle, 0.3–0.45 mm with the 0.5 mm nozzle.
+    - value: 0.075–0.75 mm
+      sources:
+      - ao101-page
+      - reprap-ao101
   weight:
     value: 8.18
     display: 8.18 kg (18 lb)
@@ -93,12 +157,71 @@ specs:
     confidence: sourced
     sources:
     - ao101-brochure
+    - ao101-page
   footprint:
     value: 464 × 483 × 381 mm
     display: 464 × 483 × 381 mm overall
     confidence: sourced
     sources:
     - ao101-brochure
+    - ao101-page
+  connectivity:
+    value: USB (115200 baud) and a micro SD card
+    confidence: sourced
+    sources:
+    - ao101-manual
+    - ao101-firmware
+electronics:
+  mainboard:
+    value: RAMBo (UltiMachine)
+    confidence: sourced
+    sources:
+    - ao101-bom
+    - ao101-blog
+    - ao101-manual
+  mcu:
+    value: ATmega2560
+    confidence: sourced
+    sources:
+    - ao101-rambo-bom
+  drivers:
+    value: soldered
+    display: Soldered, five Allegro A4984 on the board
+    confidence: sourced
+    sources:
+    - ao101-rambo-bom
+  motion:
+    value: 50.25 steps/mm on X and Y, 756 on Z, 408 on the extruder
+    confidence: sourced
+    sources:
+    - ao101-firmware
+  motor_current:
+    value: Digital setting 135 on X, Y and the extruder, 170 on Z
+    display: 135 on X, Y and the extruder (about 0.75 A), 170 on Z
+    confidence: sourced
+    sources:
+    - ao101-firmware-adv
+    note: The firmware comment says 135 is about 0.75 A and 185 is about 1 A.
+  psu:
+    value: 12 V, 16 A
+    display: 12 V DC, 16 A, enclosed brick
+    confidence: sourced
+    sources:
+    - ao101-bom
+    - ao101-blog
+    note: Mains input is 110–240 V AC in the brochure and the launch post, and 110–220 V AC on the product page.
+electronics_note: Five Soyo SY42STH47-1504A NEMA 17 motors. The Z axis runs on 3/8-12 ACME threaded rods, X and Y on GT2 belts
+  (ao101-bom).
+firmware:
+  mainboard:
+    name: Marlin
+    version: '2012-11-26'
+    config: AO-101/software/current/firmware/Marlin/Marlin/Configuration.h
+    confidence: sourced
+    sources:
+    - ao101-firmware
+    - ao101-brochure
+    note: LulzBot published the source only. No ready-made firmware image was found in the AO-101 folder.
 model:
   status: wanted
 sources:
@@ -107,13 +230,69 @@ sources:
   url: https://download.lulzbot.com/AO-101/documentation/LulzBot-AO-101-brochure.pdf
   kind: manufacturer
   date: '2012-12-20'
-  note: Spec table on page 7.
+  note: Spec table on page 7. Read 2026-12-23.
 - id: reprap-ao101
   title: 'RepRap wiki: LulzBot/AO-101'
   url: https://reprap.org/wiki/LulzBot/AO-101
   kind: community
   date: '2013-05-31'
-  note: Says the AO-101 reached end of life in May 2013 and was replaced by the TAZ.
+  note: Says the AO-101 reached end of life in May 2013 and was replaced by the TAZ. Read 2026-12-23.
+- id: ao101-page
+  title: lulzbot.com AO-101 product page (archived 26 Dec 2012)
+  url: https://web.archive.org/web/20121226065832/http://www.lulzbot.com:80/?q=products/ao-101-3d-printer
+  kind: manufacturer
+  date: '2012-12-26'
+  note: Read 2026-12-23.
+- id: ao101-blog
+  title: 'LulzBot blog: The AO-101 is Here (archived 3 Jan 2013)'
+  url: https://web.archive.org/web/20130103035101/http://www.lulzbot.com:80/blog/ao-101-here
+  kind: manufacturer
+  date: '2013-01-03'
+  note: Lists what changed from the AO-100. The date is that of the archived copy. Read 2026-12-23.
+- id: taz1-page
+  title: lulzbot.com TAZ product page (archived 8 Jun 2013)
+  url: https://web.archive.org/web/20130608005701/http://www.lulzbot.com/?q=products/taz-3d-printer
+  kind: manufacturer
+  date: '2013-06-08'
+  note: Shows the AO-101 at $1,725 under related products. Read 2026-12-23.
+- id: ao101-manual
+  title: AO-101 user manual
+  url: https://download.lulzbot.com/AO-101/documentation/current/AO-101-User_Manual.pdf
+  kind: manufacturer
+  date: '2012-11-20'
+  note: Read 2026-12-23.
+- id: ao101-quick-start
+  title: AO-101 quick start sheet
+  url: https://download.lulzbot.com/AO-101/documentation/current/QuickStart.odt
+  kind: manufacturer
+  date: '2012-11-28'
+  note: Read 2026-12-23.
+- id: ao101-bom
+  title: AO-101 bill of materials, revision D
+  url: https://download.lulzbot.com/AO-101/hardware/AO-101_bom_cm_rev-d.ods
+  kind: manufacturer
+  note: Read 2026-12-23.
+- id: ao101-firmware
+  title: AO-101 Marlin configuration
+  url: https://download.lulzbot.com/AO-101/software/current/firmware/Marlin/Marlin/Configuration.h
+  kind: source-code
+  date: '2012-11-26'
+  note: Read 2026-12-23.
+- id: ao101-firmware-adv
+  title: AO-101 Marlin advanced configuration
+  url: https://download.lulzbot.com/AO-101/software/current/firmware/Marlin/Marlin/Configuration_adv.h
+  kind: source-code
+  note: Read 2026-12-23.
+- id: ao101-slic3r
+  title: AO-101 Slic3r profile, 0.5 mm nozzle
+  url: https://download.lulzbot.com/AO-101/software/current/slic3r/config/3mm_pt5-nzl_pt3-lyr.ini
+  kind: manufacturer
+  note: Read 2026-12-23.
+- id: ao101-rambo-bom
+  title: RAMBo board parts list in the AO-101 release
+  url: https://download.lulzbot.com/AO-101/hardware/electronics/RAMBo/RAMBo/board/RAMBoBOM.ods
+  kind: manufacturer
+  note: Read 2026-12-23.
 - id: devel-copying
   title: devel.lulzbot.com COPYING (licence statement)
   url: https://devel.lulzbot.com/COPYING

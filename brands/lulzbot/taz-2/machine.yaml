@@ -2,15 +2,18 @@ id: taz-2
 brand: lulzbot
 name: TAZ 2
 tagline: The TAZ with an LCD controller and SD card
-summary: The second TAZ, funded by a Fundable campaign in 2013 and aimed at small-scale production. Its main addition was
-  an LCD controller with an SD card reader for printing without a computer. The download server holds both a 2.0 and a 2.1
+summary: The second TAZ, on sale from October 2013. Its main addition was a graphic LCD controller with an SD card reader
+  for printing without a computer. The build area stayed at 298 × 275 × 250 mm. The download server holds a 2.0 and a 2.1
   release folder.
 released:
-  value: 2013
+  value: 2013-10
+  display: Oct 2013
   confidence: sourced
   sources:
+  - taz-changelog
   - 3dpi-taz2
-  note: 3D Printing Industry reported it going into production on 15 Oct 2013. The 2.1 manual is dated 23 Oct 2013.
+  - taz2-page
+  note: The product page was archived on 10 Oct 2013. 3D Printing Industry reported it going into production on 15 Oct 2013.
 predecessor: taz-1
 successor: taz-3
 price:
@@ -19,27 +22,172 @@ price:
   confidence: sourced
   sources:
   - 3dpi-taz2
+  - taz2-page
 kinematics: cartesian-bed-y
-kinematics_note: Same TAZ layout assumed from the TAZ 1; not restated in the TAZ 2 sources.
+kinematics_note: The manual uses the +Y button "to move the heated bed" (taz21-manual, section 4.1).
+frame: Aluminium extrusion (20 × 20 mm) joined by laser-cut connectors
+key_facts:
+- value: 298 × 275 × 250
+  label: build volume, mm
+- value: LCD + SD
+  label: prints without a computer
 flags:
   open_hardware: full
   open_hardware_note: All design files, firmware and documentation are published under the GPLv3 and/or CC BY-SA 4.0 (devel-copying);
     per-model release folders are on download.lulzbot.com (download-index).
 specs:
   build_volume:
-    confidence: needs-source
-    note: Same TAZ family build area as the TAZ 1 and TAZ 3 (298 × 275 × 250 mm), but no TAZ 2 page opened states it.
+    value:
+      x: 298
+      y: 275
+      z: 250
+    display: 298 × 275 × 250 mm (11.7 × 10.8 × 9.8 in)
+    unit: mm
+    confidence: sourced
+    sources:
+    - taz2-page
+    - taz2-firmware
+    note: The 2.1 manual gives the bed as X 298, Y 280 in the slicer setup steps.
+  bed:
+    value: Heated borosilicate glass covered with PET film
+    confidence: sourced
+    sources:
+    - taz2-page
+  bed_levelling:
+    value: By hand, with screws at the bed corners
+    confidence: sourced
+    sources:
+    - taz21-manual
+    note: Section 4.1 of the 2.1 manual.
+  nozzle:
+    value: 0.35
+    display: 0.35 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - taz2-page
+    - taz21-manual
+    - taz2-bom
+  filament:
+    value: 3.0
+    display: 3 mm standard
+    unit: mm
+    confidence: sourced
+    sources:
+    - taz2-page
+    - taz21-manual
+  hotend:
+    value: Budaschnozzle 2.0a
+    confidence: sourced
+    sources:
+    - taz2-bom
+    - taz2-page
+    note: The parts list gives the version.
+  max_hotend_temp:
+    value: 240
+    display: 240 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - taz2-page
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - taz2-page
+  homing:
+    value: X, Y and Z home to their minimum ends, on switches
+    confidence: sourced
+    sources:
+    - taz2-firmware
+  max_speed:
+    value: 200
+    display: 200 mm/s top print speed
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - taz2-page
+  layer_height:
+    value: 0.075–0.35 mm
+    confidence: sourced
+    sources:
+    - taz2-page
+  weight:
+    value: 11
+    display: 11 kg (24.25 lb)
+    unit: kg
+    confidence: sourced
+    sources:
+    - taz2-page
+  footprint:
+    value: 680 × 520 × 515 mm
+    display: 680 × 520 × 515 mm overall (26.8 × 20.5 × 20.3 in)
+    confidence: sourced
+    sources:
+    - taz2-page
   connectivity:
-    value: USB, plus LCD controller with SD card reader
+    value: USB (115200 baud), plus LCD controller with SD card reader
     confidence: sourced
     sources:
     - 3dpi-taz2
-  nozzle:
-    confidence: needs-source
-    note: Not found in a page opened for this model.
-  filament:
-    confidence: needs-source
-    note: Not found in a page opened for this model.
+    - taz2-page
+    - taz21-manual
+electronics:
+  mainboard:
+    value: RAMBo (UltiMachine)
+    confidence: sourced
+    sources:
+    - taz2-bom
+    - taz2-firmware
+  mcu:
+    value: ATmega2560
+    confidence: sourced
+    sources:
+    - taz2-rambo-bom
+  drivers:
+    value: soldered
+    display: Soldered, five Allegro A4982 on the board
+    confidence: sourced
+    sources:
+    - taz2-rambo-bom
+  display:
+    value: RepRapDiscount Full Graphic Smart Controller
+    display: Graphic LCD (RepRapDiscount Full Graphic Smart Controller)
+    confidence: sourced
+    sources:
+    - taz2-bom
+    - taz2-firmware
+  motion:
+    value: 100.5 steps/mm on X and Y, 800 on Z and the extruder
+    confidence: sourced
+    sources:
+    - taz2-firmware
+  motor_current:
+    value: Digital setting 175 on X and Y, 220 on Z, 135 on the extruder
+    confidence: sourced
+    sources:
+    - taz2-firmware-adv
+    note: The firmware comment says 135 is about 0.75 A and 185 is about 1 A.
+  psu:
+    value: 12 V, 30 A
+    display: 12 V DC, 30 A (S-360-12)
+    confidence: sourced
+    sources:
+    - taz2-bom
+    note: Mains input has a 115/230 V switch (taz21-manual).
+electronics_note: Soyo SY42STH47-1504A NEMA 17 motors. The Z axis runs on M6 threaded rods, X and Y on GT2 belts (taz2-bom).
+firmware:
+  mainboard:
+    name: Marlin
+    version: MendelMax_2-0_RAMBo_1-1b_GLCD_v1
+    config: TAZ/2.1/software/current/firmware/marlin_taz/Marlin/Configuration.h
+    confidence: sourced
+    sources:
+    - taz2-firmware
+    note: The version is the text LulzBot put in the configuration file. LulzBot published the source only; no ready-made
+      firmware image was found in the 2.0 or 2.1 folders.
 model:
   status: wanted
 sources:
@@ -48,12 +196,46 @@ sources:
   url: https://3dprintingindustry.com/news/taz-2-3d-printer-upgrade-lulzbot-tazmaniacs-18457/
   kind: review
   date: '2013-10-15'
+  note: Read 2026-12-23.
 - id: taz21-manual
   title: LulzBot TAZ 2.1 user manual
   url: https://download.lulzbot.com/TAZ/2.1/documentation/2013Q4/LulzBot_TAZ_2.1-User_Manual-ebook.pdf
   kind: manufacturer
   date: '2013-10-23'
-  note: Copyright 2013; ISBN stamp 20131023.
+  note: Copyright 2013; ISBN stamp 20131023. Read 2026-12-23.
+- id: taz-changelog
+  title: LulzBot TAZ changelog, TAZ 1 to TAZ 6
+  url: https://devel.lulzbot.com/TAZ/TAZ_changelog.odt
+  kind: manufacturer
+  date: '2016-02-11'
+  note: LulzBot's own list of what changed from model to model. Read 2026-12-23.
+- id: taz2-page
+  title: lulzbot.com TAZ 2 product page (archived 10 Oct 2013)
+  url: https://web.archive.org/web/20131010144104/http://www.lulzbot.com/products/lulzbot-taz-2-3d-printer
+  kind: manufacturer
+  date: '2013-10-10'
+  note: Read 2026-12-23.
+- id: taz2-bom
+  title: TAZ 2.1 bill of materials
+  url: https://download.lulzbot.com/TAZ/2.1/production_docs/TAZ-BOM-version2.1.ods
+  kind: manufacturer
+  note: Read 2026-12-23.
+- id: taz2-firmware
+  title: TAZ 2.1 Marlin configuration
+  url: https://download.lulzbot.com/TAZ/2.1/software/current/firmware/marlin_taz/Marlin/Configuration.h
+  kind: source-code
+  date: '2013-10-29'
+  note: Read 2026-12-23.
+- id: taz2-firmware-adv
+  title: TAZ 2.1 Marlin advanced configuration
+  url: https://download.lulzbot.com/TAZ/2.1/software/current/firmware/marlin_taz/Marlin/Configuration_adv.h
+  kind: source-code
+  note: Read 2026-12-23.
+- id: taz2-rambo-bom
+  title: RAMBo board parts list in the TAZ 2.1 release
+  url: https://download.lulzbot.com/TAZ/2.1/production_parts/electronics/RAMBo/board/RAMBoBOM.ods
+  kind: manufacturer
+  note: Read 2026-12-23.
 - id: devel-copying
   title: devel.lulzbot.com COPYING (licence statement)
   url: https://devel.lulzbot.com/COPYING

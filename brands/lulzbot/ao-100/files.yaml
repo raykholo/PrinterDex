@@ -1,0 +1,69 @@
+files:
+  - id: ao-100-manual
+    name: "AO-100-User_Manual.pdf"
+    kind: manual
+    description: "The last AO-100 user manual (2012 Q3)"
+    status: archived
+    sha256: b517265a04bf2e0bbba8394f763d6025da3989a1fb6b0e76e3b66801dd547153
+    size: 5862288
+    licence: CC-BY-SA-3.0
+    licence_note: "The manual says so on its copyright page. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/AO-100/documentation/2012Q3/AO-100-User_Manual.pdf"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/AO-100/documentation/2012Q3/AO-100-User_Manual.pdf" }
+  - id: ao-100-bom
+    name: "AO-100_BOM.ods"
+    kind: hardware
+    description: "Bill of materials (OpenDocument spreadsheet)"
+    status: archived
+    sha256: fa12266e99a731970ce8f0a8bded5cb03d98b6b5becfad881e5679125ba7b131
+    size: 24205
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/AO-100/hardware/AO-100_BOM.ods"
+    retrieved: "2026-12-22"
+    verified: "Opened. The sheet inside is titled \"MiniMax\"."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/AO-100/hardware/AO-100_BOM.ods" }
+  - id: ao-100-marlin-source
+    name: "Marlin.tar.bz2"
+    kind: source
+    description: "Stock Marlin source for the RAMPS board, with the AO-100 configuration in it"
+    status: archived
+    sha256: 40cbbc8a28a517d088c65e65293e8a8ef92e00d67d52eeb57495ea9c0e154b82
+    size: 8932567
+    licence: GPL-3.0
+    licence_note: "Marlin, as changed by Aleph Objects."
+    origin_url: "https://download.lulzbot.com/AO-100/software/2012-Q2/firmware/Marlin.tar.bz2"
+    retrieved: "2026-12-22"
+    verified: "The configuration in the unpacked folder next to it is dated 2012-05-12."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/AO-100/software/2012-Q2/firmware/Marlin.tar.bz2" }
+  - id: ao-100-marlin-config
+    name: "Configuration.h"
+    kind: config
+    description: "The AO-100 Marlin configuration on its own"
+    status: archived
+    sha256: a610ff8fbc0730d4a2a4f0d53c9fc21083a975ffb1a0f54e6c9419d0ee784583
+    size: 9899
+    licence: GPL-3.0
+    licence_note: "Marlin, as changed by Aleph Objects."
+    origin_url: "https://download.lulzbot.com/AO-100/software/2012-Q2/configs/marlin/Configuration.h"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/AO-100/software/2012-Q2/configs/marlin/Configuration.h" }
+  - id: ao-100-slic3r-0-5
+    name: "point5mm.ini"
+    kind: profile
+    description: "Slic3r profile for the 0.5 mm nozzle, 0.25 mm layers. Profiles for the 0.25 and 0.35 mm nozzles are in the same folder."
+    status: archived
+    sha256: cb0f3da1093760ab2965ecc181d19c2f5bf8e3006194cb1c4845741790cba87d
+    size: 1609
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/AO-100/software/2012-Q2/configs/slic3r/point5mm.ini"
+    retrieved: "2026-12-22"
+    verified: "Opened. It sets both temperatures to 0, so set them yourself."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/AO-100/software/2012-Q2/configs/slic3r/point5mm.ini" }

@@ -1,0 +1,149 @@
+files:
+  - id: taz-5-manual
+    name: "Manual.pdf"
+    kind: manual
+    description: "User manual for the last TAZ 5 release (5.0.1, 0.5 mm nozzle)"
+    status: archived
+    sha256: a59fd6ce96f0586855a234618e26c5874ded4bbac07a92b9161339f4beeb1328
+    size: 57897313
+    licence: CC-BY-SA-4.0
+    licence_note: "The manual says so on its copyright page. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/5.0.1/documentation/Manual/Manual.pdf"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/5.0.1/documentation/Manual/Manual.pdf" }
+  - id: taz-5-manual-0-35
+    name: "9780989378475_interior.pdf"
+    kind: manual
+    description: "User manual for the first TAZ 5 release (5.0, 0.35 mm nozzle)"
+    status: archived
+    sha256: c73e5f47ea57158ffad2304c447188f4e04a9edcaf8fbf5295a18e514582ebf5
+    size: 42884618
+    licence: CC-BY-SA-4.0
+    licence_note: "The manual says so on its copyright page. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/5.0/documentation/manual/9780989378475_interior.pdf"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/5.0/documentation/manual/9780989378475_interior.pdf" }
+  - id: taz-5-quick-start
+    name: "quick_start_guide.pdf"
+    kind: docs
+    description: "Quick start guide for release 5.0.1"
+    status: archived
+    sha256: 8bea0fa159b54b2d0aca43b9262326439eff82218276079af9ec3d4c02aafcd1
+    size: 27595167
+    licence: CC-BY-SA
+    licence_note: "The guide prints \"CC-BY-SA Aleph Objects, Inc.\" and gives no version."
+    origin_url: "https://download.lulzbot.com/TAZ/5.0.1/documentation/Quick_Start_Guide/final/quick_start_guide.pdf"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/5.0.1/documentation/Quick_Start_Guide/final/quick_start_guide.pdf" }
+  - id: taz-5-bom
+    name: "TAZ-BOM-juniperbush_3000order.ods"
+    kind: hardware
+    description: "Bill of materials for release 5.0.1 (OpenDocument spreadsheet). Juniper was the working name of the TAZ 5."
+    status: archived
+    sha256: cfacef647e3b10127667f78284eb2f5035bb9014bdff1e2ce6a1fb5a620c7acb
+    size: 47718
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/5.0.1/production_docs/TAZ-BOM-juniperbush_3000order.ods"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/5.0.1/production_docs/TAZ-BOM-juniperbush_3000order.ods" }
+  - id: taz-5-marlin-1-0-0-1-hex
+    name: "Marlin_TAZ5_1.0.0.1.hex"
+    kind: firmware
+    description: "LulzBot's last TAZ 5 firmware image"
+    status: archived
+    sha256: a97ea4adec8ed37dfd3662134c872f510c4c8e2857bf6a2182fc91dc1b9e5409
+    size: 409290
+    licence: GPL-3.0
+    licence_note: "A Marlin build by Aleph Objects."
+    origin_url: "https://download.lulzbot.com/TAZ/5.0.1/software/2016Q2/Marlin/Marlin_TAZ5_1.0.0.1.hex"
+    retrieved: "2026-12-22"
+    verified: "Strings in the image: Marlin V1.0.0.1, machine type TAZ, compiled 18 Mar 2016."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/5.0.1/software/2016Q2/Marlin/Marlin_TAZ5_1.0.0.1.hex" }
+  - id: taz-5-marlin-1-0-0-1-source
+    name: "Marlin_TAZ5_1.0.0.1.tar.gz"
+    kind: source
+    description: "Source of the 1.0.0.1 firmware"
+    status: archived
+    sha256: 843251316e6a47478778a33476a4f509b07232f9e8c1f509c72e7fb8b73f199b
+    size: 37308984
+    licence: GPL-3.0
+    licence_note: "Marlin, as changed by Aleph Objects."
+    origin_url: "https://download.lulzbot.com/TAZ/5.0.1/software/2016Q2/Marlin/Marlin_TAZ5_1.0.0.1.tar.gz"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/5.0.1/software/2016Q2/Marlin/Marlin_TAZ5_1.0.0.1.tar.gz" }
+  - id: taz-5-marlin-2015q3-hex
+    name: "Marlin_2015Q3_TAZ5.cpp.hex"
+    kind: firmware
+    description: "Firmware image from the 5.0.1 production release (2015 Q3)"
+    status: archived
+    sha256: 1dea3cad1e2c55b783b5a648330accdcc12c82ac2daece8622eb70d93c0b86a4
+    size: 409028
+    licence: GPL-3.0
+    licence_note: "A Marlin build by Aleph Objects."
+    origin_url: "https://download.lulzbot.com/TAZ/5.0.1/software/2015Q3/firmware/juniperbush_firmware/Marlin_2015Q3_TAZ5.cpp.hex"
+    retrieved: "2026-12-22"
+    verified: "Strings in the image: \"Marlin 2015Q3\", machine type TAZ, compiled 25 Aug 2015."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/5.0.1/software/2015Q3/firmware/juniperbush_firmware/Marlin_2015Q3_TAZ5.cpp.hex" }
+  - id: taz-5-marlin-2015q1-source
+    name: "Marlin_2015Q1_TAZ5.tar.gz"
+    kind: source
+    description: "Marlin source from the first TAZ 5 release (2015 Q1)"
+    status: archived
+    sha256: 27d72800760103a7b65d74982c7cc3172e9a580632b715ad4807bb1a380da561
+    size: 232726
+    licence: GPL-3.0
+    licence_note: "Marlin, as changed by Aleph Objects."
+    origin_url: "https://download.lulzbot.com/TAZ/5.0/software/2015Q1/firmware/Marlin_2015Q1_TAZ5.tar.gz"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/5.0/software/2015Q1/firmware/Marlin_2015Q1_TAZ5.tar.gz" }
+  - id: taz-5-cura-0-35
+    name: "HIPS_medium-quality_TAZ_single-extruder_0.35noz_cura.ini"
+    kind: profile
+    description: "Cura profile for HIPS, 0.35 mm nozzle, 0.22 mm layers. Other materials are in the same folder."
+    status: archived
+    sha256: 413c828a539a952d2cf0fc726cdee00c579f4d4e39b60379f6fc5825bebd8a5f
+    size: 11000
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/5.0.1/software/2015Q3/print_profiles/cura/TAZ_single_extruder_0.35nozzle/HIPS_medium-quality_TAZ_single-extruder_0.35noz_cura.ini"
+    retrieved: "2026-12-22"
+    verified: "Opened. It sets both temperatures to 0, so set them yourself."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/5.0.1/software/2015Q3/print_profiles/cura/TAZ_single_extruder_0.35nozzle/HIPS_medium-quality_TAZ_single-extruder_0.35noz_cura.ini" }
+  - id: taz-5-cura-0-5
+    name: "HIPS_medium-quality_TAZ_single-extruder_0.5noz_cura.ini"
+    kind: profile
+    description: "Cura profile for HIPS, 0.5 mm nozzle, 0.25 mm layers. Other materials are in the same folder."
+    status: archived
+    sha256: dc451eeb47d30db898c5ec3da7e364ef4f6c4a7884e8bcf0126ed61d81434c64
+    size: 10869
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The file names no licence. These are LulzBot's words for its development archive (https://devel.lulzbot.com/COPYING), which holds the same releases. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/5.0.1/software/2015Q3/print_profiles/cura/TAZ_single_extruder_0.5nozzle/HIPS_medium-quality_TAZ_single-extruder_0.5noz_cura.ini"
+    retrieved: "2026-12-22"
+    verified: "Opened. It sets both temperatures to 0, so set them yourself."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/5.0.1/software/2015Q3/print_profiles/cura/TAZ_single_extruder_0.5nozzle/HIPS_medium-quality_TAZ_single-extruder_0.5noz_cura.ini" }
+  - id: taz-5-solidworks
+    name: "taz_5.zip"
+    kind: cad
+    description: "LulzBot's SolidWorks files for the TAZ 5, from its development server"
+    status: archived
+    sha256: 07ca69a47de47f43f5237e07fc007d5dae5e484921f64e785096027e8b9f2188
+    size: 16120336
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The COPYING file at the top of the same server says this covers all files unless noted. Credit Aleph Objects, Inc."
+    origin_url: "https://devel.lulzbot.com/TAZ/Juniper/production_parts/Solidworks/taz_5.zip"
+    retrieved: "2026-12-23"
+    verified: "Not opened in SolidWorks, so how complete it is was not checked."
+    storage:
+      - { type: origin, url: "https://devel.lulzbot.com/TAZ/Juniper/production_parts/Solidworks/taz_5.zip" }

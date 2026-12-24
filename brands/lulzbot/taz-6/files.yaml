@@ -1,0 +1,135 @@
+files:
+  - id: taz-6-manual
+    name: "9780989378482_interior_r6.02.pdf"
+    kind: manual
+    description: "The last TAZ 6 user manual (revision 6.02, 2017)"
+    status: archived
+    sha256: 87fc88fd94c96cd1b2dd4d7c5346205b4a41c0ff45f3b038472f8f6eb14b0d30
+    size: 21408861
+    licence: CC-BY-SA-4.0
+    licence_note: "The manual says so on its copyright page. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/6.03/documentation/manual/9780989378482_interior_r6.02.pdf"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/6.03/documentation/manual/9780989378482_interior_r6.02.pdf" }
+  - id: taz-6-quick-start-unboxing
+    name: "TAZ_6_QSG_Unboxing_WEB.pdf"
+    kind: docs
+    description: "Quick start guide, part 1: unboxing and assembly"
+    status: archived
+    sha256: 41be9738356c0f0df454d248309e81c029f0ea902aadf0a290c65654116f1ef4
+    size: 9046180
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The release folder holds LICENSE-GPL and LICENSE-CC. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/6.03/documentation/guide/PDFs_for_web/TAZ_6_QSG_Unboxing_WEB.pdf"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/6.03/documentation/guide/PDFs_for_web/TAZ_6_QSG_Unboxing_WEB.pdf" }
+  - id: taz-6-quick-start-operation
+    name: "TAZ_6_QSG_OPERATION_WEB.pdf"
+    kind: docs
+    description: "Quick start guide, part 2: first print"
+    status: archived
+    sha256: b5b27ef35c01041f10788e552e8c114dc3fc7da83be9f31b8fed9039f91639b0
+    size: 5298581
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The release folder holds LICENSE-GPL and LICENSE-CC. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/6.03/documentation/guide/PDFs_for_web/TAZ_6_QSG_OPERATION_WEB.pdf"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/6.03/documentation/guide/PDFs_for_web/TAZ_6_QSG_OPERATION_WEB.pdf" }
+  - id: taz-6-spec-sheet
+    name: "TAZ6_SpecSheet_FINAL.pdf"
+    kind: docs
+    description: "LulzBot's spec sheet, with overall dimensions"
+    status: archived
+    sha256: 721d04d5ef4d2185e84b54dfcaaad6b2215dac6c44652b7b1c7af003d1471c3f
+    size: 681085
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The release folder holds LICENSE-GPL and LICENSE-CC. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/6.02/documentation/Spec_Sheet/TAZ6_SpecSheet_FINAL.pdf"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/6.02/documentation/Spec_Sheet/TAZ6_SpecSheet_FINAL.pdf" }
+  - id: taz-6-bom
+    name: "BoM_KT-PR0041NA_OCA.ods"
+    kind: hardware
+    description: "Bill of materials for release 6.03 (OpenDocument spreadsheet)"
+    status: archived
+    sha256: 18417592f458cc8c3cfd49db137b981ba39d1df7cd44d42646539b9643e33656
+    size: 36021
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The release folder holds LICENSE-GPL and LICENSE-CC. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/6.03/production_docs/BoM_KT-PR0041NA_OCA.ods"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/6.03/production_docs/BoM_KT-PR0041NA_OCA.ods" }
+  - id: taz-6-marlin-1-0-2-22-hex
+    name: "Marlin_Oliveoil_Tilapia_v1.0.2.22_60d344d.hex"
+    kind: firmware
+    description: "Stock Marlin 1.0.2.22 firmware image, from releases 6.02 and 6.03"
+    status: archived
+    sha256: 8ab0e6e448c5dbce854274d638c8e2263f6cfdcdff115bbbf33553c99ec59fa0
+    size: 443752
+    licence: GPL-3.0
+    licence_note: "A Marlin build by Aleph Objects."
+    origin_url: "https://download.lulzbot.com/TAZ/6.03/software/firmware/Marlin_Oliveoil_Tilapia_v1.0.2.22_60d344d.hex"
+    retrieved: "2026-12-22"
+    verified: "Strings in the image: Marlin 1.0.2.22 LulzBot, machine type LulzBot TAZ 6, compiled 7 Jun 2017."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/6.03/software/firmware/Marlin_Oliveoil_Tilapia_v1.0.2.22_60d344d.hex" }
+  - id: taz-6-marlin-1-0-2-22-source
+    name: "Marlin_Oliveoil_Tilapia_v1.0.2.22_60d344d.tar.gz"
+    kind: source
+    description: "Source of the 1.0.2.22 firmware"
+    status: archived
+    sha256: 8afb35a2eeb2673a695b945c18826f957722d99f75b9d8c816e795d733983a25
+    size: 17981047
+    licence: GPL-3.0
+    licence_note: "Marlin, as changed by Aleph Objects."
+    origin_url: "https://download.lulzbot.com/TAZ/6.03/software/firmware/Marlin_Oliveoil_Tilapia_v1.0.2.22_60d344d.tar.gz"
+    retrieved: "2026-12-22"
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/6.03/software/firmware/Marlin_Oliveoil_Tilapia_v1.0.2.22_60d344d.tar.gz" }
+  - id: taz-6-marlin-1-0-2-19-hex
+    name: "Marlin_TAZ6_1.0.2.19.hex"
+    kind: firmware
+    description: "Firmware image from the first TAZ 6 release (6.0)"
+    status: archived
+    sha256: b68d797aa2cd7a54dda75ca55005f62990d2d4b500846e70581b8cdee646c00b
+    size: 442921
+    licence: GPL-3.0
+    licence_note: "A Marlin build by Aleph Objects."
+    origin_url: "https://download.lulzbot.com/TAZ/6.0/software/2016Q2/Marlin/Marlin_TAZ6_1.0.2.19.hex"
+    retrieved: "2026-12-22"
+    verified: "Strings in the image: Marlin 1.0.2.19 LulzBot, machine type LulzBot TAZ 6, compiled 16 Feb 2016."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/6.0/software/2016Q2/Marlin/Marlin_TAZ6_1.0.2.19.hex" }
+  - id: taz-6-cura
+    name: "cura_21.04-2228.exe"
+    kind: profile
+    description: "Cura LulzBot Edition 21.04 for Windows. LulzBot gives no separate TAZ 6 profile files; the manual says Cura loads its own profiles once you pick the printer, tool head and nozzle. Mac and Linux versions are in the same folder."
+    status: archived
+    sha256: 6ffa2476ea62064c3224209f8525bc9f59963ee6a0d0b868f2682bd029828843
+    size: 25552154
+    licence: AGPL-3.0
+    licence_note: "Cura LulzBot Edition, based on Cura."
+    origin_url: "https://download.lulzbot.com/TAZ/6.03/software/cura/cura_21.04-2228.exe"
+    retrieved: "2026-12-22"
+    verified: "Not installed or run."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/6.03/software/cura/cura_21.04-2228.exe" }
+  - id: taz-6-assembly
+    name: "taz_full_assembly.fcstd"
+    kind: cad
+    description: "LulzBot's FreeCAD file of the full machine"
+    status: archived
+    sha256: 1a6eab06618de6933eb10c735d6750cadd4b1c0d216bb6f2ba1d37d2e8c3cf3d
+    size: 14085416
+    licence: GPL-3.0 and/or CC-BY-SA-4.0
+    licence_note: "The release folder holds LICENSE-GPL and LICENSE-CC. Credit Aleph Objects, Inc."
+    origin_url: "https://download.lulzbot.com/TAZ/6.03/production_parts/assemblies/taz_full_assembly.fcstd"
+    retrieved: "2026-12-22"
+    verified: "Not opened in FreeCAD. LulzBot's README in that folder says the assemblies must be updated by hand when a part changes, so it may lag behind the parts."
+    storage:
+      - { type: origin, url: "https://download.lulzbot.com/TAZ/6.03/production_parts/assemblies/taz_full_assembly.fcstd" }

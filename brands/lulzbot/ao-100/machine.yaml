@@ -1,20 +1,31 @@
 id: ao-100
 brand: lulzbot
 name: AO-100
-tagline: The first LulzBot, and the first FSF-certified hardware
-summary: LulzBot's first printer, sold assembled by Aleph Objects in 2012. It was the first hardware product to receive the
-  Free Software Foundation's Respects Your Freedom certification.
+tagline: The first hardware certified by the Free Software Foundation
+summary: A MendelMax-derived printer sold assembled by Aleph Objects, the company behind LulzBot, in 2012. It has a 200 ×
+  190 × 100 mm build area and a 0.5 mm nozzle. It was the first hardware product to receive the Free Software Foundation's
+  Respects Your Freedom certification.
 released:
   value: 2012
   confidence: sourced
   sources:
+  - ao100-page-jul
   - ao100-brochure
   - fsf-ao100
-  note: The brochure is dated 26 Oct 2012 and the FSF review ran in Nov 2012; the manual folder on the download server starts
-    at 2012Q2. A launch month is wanted.
+  - lulzbot-printers-jan-2012
+  note: The product page was archived on sale on 16 Jul 2012. The manual folder on the download server starts at 2012Q2. LulzBot's
+    printer page of 8 Jan 2012 does not list the AO-100. A launch month is wanted.
 successor: ao-101
+price:
+  value: 2500
+  display: US$2,500 before tax (Jul and Oct 2012)
+  confidence: sourced
+  sources:
+  - ao100-page-jul
+  - ao100-page-oct
 kinematics: cartesian-bed-y
-kinematics_note: The RepRap wiki calls the AO-101 a tweaked MendelMax, a bed-on-Y design. The AO-100 pages do not say so directly.
+kinematics_note: The FSF article says the extruder moves in X and Z and the bed gives the Y movement (fsf-ao100).
+frame: Aluminium extrusion (20 × 20 mm) joined by printed ABS corner parts
 key_facts:
 - value: 200 × 190 × 100
   label: build volume, mm
@@ -35,15 +46,24 @@ specs:
     confidence: sourced
     sources:
     - ao100-brochure
+    - ao100-page-oct
   bed:
-    value: Heated
+    value: Heated borosilicate glass with PET tape
+    confidence: sourced
+    sources:
+    - ao100-manual
+    - ao100-bom
+    - ao100-page-oct
+    note: The package included a second glass bed.
+  nozzle:
+    value: 0.5
+    display: 0.5 mm installed (0.25 and 0.35 mm included)
+    unit: mm
     confidence: sourced
     sources:
     - ao100-brochure
-    note: 'Brochure: heated print bed. Surface material not stated.'
-  nozzle:
-    confidence: needs-source
-    note: The brochure lists 0.25, 0.35 and 0.5 mm nozzles as included; which one is fitted at shipping is not stated.
+    - ao100-manual
+    - ao100-page-oct
   filament:
     value: 3.0
     display: 3 mm standard (1.75 mm with an accessory)
@@ -51,6 +71,17 @@ specs:
     confidence: sourced
     sources:
     - ao100-brochure
+  extruder:
+    value: Wade Reloaded geared extruder with printed herringbone gears
+    confidence: sourced
+    sources:
+    - ao100-bom
+  hotend:
+    value: Budaschnozzle 1.1
+    confidence: sourced
+    sources:
+    - ao100-bom
+    - ao100-manual
   max_hotend_temp:
     value: 240
     display: 240 °C
@@ -58,19 +89,44 @@ specs:
     confidence: sourced
     sources:
     - ao100-brochure
+    - ao100-page-oct
+    - ao100-firmware
+  max_bed_temp:
+    confidence: needs-source
+    note: Not in the brochure, the manual or the archived product pages. The firmware cuts the bed off at 150 °C, which is
+      a safety limit and not a rating (ao100-firmware).
+  homing:
+    value: X, Y and Z home to their minimum ends, on three mechanical switches
+    confidence: sourced
+    sources:
+    - ao100-firmware
+    - ao100-manual
   max_speed:
-    value: 200
-    display: 200 mm/s top print speed
     unit: mm/s
-    confidence: sourced
-    sources:
-    - ao100-brochure
+    confidence: disputed
+    values:
+    - value: 200
+      display: 200 mm/s top print speed
+      sources:
+      - ao100-brochure
+      - ao100-page-oct
+      note: Spec table on page 7 of the brochure, and the product page.
+    - value: 150
+      display: 150 mm/s
+      sources:
+      - ao100-brochure
+      note: 'Page 6 of the same brochure: "With a 150mm print speed". It gives no time unit.'
   layer_height:
-    value: 0.075–0.75 mm
-    confidence: sourced
-    sources:
-    - ao100-brochure
-    note: With the optional nozzles.
+    confidence: disputed
+    values:
+    - value: 0.075–0.75 mm
+      sources:
+      - ao100-brochure
+    - value: 0.1–0.75 mm
+      sources:
+      - ao100-page-jul
+      - ao100-page-oct
+    note: Both ranges include the optional nozzles.
   weight:
     value: 8.18
     display: 8.18 kg (18 lb)
@@ -78,12 +134,64 @@ specs:
     confidence: sourced
     sources:
     - ao100-brochure
+    - ao100-page-oct
   footprint:
     value: 464 × 483 × 381 mm
     display: 464 × 483 × 381 mm overall (18.3 × 19 × 15 in)
     confidence: sourced
     sources:
     - ao100-brochure
+    - ao100-page-oct
+  connectivity:
+    value: USB (115200 baud) and a micro SD card
+    confidence: sourced
+    sources:
+    - ao100-manual
+    - ao100-firmware
+    note: The micro SD card goes in an SDRAMPS adapter on the board.
+electronics:
+  mainboard:
+    value: RAMPS on an Arduino Mega
+    confidence: sourced
+    sources:
+    - ao100-bom
+    - ao100-manual
+    - ao100-firmware
+    note: The firmware is set for RAMPS 1.3 (board 33). The parts list says only "Ramps" and "Arduino"; the manual lists design
+      files for an Arduino Mega.
+  mcu:
+    confidence: needs-source
+    note: The manual names an Arduino Mega and the parts list an Arduino, but neither says which Mega or which chip.
+  drivers:
+    value: stepstick
+    display: Four plug-in Pololu drivers
+    confidence: sourced
+    sources:
+    - ao100-bom
+  motion:
+    value: 44.7 steps/mm on X and Y, 1512 on Z, 800 on the extruder
+    confidence: sourced
+    sources:
+    - ao100-firmware
+  psu:
+    value: Mains input 110–220 V AC, set to 110 V when sold
+    confidence: sourced
+    sources:
+    - ao100-brochure
+    - ao100-page-oct
+    note: The output voltage and rating were not found in the brochure, manual or parts list.
+electronics_note: Five Soyo SY42STH47-1504A NEMA 17 motors. The Z axis runs on two 3/8-12 ACME threaded rods, X and Y on GT2
+  belts (ao100-bom).
+firmware:
+  mainboard:
+    name: Marlin
+    version: '2012-05-12'
+    config: AO-100/software/2012-Q2/configs/marlin/Configuration.h
+    confidence: sourced
+    sources:
+    - ao100-firmware
+    - ao100-brochure
+    note: LulzBot published the source only. No ready-made firmware image was found in the AO-100 folder.
 model:
   status: wanted
 sources:
@@ -92,17 +200,48 @@ sources:
   url: https://download.lulzbot.com/AO-100/documentation/LulzBot-AO-100-brochure.pdf
   kind: manufacturer
   date: '2012-10-27'
-  note: Spec table on page 7.
+  note: Spec table on page 7. Read 2026-12-23.
 - id: fsf-ao100
   title: 'FSF bulletin: LulzBot AO-100 3D printer is certifiably fun'
   url: https://www.fsf.org/bulletin/2012/fall/lulzbot-ao-100-3d-printer-is-certifiably-fun
   kind: community
   date: '2012-11-27'
+  note: Read 2026-12-23.
 - id: ao100-manual
   title: AO-100 user manual
   url: https://download.lulzbot.com/AO-100/documentation/2012Q3/AO-100-User_Manual.pdf
   kind: manufacturer
   date: '2012-07-11'
+  note: Read 2026-12-23.
+- id: ao100-page-jul
+  title: lulzbot.com AO-100 product page (archived 16 Jul 2012)
+  url: https://web.archive.org/web/20120716053948/http://www.lulzbot.com:80/en/3d-printer/153-ao-100.html
+  kind: manufacturer
+  date: '2012-07-16'
+  note: Read 2026-12-23.
+- id: ao100-page-oct
+  title: lulzbot.com AO-100 product page (archived 14 Oct 2012)
+  url: https://web.archive.org/web/20121014033419/http://www.lulzbot.com:80/en/3d-printer/153-ao-100.html
+  kind: manufacturer
+  date: '2012-10-14'
+  note: Read 2026-12-23.
+- id: ao100-bom
+  title: AO-100 bill of materials
+  url: https://download.lulzbot.com/AO-100/hardware/AO-100_BOM.ods
+  kind: manufacturer
+  note: The sheet is titled "MiniMax". Read 2026-12-23.
+- id: ao100-firmware
+  title: AO-100 Marlin configuration
+  url: https://download.lulzbot.com/AO-100/software/2012-Q2/configs/marlin/Configuration.h
+  kind: source-code
+  date: '2012-05-12'
+  note: Read 2026-12-23.
+- id: lulzbot-printers-jan-2012
+  title: lulzbot.com 3D printer page (archived 8 Jan 2012)
+  url: https://web.archive.org/web/20120108002624/http://www.lulzbot.com:80/en/12-3d-printer
+  kind: manufacturer
+  date: '2012-01-08'
+  note: Lists an assembled Prusa Mendel and a used prototype, and no AO-100. Read 2026-12-23.
 - id: devel-copying
   title: devel.lulzbot.com COPYING (licence statement)
   url: https://devel.lulzbot.com/COPYING

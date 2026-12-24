@@ -68,11 +68,25 @@ specs:
     - creality-blog-e5
     - mh-guide
   footprint:
-    value: 440 × 410 × 465 mm
-    display: 440 × 410 × 465 mm
-    confidence: sourced
-    sources:
-    - creality-blog-e5
+    confidence: disputed
+    values:
+    - value: 440 × 410 × 465 mm
+      display: 440 × 410 × 465 mm
+      sources:
+      - creality-blog-e5
+      note: Creality gives this same size for the smaller Ender-3.
+    - value: 552 × 485 × 510 mm
+      display: 552 × 485 × 510 mm
+      sources:
+      - creality-e5-2019
+      note: From the specification table. The text of the same page says 440 × 410 × 465 mm.
+    - value: 400 × 380 × 400 mm
+      display: 400 × 380 × 400 mm
+      sources:
+      - all3dp-e5
+      note: From the specification table. The text of the same review says 440 × 410 × 465 mm.
+    note: >-
+      A measured size is wanted.
   nozzle:
     value: 0.4
     display: '0.4 mm (0.2 and 0.3 mm swappable)'

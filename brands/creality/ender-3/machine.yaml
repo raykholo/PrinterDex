@@ -93,6 +93,10 @@ specs:
   max_hotend_temp:
     confidence: disputed
     values:
+    - value: 255
+      display: 255 °C
+      sources:
+      - creality-e3-2018
     - value: 260
       display: 260 °C
       sources:
@@ -101,7 +105,8 @@ specs:
       display: 275 °C (firmware ceiling)
       sources:
       - gh-ender3-fw
-    note: One is a retailer rating, the other a firmware limit.
+    note: >-
+      Creality's rating, a retailer's rating and a firmware limit.
   max_bed_temp:
     confidence: disputed
     values:
@@ -115,12 +120,18 @@ specs:
       - gh-ender3-fw
     note: One is a retailer rating, the other a firmware limit.
   weight:
-    value: 7.5
-    display: 7.5 kg
-    unit: kg
-    confidence: sourced
-    sources:
-    - mh-e3
+    confidence: disputed
+    values:
+    - value: 8
+      display: 8 kg
+      sources:
+      - creality-e3-2018
+    - value: 7.5
+      display: 7.5 kg
+      sources:
+      - mh-e3
+    note: >-
+      Creality's 2018 page and the MatterHackers listing disagree.
   footprint:
     value: '440 × 410 × 465 mm'
     confidence: sourced

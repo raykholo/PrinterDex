@@ -81,21 +81,31 @@ specs:
       Creality says it sits on the X gantry and pushes filament to the hotend through a PTFE tube. The parts
       list has a 440 mm PTFE tube.
   max_hotend_temp:
-    value: 275
-    display: 275 °C (firmware limit, HEATER_0_MAXTEMP)
-    unit: °C
-    confidence: sourced
-    sources:
-    - gh-cr10-fw
-    note: A firmware ceiling, not a rated figure.
+    confidence: disputed
+    values:
+    - value: 250
+      display: 250 °C
+      sources:
+      - creality-cr10-2018
+    - value: 275
+      display: 275 °C (firmware ceiling)
+      sources:
+      - gh-cr10-fw
+    note: >-
+      One is the maker's rating, the other a firmware limit.
   max_bed_temp:
-    value: 150
-    display: 150 °C (firmware limit, BED_MAXTEMP)
-    unit: °C
-    confidence: sourced
-    sources:
-    - gh-cr10-fw
-    note: A firmware ceiling, not a rated figure.
+    confidence: disputed
+    values:
+    - value: 75
+      display: 75 °C
+      sources:
+      - creality-cr10-2018
+    - value: 150
+      display: 150 °C (firmware ceiling)
+      sources:
+      - gh-cr10-fw
+    note: >-
+      One is the maker's rating, the other a firmware limit.
   homing:
     value: X, Y and Z home to minimum (front left, bed down)
     confidence: sourced

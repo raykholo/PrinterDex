@@ -77,19 +77,31 @@ specs:
     sources:
     - mh-guide
   max_hotend_temp:
-    value: 255
-    display: 255 °C
-    unit: °C
-    confidence: sourced
-    sources:
-    - mh-e3v2
+    confidence: disputed
+    values:
+    - value: 250
+      display: 250 °C
+      sources:
+      - creality-e3v2-manual
+    - value: 255
+      display: 255 °C
+      sources:
+      - mh-e3v2
+    note: >-
+      Creality's manual and the MatterHackers listing disagree.
   max_bed_temp:
-    value: 110
-    display: 110 °C
-    unit: °C
-    confidence: sourced
-    sources:
-    - mh-e3v2
+    confidence: disputed
+    values:
+    - value: 100
+      display: 100 °C
+      sources:
+      - creality-e3v2-manual
+    - value: 110
+      display: 110 °C
+      sources:
+      - mh-e3v2
+    note: >-
+      Creality's manual and the MatterHackers listing disagree.
   weight:
     value: 7.8
     display: 7.8 kg

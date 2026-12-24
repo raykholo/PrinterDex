@@ -92,12 +92,19 @@ specs:
     sources:
     - toms-k1
   weight:
-    value: 12.5
-    display: 12.5 kg
-    unit: kg
-    confidence: sourced
-    sources:
-    - toms-k1
+    confidence: disputed
+    values:
+    - value: 12.5
+      display: 12.5 kg
+      sources:
+      - toms-k1
+      note: Creality's K1 manual says the same.
+    - value: 12
+      display: 12 kg
+      sources:
+      - store-k1
+    note: >-
+      Creality's manual and its store page disagree.
   max_bed_temp:
     value: 100
     display: '100 °C'

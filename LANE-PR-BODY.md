@@ -16,3 +16,15 @@ Sources are Creality's own product pages (archived copies), its PDF manuals, the
 ## Not checked
 
 The validator and tests have not been run on this change.
+
+## Second commit: older facts that the new sources contradict
+
+Ten facts that were marked sourced, or already disputed, now show every value we found:
+
+- **CR-10:** max nozzle and bed temperature.
+- **Ender-3:** max nozzle temperature and weight.
+- **Ender-3 Pro:** machine size and power supply rating.
+- **Ender-3 V2:** max nozzle and bed temperature.
+- **Ender-5 and K1:** the Ender-5 machine size and the K1 weight.
+
+No earlier value was removed.

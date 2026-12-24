@@ -79,11 +79,18 @@ specs:
     sources:
     - toms-e3pro
   footprint:
-    value: 445 × 432 × 457 mm
-    display: 17.5 × 17 × 18 in (445 × 432 × 457 mm)
-    confidence: sourced
-    sources:
-    - toms-e3pro
+    confidence: disputed
+    values:
+    - value: 440 × 440 × 465 mm
+      display: 440 × 440 × 465 mm
+      sources:
+      - creality-e3pro-2019
+    - value: 445 × 432 × 457 mm
+      display: 17.5 × 17 × 18 in (445 × 432 × 457 mm)
+      sources:
+      - toms-e3pro
+    note: >-
+      Creality's 2019 page and Tom's Hardware disagree.
   weight:
     value: 6.9
     display: '6.9 kg'
@@ -124,10 +131,18 @@ electronics:
     sources:
     - toms-e3pro
   psu:
-    value: Mean Well, 350 W
-    confidence: sourced
-    sources:
-    - toms-e3pro
+    confidence: disputed
+    values:
+    - value: 24 V, 270 W, Mean Well
+      display: 24 V, 270 W, Mean Well
+      sources:
+      - creality-e3pro-2019
+    - value: Mean Well, 350 W
+      display: Mean Well, 350 W
+      sources:
+      - toms-e3pro
+    note: >-
+      Both name Mean Well; the power figures differ.
 electronics_note: >-
   Silent-board variants of the Ender-3 Pro exist in the aftermarket (V4.2.7 with TMC2225); that board is a Creality
   upgrade part, not stock.

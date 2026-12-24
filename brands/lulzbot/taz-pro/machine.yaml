@@ -19,8 +19,9 @@ price:
     - pro-launch
     - pro-page
 kinematics: cartesian-bed-y
-kinematics_note: The product pages do not name the motion system; cartesian-bed-y is read from the bed-slinger layout
-  and is not stated in a cited source.
+kinematics_note: >-
+  No page read names the motion system. The quick start guide mounts the print bed on the Y-axis assembly and
+  says the bed moves forward after a print.
 key_facts:
   - value: 280 × 280 × 285
     label: build volume, mm
@@ -88,12 +89,17 @@ specs:
     sources:
       - pro-specs
   max_speed:
-    value: 200
-    display: 200 mm/s (non-printing moves)
     unit: mm/s
-    confidence: sourced
-    sources:
-      - pro-specs
+    confidence: disputed
+    values:
+      - value: 200
+        display: 200 mm/s (non-printing moves)
+        sources: [ pro-specs ]
+        note: "The page calls it the firmware-limited top speed on X and Y."
+      - value: 300
+        display: 300 mm/s (limit on X and Y)
+        sources: [ pro-fw-config ]
+        note: "DEFAULT_MAX_FEEDRATE in the Marlin 2.0.0.144 settings."
   layer_height:
     value: 0.05–0.4 mm
     confidence: sourced
@@ -143,8 +149,8 @@ electronics:
   motion:
     value: 100 steps/mm on X and Y, 500 on Z, 420 on the extruders
     confidence: sourced
-    sources: [ pro-fw-config ]
-    note: "Moons' motors; the Z motor type 4118S-08P-07RO appears once in the parts list. Two Actuonix PQ12 linear servos lift the hot ends."
+    sources: [ pro-fw-config, pro-bom ]
+    note: "Moons' motors (parts list). The parts list also has two Actuonix PQ12 linear servos."
   motor_current:
     value: 975 mA on X, Y and Z, 960 mA on the extruders
     confidence: sourced

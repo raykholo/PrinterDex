@@ -24,8 +24,9 @@ variants:
       it HS; the 2019 manual calls it HE 0.5 mm. Later units ship with the SE tool head (2.85 mm, 0.5 mm, nickel-plated copper).
     sources: [ workhorse-page, workhorse-manual, workhorse-bom, workhorse-specs ]
 kinematics: cartesian-bed-y
-kinematics_note: The product pages do not name the motion system; cartesian-bed-y is read from the bed-slinger layout
-  and is not stated in a cited source.
+kinematics_note: >-
+  No page read names the motion system. The manual says the print bed moves forward when a print is ready and
+  puts the belt tightener on the Y-axis plate.
 key_facts:
   - value: 280 × 280 × 285
     label: build volume, mm
@@ -137,7 +138,7 @@ electronics:
     sources: [ workhorse-bom ]
     note: "UltiMachine LB_GLCD."
   probe:
-    value: The nozzle touches the four bed corners and makes an electrical contact
+    value: The nozzle touches the bed corners and makes an electrical contact
     confidence: sourced
     sources: [ workhorse-manual ]
   motion:

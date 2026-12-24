@@ -128,15 +128,15 @@ electronics:
     sources: [ mini-bom ]
     note: "From the release 1.04 parts list. Earlier releases were not checked."
   probe:
-    value: The nozzle touches the four bed corners and makes an electrical contact
+    value: The nozzle touches the bed corners and makes an electrical contact
     confidence: sourced
     sources: [ mini-manual-104 ]
     note: "It wipes the nozzle first and tries up to three times."
   motion:
     value: 100.5 steps/mm on X and Y, 1600 on Z, 833 on the extruder
     confidence: sourced
-    sources: [ mini-fw-config ]
-    note: "From the 2019 firmware settings (1.1.9.34), not from the 1.1.0.11 build in the release 1.04 folder. Release 1.04 uses Moons' motors on all axes (change list) and a 10 mm Z screw with 2 mm lead (parts list)."
+    sources: [ mini-fw-config, mini-changes, mini-bom ]
+    note: "Steps are from the 2019 firmware settings (1.1.9.34), not from the 1.1.0.11 build in the release 1.04 folder. Release 1.04 uses Moons' motors on all axes (change list) and a 10 mm Z screw with 2 mm lead (parts list)."
   motor_current:
     value: 1.30 A on X and Y, 1.63 A on Z, 1.25 A on the extruder
     confidence: sourced
@@ -154,7 +154,7 @@ firmware:
     rollback_file: firmware-hex
     confidence: sourced
     sources: [ mini-firmware ]
-    note: The build in the release 1.04 folder. Earlier releases shipped other builds.
+    note: The build in the release 1.04 folder. Earlier releases were not checked.
 model:
   status: wanted
 sources:

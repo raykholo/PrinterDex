@@ -15,8 +15,9 @@ price:
   confidence: sourced
   sources: [ 3dpi-sidekick-pricing, proxt-page ]
 kinematics: cartesian-bed-y
-kinematics_note: The product pages do not name the motion system; cartesian-bed-y is read from the bed-slinger layout and
-  is not stated in a cited source.
+kinematics_note: >-
+  No page read names the motion system. The quick start guide mounts the print bed on the Y-axis assembly and
+  says the bed moves forward after a print.
 key_facts:
 - value: 280 × 280 × 586
   label: build volume, mm
@@ -44,8 +45,8 @@ specs:
   extruder:
     value: HS+ tool head, single (E3D Titan Aero)
     confidence: sourced
-    sources: [ proxt-page ]
-    note: "A dual extruder was sold separately."
+    sources: [ proxt-page, proxt-qsg ]
+    note: "The product page and the quick start guide name the TAZ Pro Dual Extruder as an option."
   nozzle:
     value: 1.2
     display: 1.2 mm (hardened steel)

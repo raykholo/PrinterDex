@@ -17,8 +17,9 @@ price:
   sources: [ sk747-page ]
   note: The price before options. The tool head, bed and screen are chosen on the order page.
 kinematics: cartesian-bed-y
-kinematics_note: The product pages do not name the motion system; cartesian-bed-y is read from the bed-slinger layout and
-  is not stated in a cited source. The brochure says motion is belt driven in all axes.
+kinematics_note: >-
+  No page read names the motion system. The user guide says the print bed moves forward after a print and calls
+  the bed unit the Y-axis assembly. The brochure says motion is belt driven in all axes.
 key_facts:
 - value: 231 × 231 × 248
   label: build volume, mm

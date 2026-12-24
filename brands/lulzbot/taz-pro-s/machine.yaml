@@ -18,8 +18,9 @@ price:
   sources:
     - pros-page
 kinematics: cartesian-bed-y
-kinematics_note: The product pages do not name the motion system; cartesian-bed-y is read from the bed-slinger layout
-  and is not stated in a cited source.
+kinematics_note: >-
+  No page read names the motion system. The quick start guide mounts the print bed on the Y-axis assembly and
+  says the bed moves forward after a print.
 key_facts:
   - value: 1.75 mm
     label: filament

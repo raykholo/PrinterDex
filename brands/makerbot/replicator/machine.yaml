@@ -23,39 +23,85 @@ released:
   - hackaday-replicator
   note: Hackaday reported it on 9 January 2012.
 price:
-  value: 1750
-  display: US$1,750 (single extruder); dual extruder US$250 more
   unit: USD
-  confidence: sourced
-  sources:
-  - hackaday-replicator
+  confidence: disputed
+  values:
+  - value: 1749
+    display: US$1,749 (single extruder)
+    sources:
+    - store-2012
+    - mb-launch
+  - value: 1750
+    display: US$1,750 (single extruder); dual extruder US$250 more
+    sources:
+    - hackaday-replicator
+  note: MakerBot's store and press release say $1,749. Hackaday says $1,750.
 predecessor: thing-o-matic
 successor: replicator-2
 kinematics: cartesian-bed-z
 key_facts:
-- value: $1,750
-  label: single-extruder price
+- value: 225 × 145 × 150
+  label: build volume, mm
 flags:
-  open_hardware: unknown
-  open_hardware_note: MakerBot is widely described as having published this design, but no page opened for this
-    entry says so. Wikipedia places the shift to closed designs at the Replicator 2. A source is wanted.
+  open_hardware: full
+  open_hardware_note: 'MakerBot''s launch press release calls it an open source 3D printer. Its store page says the company
+    shares the machine designs, including the laser-cut files and the software.'
 specs:
   build_volume:
     value:
-      x: 226
+      x: 225
       y: 145
       z: 150
-    display: about 9 × 6 × 6 in
+    display: 225 × 145 × 150 mm (8.9 × 5.7 × 5.9 in)
     unit: mm
-    confidence: needs-source
-    note: Hackaday gives "about 9x6x6 inches". One search result put it at 22.6 × 14.5 × 15.0 cm; that page was
-      not opened.
+    confidence: sourced
+    sources:
+    - store-2012
+    note: Hackaday gives about 9 × 6 × 6 in from the launch video.
   filament:
     value: 1.75
-    display: 1.75 mm
+    display: 1.75 mm, ABS or PLA
     unit: mm
-    confidence: needs-source
-    note: 1.75 mm recalled from general knowledge, not opened.
+    confidence: sourced
+    sources:
+    - store-2012
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - store-2012
+  layer_height:
+    value: 0.2–0.3 mm
+    confidence: sourced
+    sources:
+    - store-2012
+    note: With the stock nozzle.
+  max_hotend_temp:
+    value: 230
+    display: 230 °C, recommended maximum
+    unit: °C
+    confidence: sourced
+    sources:
+    - store-2012
+  max_bed_temp:
+    value: 120
+    display: 120 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - store-2012
+  connectivity:
+    value: USB, SD card; LCD and control pad
+    confidence: sourced
+    sources:
+    - store-2012
+  footprint:
+    value: 320 × 467 × 381 mm
+    confidence: sourced
+    sources:
+    - store-2012
 model:
   status: wanted
 sources:
@@ -64,3 +110,15 @@ sources:
   url: https://hackaday.com/2012/01/09/print-huge-stuff-with-the-makerbot-replicator
   kind: review
   date: '2012-01-09'
+- id: store-2012
+  title: 'MakerBot store: The MakerBot Replicator (archived 12 January 2012)'
+  url: https://web.archive.org/web/20120112024722/http://store.makerbot.com:80/replicator-404.html
+  kind: manufacturer
+  date: '2012-01-12'
+  note: Read 2026-12-23.
+- id: mb-launch
+  title: 'MakerBot: Introducing The MakerBot Replicator, press release (archived 14 October 2016)'
+  url: https://web.archive.org/web/20161014191314/http://www.makerbot.com:80/media-center/2012/01/09/introducing-the-makerbot-replicator
+  kind: manufacturer
+  date: '2012-01-10'
+  note: Read 2026-12-23.

@@ -5,7 +5,7 @@ aliases:
 - TOM
 tagline: The open-source kit that followed the Cupcake
 summary: MakerBot's second kit printer, released in 2010 and licensed as open-source hardware under GPLv3. It had
-  upgraded electronics, an MK5 plastruder and an optional heated platform. It was discontinued in spring 2012 when
+  upgraded electronics, an MK5 plastruder and an automated build platform. It was discontinued in spring 2012 when
   the closed-design Replicator line took over.
 released:
   value: 2010-09
@@ -20,16 +20,23 @@ discontinued:
   sources:
   - wp-tom
 price:
-  confidence: needs-source
-  note: No launch price in the sources read.
+  value: 1225
+  display: US$1,225 kit (September 2010)
+  unit: USD
+  confidence: sourced
+  sources:
+  - store-launch
+  - store-2011-02
+  note: The kit had gone up to $1,299 by February 2011.
 predecessor: cupcake-cnc
 successor: replicator
 kinematics: other
-kinematics_note: Unconfirmed. A source for the motion system is wanted.
+kinematics_note: MakerBot's store describes a cantilevered Z stage driven by a lead screw, and its quick-start guide has the extruder
+  bolted to that stage. No source read says how X and Y are split.
 frame: laser-cut plywood
 key_facts:
-- value: 100 × 100 × 100
-  label: build volume, mm
+- value: US$1,225
+  label: kit price, September 2010
 - value: GPLv3
   label: open-source hardware
 flags:
@@ -37,23 +44,44 @@ flags:
   open_hardware_note: 'Wikipedia: open-source hardware licensed under the GNU GPLv3.'
 specs:
   build_volume:
-    value:
-      x: 100
-      y: 100
-      z: 100
-    display: 100 × 100 × 100 mm
+    unit: mm
+    confidence: disputed
+    values:
+    - value:
+        x: 100
+        y: 100
+        z: 100
+      display: 100 × 100 × 100 mm (with the Automated Build Platform)
+      sources:
+      - wp-tom
+      - mb-wiki
+    - value:
+        x: 96
+        y: 108
+        z: 115
+      display: 96 × 108 × 115 mm
+      sources:
+      - store-2011-01
+      - store-mk7
+    - value:
+        x: 110
+        y: 110
+        z: 120
+      display: 110 × 110 × 120 mm (with the acrylic platform)
+      sources:
+      - mb-wiki
+    note: MakerBot's own wiki and store give different sizes, and the wiki's depend on the platform fitted.
+  filament:
+    value: 3
+    display: 3 mm at first; 1.75 mm from the MK7 extruder (2011)
     unit: mm
     confidence: sourced
     sources:
-    - wp-tom
-  filament:
-    value: 3
-    display: 3 mm
-    unit: mm
-    confidence: needs-source
-    note: Thing-O-Matic used 3 mm filament; recalled from general knowledge, not opened.
-electronics_note: Wikipedia describes upgraded electronics, an MK5 plastruder and a heated, automated build platform.
-  Whether the heated platform was standard or an option is not confirmed here.
+    - mb-wiki
+    - store-mk7
+    note: MakerBot's wiki lists 3 mm. By September 2011 the kit shipped with the StepStruder MK7, which takes 1.75 mm only.
+electronics_note: MakerBot's 4th generation electronics, with USB on the motherboard and endstops on all axes. The first kits
+  came with the MK5 plastruder and the Automated Build Platform v2.0, per MakerBot's store.
 model:
   status: wanted
 sources:
@@ -61,3 +89,39 @@ sources:
   title: 'Wikipedia: Thing-O-Matic (MakerBot model table)'
   url: https://en.wikipedia.org/wiki/Thing-O-Matic
   kind: community
+- id: store-launch
+  title: 'MakerBot store: Thing-O-Matic Kit (archived 27 September 2010)'
+  url: https://web.archive.org/web/20100927223723/http://store.makerbot.com:80/3d-printers/thing-o-matic/makerbot-thing-o-matic.html
+  kind: manufacturer
+  date: '2010-09-27'
+  note: Read 2026-12-23.
+- id: store-2011-01
+  title: 'MakerBot store: Thing-O-Matic Kit (archived 16 January 2011)'
+  url: https://web.archive.org/web/20110116072554/http://store.makerbot.com/makerbot-thing-o-matic.html
+  kind: manufacturer
+  date: '2011-01-16'
+  note: Read 2026-12-24.
+- id: store-2011-02
+  title: 'MakerBot store: Thing-O-Matic category (archived 19 February 2011)'
+  url: https://web.archive.org/web/20110219132653/http://store.makerbot.com/3d-printers/thing-o-matic.html
+  kind: manufacturer
+  date: '2011-02-19'
+  note: Read 2026-12-24.
+- id: store-mk7
+  title: 'MakerBot store: Thing-O-Matic Kit with MK7 (archived 23 September 2011)'
+  url: https://web.archive.org/web/20110923170500/http://store.makerbot.com:80/thing-o-matic-kit-mk7.html
+  kind: manufacturer
+  date: '2011-09-23'
+  note: Read 2026-12-23.
+- id: mb-wiki
+  title: 'MakerBot wiki: Thing-O-Matic (archived 9 December 2011)'
+  url: https://web.archive.org/web/20111209055228/http://wiki.makerbot.com/thingomatic
+  kind: manufacturer
+  date: '2011-12-09'
+  note: Read 2026-12-24.
+- id: quick-start
+  title: 'MakerBot: Assembled Thing-O-Matic Quick Start Guide (archived 17 April 2013)'
+  url: https://web.archive.org/web/20130417194305/http://downloads.makerbot.com:80/support/pdf/Thing-O-Matic/Docs/Assembled%20Thing-O-Matic%20Quick-Start%20Guide.pdf
+  kind: manufacturer
+  date: '2013-04-17'
+  note: Read 2026-12-23.

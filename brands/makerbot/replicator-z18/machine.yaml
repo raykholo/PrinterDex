@@ -3,7 +3,7 @@ brand: makerbot
 name: Replicator Z18
 tagline: MakerBot's big-format Replicator
 summary: A large-format single-extruder Replicator announced in January 2014 alongside the 5th Generation Replicator.
-  At 300 × 305 × 475 mm it was MakerBot's tallest printer of that era; TechCrunch reported pre-orders in March 2014.
+  With a build height of 18 in it was MakerBot's tallest printer of that era; TechCrunch reported pre-orders in March 2014.
 released:
   value: 2014-01
   display: announced January 2014
@@ -14,30 +14,88 @@ released:
     is uncertain.
 price:
   value: 6499
-  display: US$6,499 (unconfirmed)
+  display: US$6,499 at announcement
   unit: USD
-  confidence: needs-source
-  note: A 2016 review snippet (not opened) calls it a "$6,499" printer.
+  confidence: sourced
+  sources:
+  - store-2014
 kinematics: cartesian-bed-z
 key_facts:
-- value: 300 × 305 × 475
-  label: build volume, mm
+- value: US$6,499
+  label: launch price
+- value: 18 in
+  label: build height
 flags:
   open_hardware: none
   open_hardware_note: Wikipedia groups the Z18 with the 5th-generation line, which moved to proprietary firmware
     and file format.
 specs:
   build_volume:
-    value:
-      x: 300
-      y: 305
-      z: 475
-    display: 300 × 305 × 475 mm
+    unit: mm
+    confidence: disputed
+    values:
+    - value:
+        x: 305
+        y: 305
+        z: 457
+      display: 305 × 305 × 457 mm (12 × 12 × 18 in)
+      sources:
+      - store-2014
+    - value:
+        x: 300
+        y: 305
+        z: 457
+      display: 300 × 305 × 457 mm (11.8 × 12 × 18 in)
+      sources:
+      - product-page
+    - value:
+        x: 300
+        y: 305
+        z: 475
+      display: 300 × 305 × 475 mm
+      sources:
+      - wp-models
+      note: Wikipedia also gives 18 in for this height, which is 457 mm.
+    note: MakerBot's launch page and its 2017 page differ on the width. Wikipedia differs on the height.
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA
     unit: mm
     confidence: sourced
     sources:
-    - wp-models
-    note: Wikipedia notes its own dimension labels for this row are inconsistent.
+    - product-page
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - product-page
+  layer_height:
+    value: 0.1
+    display: 100 micron
+    unit: mm
+    confidence: sourced
+    sources:
+    - product-page
+  connectivity:
+    value: USB, Ethernet, Wi-Fi
+    confidence: sourced
+    sources:
+    - store-2014
+    - product-page
+  weight:
+    value: 41
+    display: 41 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - product-page
+  footprint:
+    value: 49.3 × 56.5 × 86.1 cm
+    confidence: sourced
+    sources:
+    - product-page
 model:
   status: wanted
 sources:
@@ -45,3 +103,15 @@ sources:
   title: 'Wikipedia: Cupcake CNC (MakerBot model table)'
   url: https://en.wikipedia.org/wiki/Cupcake_CNC
   kind: community
+- id: store-2014
+  title: 'MakerBot store: Replicator Z18 (archived 9 January 2014)'
+  url: https://web.archive.org/web/20140109185423/http://store.makerbot.com:80/replicator-z18
+  kind: manufacturer
+  date: '2014-01-09'
+  note: Read 2026-12-23.
+- id: product-page
+  title: 'MakerBot: Replicator Z18 (archived 16 January 2017)'
+  url: https://web.archive.org/web/20170116154406/https://www.makerbot.com/replicator-z18/
+  kind: manufacturer
+  date: '2017-01-16'
+  note: Read 2026-12-23.

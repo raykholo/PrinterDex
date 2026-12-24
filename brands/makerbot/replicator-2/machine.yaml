@@ -54,17 +54,36 @@ specs:
     - make-r2
   filament:
     value: 1.75
-    display: 1.75 mm
+    display: 1.75 mm PLA
     unit: mm
-    confidence: needs-source
-    note: 1.75 mm recalled from general knowledge, not opened.
-  connectivity:
-    value: LCD and gamepad, SD card printing; USB to a computer
     confidence: sourced
     sources:
+    - user-manual
+  connectivity:
+    value: USB, SD card; LCD and gamepad
+    confidence: sourced
+    sources:
+    - user-manual
     - make-r2
-    note: Make confirms the LCD controls and SD card printing. USB is assumed from the MakerWare workflow and not
-      confirmed.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - user-manual
+  weight:
+    value: 11.5
+    display: 11.5 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - user-manual
+  footprint:
+    value: 49 × 32 × 38 cm without the spool
+    confidence: sourced
+    sources:
+    - user-manual
 model:
   status: wanted
 sources:
@@ -76,3 +95,9 @@ sources:
   title: 'Make: MakerBot Replicator 2'
   url: https://makezine.com/article/digital-fabrication/3d-printing-workshop/replicator-2
   kind: review
+- id: user-manual
+  title: 'MakerBot Replicator 2 User Manual (archived 25 October 2012)'
+  url: https://web.archive.org/web/20121025144903/http://downloads.makerbot.com/replicator2/MakerBot_Replicator2_user_manual.pdf
+  kind: manufacturer
+  date: '2012-10-25'
+  note: Read 2026-12-23.

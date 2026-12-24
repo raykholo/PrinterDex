@@ -14,19 +14,27 @@ released:
   - de247-sketch-classroom
   note: Announced 5 Feb 2020 with SKETCH Classroom, shipping from 17 Feb 2020.
 price:
-  value: 1299
-  display: US$1,299 (SKETCH Classroom, October 2022)
   unit: USD
-  confidence: sourced
-  sources:
-  - tpi-sketch-large
+  confidence: disputed
+  values:
+  - value: 1299
+    display: US$1,299 for one SKETCH (October 2022)
+    sources:
+    - product-page-2022
+    note: The same page starts the two-printer SKETCH Classroom at $1,999.
+  - value: 1299
+    display: US$1,299 for SKETCH Classroom (October 2022)
+    sources:
+    - tpi-sketch-large
+  note: The sources disagree on what $1,299 buys. In March 2020 MakerBot sold the two-printer SKETCH Classroom from $1,799 (classroom-page-2020).
+    A 2020 price for one printer is wanted.
 kinematics: other
 kinematics_note: Unconfirmed. A source for the motion system is wanted.
 key_facts:
 - value: 150 × 150 × 150
   label: build volume, mm
 - value: $1,299
-  label: Classroom price (2022)
+  label: price in October 2022
 flags:
   open_hardware: unknown
   open_hardware_note: No source read states this model's status.
@@ -90,3 +98,15 @@ sources:
   url: https://3dprintingindustry.com/?p=216130
   kind: review
   date: '2022-10-24'
+- id: product-page-2022
+  title: 'MakerBot: SKETCH (archived 22 October 2022)'
+  url: https://web.archive.org/web/20221022054939/https://www.makerbot.com/3d-printers/sketch/
+  kind: manufacturer
+  date: '2022-10-22'
+  note: Read 2026-12-24.
+- id: classroom-page-2020
+  title: 'MakerBot: SKETCH Classroom (archived 20 March 2020)'
+  url: https://web.archive.org/web/20200320002111/https://www.makerbot.com/3d-printers/sketch-classroom/
+  kind: manufacturer
+  date: '2020-03-20'
+  note: Read 2026-12-24.

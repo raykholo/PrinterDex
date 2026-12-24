@@ -19,12 +19,19 @@ discontinued:
   note: Wikipedia says production ran April 2009 to September 2010, when the Thing-O-Matic arrived.
 price:
   value: 750
-  display: US$750 (unconfirmed)
-  confidence: needs-source
-  note: A Gizmodo headline cited by Wikipedia says "$750". That article was not opened.
+  display: US$750 kit (presale, March 2009)
+  unit: USD
+  confidence: sourced
+  sources:
+  - store-presale
+  - store-basic
+  - store-2010
+  note: The presale kit was $750 in March 2009. The Basic Kit was $725 in April 2009 and $750 in January 2010, next to a $950 Deluxe Kit.
 successor: thing-o-matic
 kinematics: other
-kinematics_note: Unconfirmed. A source for the motion system is wanted.
+kinematics_note: 'Cartesian, but not one of the listed types. MakerBot''s build guide has the build platform on a Y stage,
+  which rides on the X stage, so the bed moves in both X and Y. The Z stage goes up and down on four threaded rods.
+  MakerBot''s store says the extruder mounts on that Z stage.'
 frame: laser-cut plywood
 key_facts:
 - value: 100 × 100 × 130
@@ -50,8 +57,10 @@ specs:
     value: 3
     display: 3 mm
     unit: mm
-    confidence: needs-source
-    note: Cupcake used 3 mm filament; recalled from general knowledge, not opened.
+    confidence: sourced
+    sources:
+    - build-guide
+    - store-ultimate
 model:
   status: wanted
 sources:
@@ -59,3 +68,39 @@ sources:
   title: 'Wikipedia: Cupcake CNC (MakerBot model table)'
   url: https://en.wikipedia.org/wiki/Cupcake_CNC
   kind: community
+- id: store-presale
+  title: 'MakerBot store: CupCake CNC Kit Presale (archived 22 March 2009)'
+  url: https://web.archive.org/web/20090322135552/http://store.makerbot.com:80/cupcake-cnc/cupcake-cnc-presale.html
+  kind: manufacturer
+  date: '2009-03-22'
+  note: Read 2026-12-23.
+- id: store-basic
+  title: 'MakerBot store: CupCake CNC Basic Kit (archived 23 April 2009)'
+  url: https://web.archive.org/web/20090423061411/http://store.makerbot.com:80/cupcake-cnc/cupcake-cnc-basic.html
+  kind: manufacturer
+  date: '2009-04-23'
+  note: Read 2026-12-23.
+- id: store-2010
+  title: 'MakerBot store: front page (archived 10 January 2010)'
+  url: https://web.archive.org/web/20100110105329/http://store.makerbot.com:80/
+  kind: manufacturer
+  date: '2010-01-10'
+  note: Read 2026-12-23.
+- id: store-ultimate
+  title: 'MakerBot store: CupCake CNC Ultimate Kit (archived 28 September 2010)'
+  url: https://web.archive.org/web/20100928003328/http://store.makerbot.com:80/3d-printers/cupcake-cnc/cupcake-cnc-ultimate.html
+  kind: manufacturer
+  date: '2010-09-28'
+  note: Read 2026-12-23.
+- id: store-mk5
+  title: 'MakerBot store: Plastruder MK5 (archived 6 December 2010)'
+  url: https://web.archive.org/web/20101206103212/http://store.makerbot.com/plastruder-mk5.html
+  kind: manufacturer
+  date: '2010-12-06'
+  note: Read 2026-12-23.
+- id: build-guide
+  title: 'MakerBot: Cupcake CNC Batch 10+ and Starter Kit Build Instructions (archived 22 January 2015)'
+  url: https://web.archive.org/web/20150122020604/http://downloads.makerbot.com:80/support/pdf/Cupcake/Docs/Cupcake%20Build%20Sequence%20-%20Batch%2010.pdf
+  kind: manufacturer
+  date: '2015-01-22'
+  note: Read 2026-12-23.

@@ -11,30 +11,93 @@ released:
   sources:
   - wp-models
 price:
-  display: US$1,999 intro / US$2,499 (unconfirmed)
-  confidence: needs-source
-  note: 'Reports differ: an introductory US$1,999 and a US$2,499 review price appeared in search results. Neither
-    page was opened.'
+  value: 2499
+  display: US$2,499 list; US$1,999 until 31 October 2016
+  unit: USD
+  confidence: sourced
+  sources:
+  - tpi-2016
 predecessor: replicator-5th-gen
 kinematics: cartesian-bed-z
 key_facts:
-- value: 295 × 195 × 165
-  label: build volume, mm
+- value: US$2,499
+  label: list price
 flags:
   open_hardware: unknown
   open_hardware_note: Successor to the 5th Generation Replicator, which Wikipedia says was proprietary. No source
     read states this model's status directly.
 specs:
   build_volume:
-    value:
-      x: 295
-      y: 195
-      z: 165
-    display: about 295 × 195 × 165 mm
+    unit: mm
+    confidence: disputed
+    values:
+    - value:
+        x: 295
+        y: 195
+        z: 165
+      display: 295 × 195 × 165 mm
+      sources:
+      - wp-models
+      - product-page
+    - value:
+        x: 295
+        y: 195
+        z: 160
+      display: 295 × 195 × 160 mm
+      sources:
+      - user-manual
+    note: MakerBot's product page and its user manual give different heights.
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA or Tough PLA
     unit: mm
     confidence: sourced
     sources:
-    - wp-models
+    - product-page
+    - user-manual
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - product-page
+    - user-manual
+  layer_height:
+    value: 100–300 micron
+    confidence: sourced
+    sources:
+    - user-manual
+  bed:
+    value: Flexible build plate with a grip surface
+    confidence: sourced
+    sources:
+    - product-page
+  bed_levelling:
+    value: Factory levelled
+    confidence: sourced
+    sources:
+    - product-page
+  connectivity:
+    value: USB, Ethernet, Wi-Fi
+    confidence: sourced
+    sources:
+    - product-page
+    - user-manual
+  weight:
+    value: 18.3
+    display: 18.3 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - product-page
+    - user-manual
+  footprint:
+    value: 52.8 × 44.1 × 41.0 cm
+    confidence: sourced
+    sources:
+    - product-page
+    - user-manual
 model:
   status: wanted
 sources:
@@ -42,3 +105,21 @@ sources:
   title: 'Wikipedia: Cupcake CNC (MakerBot model table)'
   url: https://en.wikipedia.org/wiki/Cupcake_CNC
   kind: community
+- id: tpi-2016
+  title: '3D Printing Industry: MakerBot promises improved performance with new products'
+  url: https://3dprintingindustry.com/news/makerbot-promises-improved-performance-with-new-products-96179/
+  kind: review
+  date: '2016-09-21'
+  note: Read 2026-12-23.
+- id: product-page
+  title: 'MakerBot: Replicator+ (archived 10 October 2016)'
+  url: https://web.archive.org/web/20161010215646/https://www.makerbot.com/replicator/
+  kind: manufacturer
+  date: '2016-10-10'
+  note: Read 2026-12-23.
+- id: user-manual
+  title: 'MakerBot Replicator+ User Manual (archived 26 May 2022)'
+  url: https://web.archive.org/web/20220526211632/https://www.makerbot.com/wp-content/uploads/2018/09/Replicator_User_Manual.pdf
+  kind: manufacturer
+  date: '2022-05-26'
+  note: Read 2026-12-23.

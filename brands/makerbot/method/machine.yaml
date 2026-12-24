@@ -11,12 +11,18 @@ released:
   sources:
   - wp-models
 price:
-  confidence: needs-source
-  note: MatterHackers shows a list price of US$5,262.11, a reseller price rather than a launch price. Launch MSRP
-    not confirmed.
+  value: 6499
+  display: US$6,499 (April 2019)
+  unit: USD
+  confidence: sourced
+  sources:
+  - product-page-2019
+  - store-2020
+  note: The earliest MakerBot price found. By August 2020 its store listed $4,999.
 successor: method-x
 kinematics: other
-kinematics_note: Unconfirmed. A source for the motion system is wanted.
+kinematics_note: MakerBot's manual says the gantry moves the extruders along X and Y. No source read says what moves in Z, so the
+  type is left open.
 key_facts:
 - value: 190 × 190 × 196
   label: build volume, mm (single extrusion)
@@ -53,6 +59,36 @@ specs:
     confidence: sourced
     sources:
     - matterhackers-method
+  bed:
+    value: Flexible steel build plate, not heated; the chamber is heated instead
+    confidence: sourced
+    sources:
+    - tech-specs
+    - mb-deeper-look
+  extruder:
+    value: Two extruders
+    confidence: sourced
+    sources:
+    - tech-specs
+  max_speed:
+    value: 500
+    display: 500 mm/s print head travel
+    unit: mm/s
+    confidence: sourced
+    sources:
+    - tech-specs
+  weight:
+    value: 29.5
+    display: 29.5 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - tech-specs
+  footprint:
+    value: 43.7 × 41.3 × 64.9 cm
+    confidence: sourced
+    sources:
+    - tech-specs
 model:
   status: wanted
 sources:
@@ -64,3 +100,33 @@ sources:
   title: 'MatterHackers: MakerBot Method listing'
   url: https://www.matterhackers.com/store/l/makerbot-method-3d-printer/sk/ME8144UE
   kind: listing
+- id: product-page-2019
+  title: 'MakerBot: Method (archived 21 April 2019)'
+  url: https://web.archive.org/web/20190421143818/https://www.makerbot.com/3d-printers/method/
+  kind: manufacturer
+  date: '2019-04-21'
+  note: Read 2026-12-23.
+- id: tech-specs
+  title: 'MakerBot: Method tech specs (archived 21 July 2019)'
+  url: https://web.archive.org/web/20190721205824/https://www.makerbot.com/3d-printers/method/tech-specs/
+  kind: manufacturer
+  date: '2019-07-21'
+  note: Read 2026-12-23.
+- id: store-2020
+  title: 'MakerBot store: Method (archived 6 August 2020)'
+  url: https://web.archive.org/web/20200806222945/https://store.makerbot.com/method
+  kind: manufacturer
+  date: '2020-08-06'
+  note: Read 2026-12-23.
+- id: user-manual
+  title: 'MakerBot Method Reference Guide (archived 24 May 2025)'
+  url: https://web.archive.org/web/20250524135818/https://images.makerbot.com/support/production/Method-manual-English.pdf
+  kind: manufacturer
+  date: '2025-05-24'
+  note: Read 2026-12-24.
+- id: mb-deeper-look
+  title: 'MakerBot: A Deeper Look At The MakerBot Method X (archived 21 October 2019)'
+  url: https://web.archive.org/web/20191021174614/https://www.makerbot.com/stories/engineering/a-deeper-look-at-the-makerbot-method-x/
+  kind: manufacturer
+  date: '2019-10-21'
+  note: An excerpt of a Fabbaloo article, on the maker site. Read 2026-12-23.

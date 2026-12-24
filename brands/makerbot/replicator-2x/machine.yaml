@@ -11,29 +11,91 @@ released:
   sources:
   - wp-models
 price:
-  confidence: needs-source
-  note: Launch price not confirmed from a page opened for this entry.
+  value: 2799
+  display: US$2,799 at announcement
+  unit: USD
+  confidence: sourced
+  sources:
+  - press-2012
+  note: Announced 19 September 2012, to ship in early 2013.
 predecessor: replicator-2
 kinematics: cartesian-bed-z
+key_facts:
+- value: US$2,799
+  label: launch price
 flags:
   open_hardware: none
   open_hardware_note: Wikipedia groups the 2X with the Replicator 2, introduced with MakerBot declining to share
     the design.
 specs:
   build_volume:
-    display: about 9.7 × 6.1 × 6.0 in (reseller listing)
-    confidence: needs-source
-    note: 'Same as the Replicator 2 per reseller listings (one search result: 9.69 × 6.1 × 5.98 in), not confirmed.'
+    unit: mm
+    confidence: disputed
+    values:
+    - value:
+        x: 246
+        y: 163
+        z: 155
+      display: 246 × 163 × 155 mm (9.7 × 6.4 × 6.1 in)
+      sources:
+      - user-manual
+    - value:
+        x: 246
+        y: 152
+        z: 155
+      display: 246 × 152 × 155 mm (9.7 × 6.0 × 6.1 in)
+      sources:
+      - store-2016
+    note: MakerBot's manual and its store page give different depths.
   bed:
-    confidence: needs-source
-    note: Heated platform expected (ABS-capable); not confirmed from an opened page.
+    value: Heated aluminium build plate
+    confidence: sourced
+    sources:
+    - press-2012
+    - user-manual
+    - store-2016
   filament:
     value: 1.75
-    display: 1.75 mm
+    display: 1.75 mm, made for ABS
     unit: mm
-    confidence: needs-source
-    note: Wikipedia says the 2X adds ABS and dual-material printing. Filament diameter 1.75 mm recalled from general
-      knowledge.
+    confidence: sourced
+    sources:
+    - user-manual
+    - store-2016
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - user-manual
+    - store-2016
+  layer_height:
+    value: 100–300 micron
+    confidence: sourced
+    sources:
+    - user-manual
+    note: The high, medium and low settings are 100, 200 and 300 micron.
+  extruder:
+    value: Two extruders
+    confidence: sourced
+    sources:
+    - press-2012
+    - user-manual
+  connectivity:
+    value: USB, SD card
+    confidence: sourced
+    sources:
+    - store-2016
+    - user-manual
+    note: The manual lists the SD card only.
+  weight:
+    value: 12.6
+    display: 12.6 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - user-manual
 model:
   status: wanted
 sources:
@@ -41,3 +103,21 @@ sources:
   title: 'Wikipedia: Cupcake CNC (MakerBot model table)'
   url: https://en.wikipedia.org/wiki/Cupcake_CNC
   kind: community
+- id: press-2012
+  title: 'MakerBot: Replicator 2X press release, 19 September 2012 (archived 21 October 2012)'
+  url: https://web.archive.org/web/20121021023702/http://downloads.makerbot.com:80/replicator2/MakerBot_Replicator2X_press_release.pdf
+  kind: manufacturer
+  date: '2012-09-19'
+  note: Read 2026-12-23.
+- id: user-manual
+  title: 'MakerBot Replicator 2X User Manual (archived 30 June 2014)'
+  url: https://web.archive.org/web/20140630105503/http://downloads.makerbot.com:80/replicator2x/MakerBot_Replicator2X_UserManual_Eng.pdf
+  kind: manufacturer
+  date: '2014-06-30'
+  note: Read 2026-12-23.
+- id: store-2016
+  title: 'MakerBot store: Replicator 2X (archived 22 April 2016)'
+  url: https://web.archive.org/web/20160422025645/http://store.makerbot.com:80/printers/replicator2x/
+  kind: manufacturer
+  date: '2016-04-22'
+  note: Read 2026-12-23.

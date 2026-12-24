@@ -2,30 +2,104 @@ id: replicator-mini-plus
 brand: makerbot
 name: Replicator Mini+
 tagline: Updated compact Replicator, 2016
-summary: The 2016 update to the Replicator Mini, launched alongside the Replicator+. Specs here are provisional
-  and need sources.
+summary: The 2016 update to the Replicator Mini, launched alongside the Replicator+. MakerBot said it
+  was 10% faster than the Mini, with a 28% larger build volume.
 released:
-  value: 2016
-  confidence: needs-source
-  note: Search results place the launch in autumn 2016 (promotion to 31 October 2016); no page was opened.
+  value: '2016-09'
+  display: September 2016
+  confidence: sourced
+  sources:
+  - tpi-2016
 price:
-  confidence: needs-source
-  note: A launch promotion of US$999 was mentioned in search results; not confirmed.
+  value: 1299
+  display: US$1,299 list; US$999 until 31 October 2016
+  unit: USD
+  confidence: sourced
+  sources:
+  - tpi-2016
+  - product-page-2018
 predecessor: replicator-mini
 kinematics: cartesian-bed-z
+key_facts:
+- value: 101 × 126 × 126
+  label: build volume, mm
+- value: US$1,299
+  label: list price
 flags:
   open_hardware: unknown
   open_hardware_note: No source read states this model's status.
 specs:
   build_volume:
     value:
-      x: 126
+      x: 101
       y: 126
-      z: 101
-    display: about 126 × 126 × 101 mm
+      z: 126
+    display: 101 × 126 × 126 mm
     unit: mm
-    confidence: needs-source
-    note: About 126 × 126 × 101 mm per a B&H listing summary in search results; not opened.
+    confidence: sourced
+    sources:
+    - product-page
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA
+    unit: mm
+    confidence: sourced
+    sources:
+    - product-page
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - product-page
+  layer_height:
+    value: 0.1
+    display: 100 micron
+    unit: mm
+    confidence: sourced
+    sources:
+    - product-page
+  bed_levelling:
+    value: Factory levelled
+    confidence: sourced
+    sources:
+    - product-page
+  connectivity:
+    value: USB, Wi-Fi
+    confidence: sourced
+    sources:
+    - product-page
+  weight:
+    value: 9.3
+    display: 9.3 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - product-page
+  footprint:
+    value: 29.5 × 34.9 × 38.1 cm
+    confidence: sourced
+    sources:
+    - product-page
 model:
   status: wanted
-sources: []
+sources:
+- id: tpi-2016
+  title: '3D Printing Industry: MakerBot promises improved performance with new products'
+  url: https://3dprintingindustry.com/news/makerbot-promises-improved-performance-with-new-products-96179/
+  kind: review
+  date: '2016-09-21'
+  note: Read 2026-12-23.
+- id: product-page
+  title: 'MakerBot: Replicator Mini+ (archived 30 January 2017)'
+  url: https://web.archive.org/web/20170130075749/https://www.makerbot.com/replicator-mini/
+  kind: manufacturer
+  date: '2017-01-30'
+  note: Read 2026-12-23.
+- id: product-page-2018
+  title: 'MakerBot: Replicator Mini+ (archived 22 September 2018)'
+  url: https://web.archive.org/web/20180922075102/https://www.makerbot.com/3d-printers/replicator-mini/
+  kind: manufacturer
+  date: '2018-09-22'
+  note: Read 2026-12-23.

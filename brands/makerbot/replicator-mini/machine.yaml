@@ -12,8 +12,12 @@ released:
   - wp-models
   - engadget-5th
 price:
-  confidence: needs-source
-  note: Launch price not confirmed from a page opened for this entry.
+  value: 1375
+  display: US$1,375 at announcement
+  unit: USD
+  confidence: sourced
+  sources:
+  - store-2014
 successor: replicator-mini-plus
 kinematics: cartesian-bed-z
 key_facts:
@@ -35,10 +39,55 @@ specs:
     sources:
     - wp-models
   layer_height:
+    value: 0.2
     display: 200 micron
     unit: mm
-    confidence: needs-source
-    note: Wikipedia (as summarised) gives 200 micron resolution; page value not re-checked.
+    confidence: sourced
+    sources:
+    - user-manual
+    - store-2016
+  filament:
+    value: 1.75
+    display: 1.75 mm PLA
+    unit: mm
+    confidence: sourced
+    sources:
+    - user-manual
+    - store-2016
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - user-manual
+    - store-2016
+  bed:
+    value: Injection-moulded acrylic
+    confidence: sourced
+    sources:
+    - user-manual
+    - store-2016
+  connectivity:
+    value: USB, Wi-Fi
+    confidence: sourced
+    sources:
+    - user-manual
+    - store-2016
+  weight:
+    value: 8
+    display: 8 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - user-manual
+    - store-2016
+  footprint:
+    value: 29.5 × 31.0 × 38.1 cm
+    confidence: sourced
+    sources:
+    - user-manual
+    - store-2016
 model:
   status: wanted
 sources:
@@ -51,3 +100,21 @@ sources:
   url: https://www.engadget.com/2014-01-06-makerbot-replicator.html
   kind: review
   date: '2014-01-06'
+- id: store-2014
+  title: 'MakerBot store: Replicator Mini (archived 9 January 2014)'
+  url: https://web.archive.org/web/20140109032234/http://store.makerbot.com/replicator-mini
+  kind: manufacturer
+  date: '2014-01-09'
+  note: Read 2026-12-23.
+- id: store-2016
+  title: 'MakerBot store: Replicator Mini (archived 22 April 2016)'
+  url: https://web.archive.org/web/20160422025641/http://store.makerbot.com:80/printers/replicator-mini/
+  kind: manufacturer
+  date: '2016-04-22'
+  note: Read 2026-12-23.
+- id: user-manual
+  title: 'MakerBot Replicator Mini User Manual (archived 29 August 2019)'
+  url: https://web.archive.org/web/20190829174303/https://www.makerbot.com/wp-content/uploads/2018/05/mini.pdf
+  kind: manufacturer
+  date: '2019-08-29'
+  note: Read 2026-12-23.

@@ -11,11 +11,18 @@ released:
   sources:
   - wp-models
 price:
-  confidence: needs-source
-  note: Launch MSRP not confirmed; one retailer showed US$4,499.10 in search results.
+  value: 6499
+  display: US$6,499 list (August 2020)
+  unit: USD
+  confidence: sourced
+  sources:
+  - store-2020
+  - tpi-review
+  note: The earliest list price found. The August 2019 launch press release gives none.
 predecessor: method
 kinematics: other
-kinematics_note: Unconfirmed. A source for the motion system is wanted.
+kinematics_note: 3D Printing Industry's 2022 review calls it a cartesian machine and not CoreXY. No source read says what moves in Z,
+  so the type is left open.
 key_facts:
 - value: 100 °C
   label: heated chamber
@@ -24,11 +31,66 @@ flags:
   open_hardware_note: No source read states this model's status.
 specs:
   build_volume:
-    confidence: needs-source
-    note: Not read for the Method X specifically; the Method is 190 × 190 × 196 mm single extrusion.
+    value:
+      x: 190
+      y: 190
+      z: 196
+    display: 190 × 190 × 196 mm single extrusion; 152 × 190 × 196 mm dual extrusion
+    unit: mm
+    confidence: sourced
+    sources:
+    - product-page-2021
+    - tpi-review
   max_bed_temp:
     confidence: needs-source
-    note: Not confirmed.
+    note: MakerBot's pages give a chamber temperature and no bed temperature. An article on its site says the first Method has no heated
+      bed, but does not say so outright for the Method X. Looked at the launch press release, the 2020 store page, the 2021 product
+      page and 3D Printing Industry's 2022 review.
+  nozzle:
+    value: 0.4
+    display: 0.4 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - tpi-review
+  filament:
+    value: 1.75
+    display: 1.75 mm
+    unit: mm
+    confidence: sourced
+    sources:
+    - tpi-review
+  extruder:
+    value: Two extruders (model 1XA, support 2XA)
+    confidence: sourced
+    sources:
+    - store-2020
+    - product-page-2021
+  max_hotend_temp:
+    value: 300
+    display: 300 °C
+    unit: °C
+    confidence: sourced
+    sources:
+    - product-page-2021
+    - tpi-review
+  connectivity:
+    value: USB drive, USB, Ethernet, Wi-Fi
+    confidence: sourced
+    sources:
+    - tpi-review
+  weight:
+    value: 29.5
+    display: 29.5 kg
+    unit: kg
+    confidence: sourced
+    sources:
+    - tpi-review
+  footprint:
+    value: 43.7 × 41.3 × 64.9 cm
+    confidence: sourced
+    sources:
+    - tpi-review
 model:
   status: wanted
 sources:
@@ -36,3 +98,33 @@ sources:
   title: 'Wikipedia: Cupcake CNC (MakerBot model table)'
   url: https://en.wikipedia.org/wiki/Cupcake_CNC
   kind: community
+- id: press-2019
+  title: 'MakerBot: Introducing Method X, 1 August 2019 (archived 23 August 2019)'
+  url: https://web.archive.org/web/20190823151202/https://www.makerbot.com/stories/engineering/introducing-method-x/
+  kind: manufacturer
+  date: '2019-08-01'
+  note: Read 2026-12-23.
+- id: store-2020
+  title: 'MakerBot store: Method X (archived 6 August 2020)'
+  url: https://web.archive.org/web/20200806220153/https://store.makerbot.com/method-x
+  kind: manufacturer
+  date: '2020-08-06'
+  note: Read 2026-12-23.
+- id: product-page-2021
+  title: 'MakerBot: Method X (archived 19 October 2021)'
+  url: https://web.archive.org/web/20211019190708/https://www.makerbot.com/3d-printers/method-x/
+  kind: manufacturer
+  date: '2021-10-19'
+  note: Read 2026-12-23.
+- id: tpi-review
+  title: '3D Printing Industry: Review, MakerBot Method X'
+  url: https://3dprintingindustry.com/news/review-makerbot-method-x-reliable-dual-extrusion-fff-3d-printing-for-professionals-207555/
+  kind: review
+  date: '2022-04-12'
+  note: Read 2026-12-23.
+- id: mb-deeper-look
+  title: 'MakerBot: A Deeper Look At The MakerBot Method X (archived 21 October 2019)'
+  url: https://web.archive.org/web/20191021174614/https://www.makerbot.com/stories/engineering/a-deeper-look-at-the-makerbot-method-x/
+  kind: manufacturer
+  date: '2019-10-21'
+  note: An excerpt of a Fabbaloo article, on the maker site. Read 2026-12-23.

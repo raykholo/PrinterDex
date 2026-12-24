@@ -76,6 +76,11 @@ specs:
     sources:
     - taz2-page
     - taz21-manual
+  extruder:
+    value: Wade Reloaded geared extruder with printed herringbone gears
+    confidence: sourced
+    sources:
+    - taz2-bom
   hotend:
     value: Budaschnozzle 2.0a
     confidence: sourced

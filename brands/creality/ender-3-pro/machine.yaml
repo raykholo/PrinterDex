@@ -85,8 +85,14 @@ specs:
     sources:
     - toms-e3pro
   weight:
-    confidence: needs-source
-    note: not recorded
+    value: 6.9
+    display: '6.9 kg'
+    unit: kg
+    confidence: sourced
+    sources:
+    - creality-e3pro-2019
+    note: >-
+      Net weight.
 electronics:
   mainboard:
     confidence: disputed
@@ -155,3 +161,10 @@ sources:
   url: https://www.tomshardware.com/uk/reviews/creality-ender-3-pro-3d-printer
   kind: review
   note: Ships with the V4.2.2 board and HR4988 drivers; $240; spec table.
+- id: creality-e3pro-2019
+  title: 'creality3d.cn: Ender-3 Pro 3D printer (archived 19 July 2019)'
+  url: https://web.archive.org/web/20190719205925/https://creality3d.cn/creality-ender-3-pro-3d-printer-p00251p1.html
+  kind: manufacturer
+  date: '2019-07-19'
+  note: >-
+    Specification table. Read 2026-12-23.

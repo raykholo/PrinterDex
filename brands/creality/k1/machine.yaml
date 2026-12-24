@@ -21,7 +21,7 @@ price:
   note: Review date not captured.
 successor_note: 'K1 Max and K1C followed (Wikipedia: K1C 2024).'
 kinematics: corexy
-kinematics_note: Creality sells the K1 as CoreXY; a page that states it is still wanted.
+kinematics_note: Creality's store page and Tom's Hardware both call it Core XY.
 frame: enclosed body
 key_facts:
 - value: 220 × 220 × 250
@@ -63,9 +63,11 @@ specs:
     - toms-k1
   filament:
     value: 1.75
-    display: 1.75 mm
-    confidence: needs-source
-    note: 1.75 mm expected; not confirmed from a page.
+    display: '1.75 mm'
+    unit: mm
+    confidence: sourced
+    sources:
+    - store-k1
   extruder:
     value: Direct drive
     confidence: sourced
@@ -97,20 +99,34 @@ specs:
     sources:
     - toms-k1
   max_bed_temp:
-    confidence: needs-source
-    note: not recorded
+    value: 100
+    display: '100 °C'
+    unit: °C
+    confidence: sourced
+    sources:
+    - creality-k1-manual
+    - store-k1
 electronics:
   mainboard:
-    confidence: needs-source
-    note: not recorded
+    value: 'Creality CR4CU220812S12'
+    confidence: sourced
+    sources:
+    - creality-k1-board
+    note: >-
+      From Creality's spare part page for the K1, which names the kit CR4CU220812S12_32_TMC2209_X2000E.
+      Whether every K1 shipped with this revision is not stated.
   display:
     value: 4.3-inch colour touchscreen
     confidence: sourced
     sources:
     - toms-k1
   probe:
-    confidence: needs-source
-    note: not recorded
+    value: 'Strain sensors built into the printer; no separate probe is listed'
+    confidence: sourced
+    sources:
+    - store-k1
+    note: >-
+      The page says embedded strain sensors make the levelling mesh. It lists an AI LiDAR as optional.
 firmware:
   mainboard:
     name: Klipper (limited Creality version)
@@ -136,3 +152,25 @@ sources:
   title: 'Tom''s Hardware: Creality K1 review'
   url: https://www.tomshardware.com/reviews/creality-k1
   kind: review
+- id: creality-k1-manual
+  title: 'Creality: K1 user manual (PDF)'
+  url: https://cdn.creality.com/ow/official/5b7203dc-cbd6-4b8b-a1dd-36afe4f3d66b.pdf
+  kind: manufacturer
+  date: '2023-04-27'
+  note: >-
+    Specification table. Linked from creality.com/download/creality-k1-3d-printer. The date is the PDF's own.
+    Read 2026-12-23.
+- id: store-k1
+  title: 'Creality store: K1 3D printer (archived 6 June 2023)'
+  url: https://web.archive.org/web/20230606132341/https://creality3dofficial.com/products/k1-speedy-3d-printer
+  kind: manufacturer
+  date: '2023-06-06'
+  note: >-
+    Specification table. Read 2026-12-23.
+- id: creality-k1-board
+  title: 'Creality Wiki: K1 mainboard kit (archived 21 January 2024)'
+  url: https://web.archive.org/web/20240121085728/http://wiki.creality.com/en/k1-flagship-series/k1/service-part/mainboard-kit
+  kind: manufacturer
+  date: '2024-01-21'
+  note: >-
+    Read 2026-12-23.

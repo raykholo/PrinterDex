@@ -45,8 +45,13 @@ specs:
     sources:
     - mh-e3v2
   bed:
-    confidence: needs-source
-    note: Heated; glass plate reported by third parties but not confirmed on a page opened.
+    value: 'Heated, with a carborundum-coated glass plate'
+    confidence: sourced
+    sources:
+    - creality-e3v2-page
+    - store-e3v2-2020
+    note: >-
+      Creality calls it a carborundum glass platform.
   bed_levelling:
     value: Manual, thumbwheels and springs
     confidence: sourced
@@ -93,8 +98,12 @@ specs:
     sources:
     - mh-e3v2
   footprint:
-    confidence: needs-source
-    note: not recorded
+    value: '475 × 470 × 620 mm'
+    confidence: sourced
+    sources:
+    - creality-e3v2-blog
+    note: >-
+      Creality's page calls this the machine size.
 electronics:
   mainboard:
     value: Creality V4.2.2 (32-bit)
@@ -118,11 +127,23 @@ electronics:
       - mh-guide
     note: The two sources agree on TMC family but one names the part. Unit teardown wanted.
   display:
-    confidence: needs-source
-    note: A colour display with dial is reported; size not confirmed from a page.
+    value: '4.3-inch colour screen with dial'
+    confidence: sourced
+    sources:
+    - creality-e3v2-page
+    - creality-e3v2-blog
+    - creality-e3v2-manual
+    note: >-
+      Some Creality pages call it a touch screen. The manual lists a knob switch and has the user press
+      the knob to start a print.
   psu:
-    confidence: needs-source
-    note: not recorded
+    value: '24 V, 350 W, Mean Well'
+    confidence: sourced
+    sources:
+    - creality-e3v2-manual
+    - store-e3v2-2020
+    note: >-
+      The manual gives 24 V and a total power of 350 W. Creality's store page names Mean Well.
 workflow:
 - step: Slicer
   text: Any slicer.
@@ -157,3 +178,32 @@ sources:
   url: https://www.creality.com/products/ender-3-v2-3d-printer
   kind: listing
   note: Shows $279.00 and "This product has been discontinued."
+- id: creality-e3v2-page
+  title: 'creality.com: Ender-3 V2 3D printer (archived 22 April 2020)'
+  url: https://web.archive.org/web/20200422035322/https://www.creality.com/ender-3-v2-3d-printer-p00294p1.html
+  kind: manufacturer
+  date: '2020-04-22'
+  note: >-
+    Read 2026-12-23.
+- id: creality-e3v2-blog
+  title: 'Creality: Ender-3 V2 DIY 3D printer (archived 11 April 2021)'
+  url: https://web.archive.org/web/20210411213001/https://www.creality.com/blog-detail/creality-ender-3-v2-diy-3d-printer
+  kind: manufacturer
+  date: '2020-06-18'
+  note: >-
+    Has a specification table. Read 2026-12-23.
+- id: creality-e3v2-manual
+  title: 'Creality: Ender-3 V2 user manual V1.3 (PDF)'
+  url: https://cdn.creality.com/ow/official/103db63d-3358-4ca4-8da0-4520e74066c8.pdf
+  kind: manufacturer
+  date: '2020-06-28'
+  note: >-
+    Specification table on page 3. Linked from creality.com/download/ender-3-v2-3d-printer-csco. The date is
+    the PDF's own. Read 2026-12-23.
+- id: store-e3v2-2020
+  title: 'Creality store: Ender-3 V2 (archived 10 April 2020)'
+  url: https://web.archive.org/web/20200410145713/https://www.creality3dofficial.com/products/ender-3-v2-3d-printer
+  kind: manufacturer
+  date: '2020-04-10'
+  note: >-
+    The text is inside the product images. Read 2026-12-23.

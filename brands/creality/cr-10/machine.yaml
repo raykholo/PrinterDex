@@ -49,10 +49,14 @@ specs:
     - gh-cr10-fw
     note: The factory Marlin build sets axis travel to 310 × 310 × 410.
   bed:
-    confidence: needs-source
+    value: 'Heated aluminium plate, 310 × 310 × 3 mm, 220 W, with a 310 × 310 × 4 mm glass plate'
+    confidence: sourced
+    sources:
+    - gh-cr10-bom
+    - creality-cr10-2018
     note: >-
-      Heated (firmware has a bed thermistor and BED_MAXTEMP 150, so a heated bed is implied). Plate material not
-      confirmed from a page.
+      The parts list has the hot bed (310*310*3-220W) and the glass platform (310*310*4mm) as separate parts.
+      Creality's product page names aluminium and glass.
   nozzle:
     value: 0.4
     display: 0.4 mm
@@ -62,12 +66,20 @@ specs:
     - cnx-cr10
   filament:
     value: 1.75
-    display: 1.75 mm
-    confidence: needs-source
-    note: 1.75 mm is the usual figure for the CR-10; no page opened for this build says so.
+    display: '1.75 mm'
+    unit: mm
+    confidence: sourced
+    sources:
+    - creality-cr10-2018
   extruder:
-    confidence: needs-source
-    note: Bowden extruder is widely reported for the original CR-10; not confirmed from a page.
+    value: 'Bowden'
+    confidence: sourced
+    sources:
+    - creality-cr10-compare
+    - gh-cr10-bom
+    note: >-
+      Creality says it sits on the X gantry and pushes filament to the hotend through a PTFE tube. The parts
+      list has a 440 mm PTFE tube.
   max_hotend_temp:
     value: 275
     display: 275 °C (firmware limit, HEATER_0_MAXTEMP)
@@ -91,11 +103,19 @@ specs:
     - gh-cr10-fw
     note: X_HOME_DIR, Y_HOME_DIR and Z_HOME_DIR are all -1.
   weight:
-    confidence: needs-source
-    note: not recorded
+    value: 8.7
+    display: '8.7 kg'
+    unit: kg
+    confidence: sourced
+    sources:
+    - creality-cr10-2018
   footprint:
-    confidence: needs-source
-    note: not recorded
+    value: '600 × 590 × 610 mm'
+    confidence: sourced
+    sources:
+    - creality-cr10-2018
+    note: >-
+      Creality's page calls this the equipment size.
 electronics:
   mainboard:
     value: CR-10 Motherboard (Creality, 8-bit Marlin board)
@@ -107,11 +127,20 @@ electronics:
       The repo has the board layout and BOM under Circuit diagram/Motherboard. The Marlin build sets MOTHERBOARD
       63.
   mcu:
-    confidence: needs-source
-    note: Not confirmed; the BOM in the repo (CR-10 Motherboard BOM.xlsx) would settle it.
+    value: 'ATmega1284P'
+    confidence: sourced
+    sources:
+    - gh-cr10-mb-bom
+    note: >-
+      8-bit, with a 16 MHz crystal. Item 31 in the board parts list.
   drivers:
-    confidence: needs-source
-    note: Believed to be socketed stepper modules; confirm from the board BOM in the repo.
+    value: 'Four A4988 chips, soldered to the board'
+    confidence: sourced
+    sources:
+    - gh-cr10-mb-bom
+    note: >-
+      Item 27 in the board parts list: A4988, QFN-28 package, quantity 4. These are bare chips, not plug-in
+      modules.
   display:
     value: RepRapDiscount Full Graphic Smart Controller compatible LCD with dial
     confidence: sourced
@@ -125,8 +154,13 @@ electronics:
     - gh-cr10-fw
     note: DEFAULT_AXIS_STEPS_PER_UNIT in the factory Marlin build.
   psu:
-    confidence: needs-source
-    note: not recorded
+    value: '12 V, 30 A'
+    confidence: sourced
+    sources:
+    - gh-cr10-bom
+    note: >-
+      From the parts list (input 100/220 V, output 12 V 30 A). Creality's 2018 product page gives the whole
+      printer a rated power of 270 W.
 electronics_note: >-
   Creality published the CR-10 motherboard schematic, PCB file, BOM and wiring diagram in its GitHub repo.
 firmware:
@@ -173,3 +207,29 @@ sources:
     https://www.cnx-software.com/2017/04/04/creality-cr-10-3d-printer-review-part-1-unboxing-setup-and-first-prints/
   kind: review
   date: '2017-04-04'
+- id: creality-cr10-2018
+  title: 'creality3d.cn: CR-10 3D printer (archived 27 May 2018)'
+  url: https://web.archive.org/web/20180527021323/http://www.creality3d.cn:80/cr-10-p00096p1.html
+  kind: manufacturer
+  date: '2018-05-27'
+  note: >-
+    Specification table. Read 2026-12-23.
+- id: creality-cr10-compare
+  title: 'Creality: CR-10 vs CR-10 V2 vs CR-10 V3, what are the differences? (archived 25 September 2020)'
+  url: https://web.archive.org/web/20200925024203/https://www.creality.com/blog-detail/creality-cr-10-vs-cr-10-v2-vs-cr-10-v3-differences
+  kind: manufacturer
+  date: '2020-08-24'
+  note: >-
+    Read 2026-12-23.
+- id: gh-cr10-bom
+  title: 'Creality3DPrinting/CR-10 (cc66e1d): CR-10 BOM.xls'
+  url: https://github.com/Creality3DPrinting/CR-10/blob/cc66e1d3cf2f4ee3c0f563175c67518c487bbfca/BOM/CR-10%20BOM.xls
+  kind: manufacturer
+  note: >-
+    Parts list for the whole printer. Read 2026-12-23.
+- id: gh-cr10-mb-bom
+  title: 'Creality3DPrinting/CR-10 (cc66e1d): CR-10 Motherboard BOM.xlsx'
+  url: https://github.com/Creality3DPrinting/CR-10/blob/cc66e1d3cf2f4ee3c0f563175c67518c487bbfca/Circuit%20diagram/Motherboard/CR-10%20Motherboard%20BOM.xlsx
+  kind: manufacturer
+  note: >-
+    Parts list for the mainboard, in Chinese. Read 2026-12-23.

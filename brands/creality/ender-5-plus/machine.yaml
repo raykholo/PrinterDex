@@ -6,11 +6,23 @@ summary: >-
   A large cube-frame printer with a 350 x 350 x 400 mm tempered-glass bed, dual Z leadscrews, a BLTouch probe, filament
   run-out sensor and a 4.3-inch colour touchscreen. It uses a 500 W power supply.
 released:
-  confidence: needs-source
-  note: Release year not confirmed; Wikipedia's model list does not include the Ender-5 Plus.
+  value: '2019-08'
+  display: 'August 2019 (listed on Creality''s store on 17 August)'
+  confidence: sourced
+  sources:
+  - store-e5plus
+  - all3dp-e5plus
+  note: >-
+    The day comes from the store page's own product data. All3DP also gives 2019.
 price:
-  confidence: needs-source
-  note: not recorded
+  value: 549
+  display: 'US$549 (Creality store, September 2019)'
+  confidence: sourced
+  sources:
+  - store-e5plus
+  - all3dp-e5plus
+  note: >-
+    The price about a month after it was first listed. A launch announcement with a price is wanted.
 predecessor: ender-5-pro
 kinematics: cartesian-bed-z
 frame: aluminium extrusion cube
@@ -83,18 +95,29 @@ specs:
     sources:
     - wevolver-e5plus
   max_hotend_temp:
-    confidence: needs-source
+    value: 260
+    display: '260 °C'
+    unit: °C
+    confidence: sourced
+    sources:
+    - store-e5plus
+    - all3dp-e5plus
     note: >-
-      Wevolver prints "≤260 ℃" against "Heatbed Maximum Temperature" and "≤110 ℃" against "Print Platform", which
-      looks swapped; the nozzle figure needs a clean source.
+      Creality's table gives nozzle ≤260 °C and bed ≤110 °C, so Wevolver's labels are swapped.
   footprint:
     value: 632 × 666 × 619 mm
     confidence: sourced
     sources:
     - wevolver-e5plus
   weight:
-    confidence: needs-source
-    note: not recorded
+    value: 18.2
+    display: '18.2 kg'
+    unit: kg
+    confidence: sourced
+    sources:
+    - store-e5plus
+    note: >-
+      Net weight.
   connectivity:
     value: SD card; online web interface listed
     confidence: sourced
@@ -102,9 +125,13 @@ specs:
     - wevolver-e5plus
 electronics:
   mainboard:
-    confidence: needs-source
+    value: 'Creality V2.2'
+    confidence: sourced
+    sources:
+    - all3dp-e5plus
     note: >-
-      not recorded; Wevolver lists "Silent Board: No". The Creality silent-board page does not confirm this model.
+      From All3DP's summary of the specs, not a teardown. Creality's own spare board page gives no version. A
+      teardown is wanted.
   drivers:
     value: Reliable, not quiet
     confidence: sourced
@@ -145,3 +172,17 @@ sources:
   title: 'Wevolver: Creality Ender 5 Plus tech specs'
   url: https://wevolver.com/specs/creality-ender-5-plus
   kind: community
+- id: store-e5plus
+  title: 'Creality store: Ender-5 Plus 3D printer (archived 18 September 2019)'
+  url: https://web.archive.org/web/20190918111901/https://www.creality3dofficial.com/products/creality-ender-5-plus-3d-printer
+  kind: manufacturer
+  date: '2019-09-18'
+  note: >-
+    Price and specification table. Read 2026-12-23.
+- id: all3dp-e5plus
+  title: 'All3DP: Creality Ender 5 Plus, review the specs (archived 22 September 2019)'
+  url: https://web.archive.org/web/20190922141838/https://all3dp.com/1/creality-ender-5-plus-review-3d-printer-specs/
+  kind: review
+  date: '2019-09-16'
+  note: >-
+    A summary of the published specs, not a hands-on test. Read 2026-12-23.

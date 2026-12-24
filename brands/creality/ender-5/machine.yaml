@@ -7,11 +7,30 @@ summary: >-
   in Z, with the Y axis driven by one motor on both sides. It keeps the Ender-3's X/Y size and adds Z height, a
   magnetic bed sticker and a Mean Well 350 W supply.
 released:
-  confidence: needs-source
-  note: Release year not confirmed; Wikipedia's model list does not include the Ender-5.
+  confidence: disputed
+  values:
+  - value: 2018
+    display: '2018'
+    sources:
+    - creality-e5-2019
+    note: >-
+      Creality's 2019 product page says the Ender-5 came out in 2018, at the same time as the Ender-3 Pro.
+  - value: 2019
+    display: '2019'
+    sources:
+    - creality-e3-e5
+    note: >-
+      A Creality article from August 2020 says it came out in 2019.
+  note: >-
+    Two of Creality's own pages disagree.
 price:
-  confidence: needs-source
-  note: Creality's blog says "about $300 to $350" with no date; a launch price is wanted.
+  value: 319
+  display: 'US$319 (list US$349), Creality store, September 2019'
+  confidence: sourced
+  sources:
+  - store-e5
+  note: >-
+    Not a launch price; one is still wanted. All3DP gave about US$330 in March 2019.
 successor: ender-5-pro
 kinematics: cartesian-bed-z
 frame: aluminium extrusion cube with 2040 uprights
@@ -55,20 +74,49 @@ specs:
     sources:
     - creality-blog-e5
   nozzle:
-    confidence: needs-source
-    note: not recorded
+    value: 0.4
+    display: '0.4 mm (0.2 and 0.3 mm swappable)'
+    unit: mm
+    confidence: sourced
+    sources:
+    - creality-e5-2019
+    - all3dp-e5
   filament:
-    confidence: needs-source
-    note: 1.75 mm expected; not confirmed from a page.
+    value: 1.75
+    display: '1.75 mm'
+    unit: mm
+    confidence: sourced
+    sources:
+    - creality-e5-2019
   weight:
-    confidence: needs-source
-    note: not recorded
+    confidence: disputed
+    values:
+    - value: 11.8
+      display: '11.8 kg'
+      sources:
+      - creality-e5-2019
+    - value: 11
+      display: '11 kg'
+      sources:
+      - all3dp-e5
 electronics:
   mainboard:
-    confidence: needs-source
+    confidence: disputed
+    values:
+    - value: 'Creality V1.1.3'
+      display: 'V1.1.3'
+      sources:
+      - all3dp-e3-e5
+      note: >-
+        All3DP says the Ender-5 "still has the old v1.1.3 mainboard".
+    - value: 'Creality V1.1.4'
+      display: 'V1.1.4, A4988 drivers'
+      sources:
+      - shop-v114
+      note: >-
+        A spare part page. It lists the Ender-5 as a printer the board fits, not as the board it shipped with.
     note: >-
-      Creality's blog calls it an "industrial circuit board and build-in motherboard"; the exact board and revision
-      are not stated.
+      The board may have changed during production. A teardown or a dated Creality source is wanted.
   psu:
     value: Mean Well 350 W, 24 V
     confidence: sourced
@@ -76,7 +124,10 @@ electronics:
     - creality-blog-e5
   drivers:
     confidence: needs-source
-    note: not recorded
+    note: >-
+      Not stated for the Ender-5 in Creality's 2019 product page, its store page, or All3DP's review.
+      Creality's V1.1.4 spare board, which fits the Ender-5, has A4988 drivers, but the board it shipped with
+      is disputed.
 firmware:
   mainboard:
     name: Marlin (modified)
@@ -101,3 +152,45 @@ sources:
   title: 'MatterHackers: Choosing the Best Creality 3D Printer, comparison guide'
   url: https://www.matterhackers.com/articles/Creality%20Comparison%20Guide
   kind: review
+- id: creality-e5-2019
+  title: 'creality3d.cn: Ender-5 3D printer (archived 19 July 2019)'
+  url: https://web.archive.org/web/20190719205235/https://creality3d.cn/creality-ender-5-3d-printer-p00261p1.html
+  kind: manufacturer
+  date: '2019-07-19'
+  note: >-
+    Specification table. Read 2026-12-23.
+- id: creality-e3-e5
+  title: 'Creality: Ender-3 vs Ender-5 (archived 28 January 2021)'
+  url: https://web.archive.org/web/20210128034203/https://www.creality.com/blog-detail/ender-3-vs-ender-5-the-difference-and-comparison
+  kind: manufacturer
+  date: '2020-08-03'
+  note: >-
+    Read 2026-12-23.
+- id: store-e5
+  title: 'Creality store: Ender-5 3D printer (archived 18 September 2019)'
+  url: https://web.archive.org/web/20190918112525/https://www.creality3dofficial.com/products/creality-ender-5-3d-printer
+  kind: manufacturer
+  date: '2019-09-18'
+  note: >-
+    Read 2026-12-23.
+- id: all3dp-e5
+  title: 'All3DP: Creality Ender-5 review (archived 31 March 2019)'
+  url: https://web.archive.org/web/20190331211516/https://all3dp.com/1/creality-ender-5-review-3d-printer-specs/
+  kind: review
+  date: '2019-03-24'
+  note: >-
+    Hands-on review with a specification table. Read 2026-12-23.
+- id: all3dp-e3-e5
+  title: 'All3DP: Ender 3 vs Ender 5, the differences (archived 5 December 2019)'
+  url: https://web.archive.org/web/20191205025907/https://all3dp.com/2/creality-ender-5-vs-ender-3-3d-printer-shootout/
+  kind: review
+  date: '2019-06-06'
+  note: >-
+    Read 2026-12-23.
+- id: shop-v114
+  title: 'Creality 3D shop: V1.1.4 mainboard for Ender-3, Ender-3 Pro, Ender-5 and CR-10 (archived 22 August 2019)'
+  url: https://web.archive.org/web/20190822195830/https://www.creality3d.shop/products/creality3d-1-1-4-mainboard-for-ender-3-ender-3-pro-ender-5
+  kind: listing
+  date: '2019-08-22'
+  note: >-
+    Read 2026-12-23.

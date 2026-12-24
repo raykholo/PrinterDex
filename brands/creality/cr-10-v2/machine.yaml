@@ -98,8 +98,12 @@ specs:
     sources:
     - mh-cr10v2
   footprint:
-    confidence: needs-source
-    note: not recorded
+    value: '420 × 550 × 650 mm'
+    confidence: sourced
+    sources:
+    - all3dp-cr10v2
+    note: >-
+      All3DP calls this the assembled dimensions. Creality's own product page gives no machine size.
 electronics:
   mainboard:
     value: New Creality mainboard (name and revision not stated)
@@ -109,16 +113,25 @@ electronics:
     note: >-
       MatterHackers: "a new Creality motherboard with TMC 2208 drivers". The board revision is wanted.
   drivers:
-    confidence: needs-source
-    note: TMC2208 per MatterHackers; soldered or socketed is not stated.
+    value: 'TMC2208'
+    confidence: sourced
+    sources:
+    - creality-cr10v2-page
+    - mh-cr10v2
+    note: >-
+      No page opened says whether the chips are soldered or plug-in.
   psu:
     value: 24 V Mean Well
     confidence: sourced
     sources:
     - mh-cr10v2
   display:
-    confidence: needs-source
-    note: not recorded
+    value: 'Monochrome graphic LCD with dial, on the separate control box'
+    confidence: sourced
+    sources:
+    - shop-cr10v2
+    note: >-
+      Read from Creality's product photos. No page opened states the size or type.
 electronics_note: The Raspberry Pi review notes the control board and power supply sit in an external unit.
 workflow:
 - step: Slicer
@@ -143,3 +156,24 @@ sources:
   title: 'Raspberry Pi Official Magazine: Creality CR-10 V2 review'
   url: https://magazine.raspberrypi.com/articles/creality-cr-10-v2-review
   kind: review
+- id: all3dp-cr10v2
+  title: 'All3DP: Creality CR-10 V2, review the specs (archived 19 October 2019)'
+  url: https://web.archive.org/web/20191019071341/https://all3dp.com/1/creality-cr-10-v2-review-3d-printer-specs/
+  kind: review
+  date: '2019-09-26'
+  note: >-
+    A summary of the published specs, not a hands-on test. Read 2026-12-23.
+- id: creality-cr10v2-page
+  title: 'creality.com: CR-10 V2 3D printer (archived 16 October 2019)'
+  url: https://web.archive.org/web/20191016191027/https://creality.com/creality-3d-cr-10-v2-3d-printer-p00268p1.html
+  kind: manufacturer
+  date: '2019-10-16'
+  note: >-
+    Read 2026-12-23.
+- id: shop-cr10v2
+  title: 'Creality 3D shop: CR-10 V2 (archived 21 October 2020)'
+  url: https://web.archive.org/web/20201021212327/https://www.creality3d.shop/products/copy-of-creality3d-cr-10-v2-3d-printer
+  kind: listing
+  date: '2020-10-21'
+  note: >-
+    Uses Creality's own product photos. Read 2026-12-23.

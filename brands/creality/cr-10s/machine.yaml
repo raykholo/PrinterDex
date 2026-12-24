@@ -12,8 +12,13 @@ released:
   - wiki-creality
   note: Wikipedia lists the CR-10S under 2018.
 price:
-  confidence: needs-source
-  note: A launch price is wanted.
+  value: 479
+  display: 'US$479 (list US$529), Creality store, October 2019'
+  confidence: sourced
+  sources:
+  - store-cr10s
+  note: >-
+    Not a launch price; one is still wanted. The Creality 3D shop had it at US$455 (list US$599) in May 2019.
 predecessor: cr-10
 successor: cr-10-v2
 kinematics: cartesian-bed-y
@@ -31,22 +36,33 @@ specs:
       x: 300
       y: 300
       z: 400
-    display: 300 × 300 × 400 mm
+    display: '300 × 300 × 400 mm'
     unit: mm
-    confidence: needs-source
+    confidence: sourced
+    sources:
+    - creality-cr10s-2018
+    - creality-cr10s-2019
+    - store-cr10s
     note: >-
-      The factory Marlin build in the Creality repo sets travel to 310 × 310 × 410, consistent with a 300 × 300
-      × 400 bed. No opened page states the volume outright.
+      The factory Marlin build sets travel to 310 × 310 × 410.
   nozzle:
     value: 0.4
-    display: 0.4 mm
-    confidence: needs-source
-    note: 0.4 mm is expected; not confirmed from a page.
+    display: '0.4 mm'
+    unit: mm
+    confidence: sourced
+    sources:
+    - creality-cr10s-2018
+    - creality-cr10s-2019
+    - store-cr10s
   filament:
     value: 1.75
-    display: 1.75 mm
-    confidence: needs-source
-    note: 1.75 mm is expected; not confirmed from a page.
+    display: '1.75 mm'
+    unit: mm
+    confidence: sourced
+    sources:
+    - creality-cr10s-2018
+    - creality-cr10s-2019
+    - store-cr10s
   max_hotend_temp:
     value: 275
     display: 275 °C (firmware limit)
@@ -64,20 +80,46 @@ specs:
     - gh-cr10s-fw
     note: A firmware ceiling, not a rated figure.
   extruder:
-    confidence: needs-source
-    note: Bowden is expected; not confirmed from a page.
+    value: 'Bowden'
+    confidence: sourced
+    sources:
+    - store-cr10s
+    note: >-
+      Read from the photos on Creality's store page: the extruder motor is on the frame and a tube runs to the
+      print head. The page text does not use the word.
   weight:
-    confidence: needs-source
-    note: not recorded
+    confidence: disputed
+    values:
+    - value: 9
+      display: '9 kg'
+      sources:
+      - creality-cr10s-2018
+      - creality-cr10s-2019
+      - store-cr10s
+    - value: 10.5
+      display: '10.5 kg'
+      sources:
+      - shop-cr10s
+    note: >-
+      Both are given as net weight.
   footprint:
-    confidence: needs-source
-    note: not recorded
+    value: '600 × 590 × 610 mm'
+    confidence: sourced
+    sources:
+    - creality-cr10s-2018
+    note: >-
+      Creality's page calls this the machine size. The same figure is given for the CR-10.
 electronics:
   mainboard:
-    confidence: needs-source
+    value: 'Creality V2.1 (12 V)'
+    confidence: sourced
+    sources:
+    - creality-cr10s-2019
+    - creality-cr10s-compare
+    - creality-v21-board
     note: >-
-      The factory Marlin build sets BOARD_RAMPS_13_EFB as its board define, which is a firmware setting and not
-      evidence of the physical board. Confirm from a teardown.
+      The factory Marlin build sets BOARD_RAMPS_13_EFB, which is a firmware setting and not the name of the
+      board.
   display:
     value: Full graphic smart controller LCD
     confidence: sourced
@@ -123,3 +165,45 @@ sources:
   kind: source-code
   note: >-
     X/Y_MAX_POS 310, Z_MAX_POS 410, HEATER_0_MAXTEMP 275, BED_MAXTEMP 150, full graphic smart controller.
+- id: creality-cr10s-2018
+  title: 'creality3d.cn: CR-10S 3D printer (archived 27 May 2018)'
+  url: https://web.archive.org/web/20180527012056/http://www.creality3d.cn:80/cr-10s-p00097p1.html
+  kind: manufacturer
+  date: '2018-05-27'
+  note: >-
+    Specification table. Read 2026-12-23.
+- id: creality-cr10s-2019
+  title: 'creality3d.cn: Creality CR-10S (archived 23 August 2019)'
+  url: https://web.archive.org/web/20190823132651/https://creality3d.cn/creality3d-cr-10s-3d-printer-p00097p1.html
+  kind: manufacturer
+  date: '2019-08-23'
+  note: >-
+    Specification table; names the V2.1 motherboard. Read 2026-12-23.
+- id: store-cr10s
+  title: 'Creality store: CR-10S 3D printer (archived 16 October 2019)'
+  url: https://web.archive.org/web/20191016032227/https://www.creality3dofficial.com/products/official-creality-cr-10s-3d-printer
+  kind: manufacturer
+  date: '2019-10-16'
+  note: >-
+    Price, specification table and product photos. Read 2026-12-23.
+- id: shop-cr10s
+  title: 'Creality 3D shop: CR-10S (archived 8 May 2019)'
+  url: https://web.archive.org/web/20190508062733/https://www.creality3d.shop/products/creality-cr-10s-diy-desktop-3d-printer-300x300x400mm
+  kind: listing
+  date: '2019-05-08'
+  note: >-
+    Read 2026-12-23.
+- id: creality-cr10s-compare
+  title: 'Creality: CR-10 vs CR-10S vs CR-10 V2 (archived 19 August 2021)'
+  url: https://web.archive.org/web/20210819213354/https://www.creality.com/blog-detail/cr-10-vs-cr-10s-vs-cr-10-v2
+  kind: manufacturer
+  date: '2020-06-18'
+  note: >-
+    Read 2026-12-23.
+- id: creality-v21-board
+  title: 'creality3d.cn: CR-10S V2.1 mainboard (archived 10 June 2018)'
+  url: https://web.archive.org/web/20180610073021/http://www.creality3d.cn:80/newest-official-creality-3d-upgrade-cr-10s-v21-mainboard-motherboard-for-creality-3d-cr-10s-3d-printer-original-supply-p00151p1.html
+  kind: manufacturer
+  date: '2018-06-10'
+  note: >-
+    Spare part page. Read 2026-12-23.

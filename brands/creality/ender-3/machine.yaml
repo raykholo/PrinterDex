@@ -122,8 +122,12 @@ specs:
     sources:
     - mh-e3
   footprint:
-    confidence: needs-source
-    note: not recorded
+    value: '440 × 410 × 465 mm'
+    confidence: sourced
+    sources:
+    - creality-e3-2018
+    note: >-
+      Creality's page calls this the machine size.
 electronics:
   mainboard:
     confidence: disputed
@@ -228,3 +232,10 @@ sources:
   url: https://www.creality.com/products/ender-3-3d-printer
   kind: listing
   note: Shows $189.00; spec table not readable.
+- id: creality-e3-2018
+  title: 'creality3d.cn: Ender-3 3D printer (archived 27 May 2018)'
+  url: https://web.archive.org/web/20180527011124/http://www.creality3d.cn:80/creality-ender-3-3d-printer-p00095p1.html
+  kind: manufacturer
+  date: '2018-05-27'
+  note: >-
+    Specification table. Read 2026-12-23.

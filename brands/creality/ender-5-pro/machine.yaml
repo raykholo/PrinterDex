@@ -7,8 +7,14 @@ summary: >-
   tubing, same 220 x 220 x 300 mm volume. Its mainboard is disputed: Creality's blog says V1.15, while Creality's
   board page and MatterHackers say 4.2.2.
 released:
-  confidence: needs-source
-  note: Release year not confirmed; Wikipedia's model list does not include the Ender-5 Pro.
+  value: '2019-10'
+  display: 'October 2019 (listed on Creality''s store on 7 October)'
+  confidence: sourced
+  sources:
+  - store-e5pro
+  - all3dp-e5pro
+  note: >-
+    The day comes from the store page's own product data. All3DP also gives 2019.
 price:
   value: 420
   display: US$420 list (MatterHackers; structured data on the same page shows $335)
@@ -59,9 +65,12 @@ specs:
     - mh-e5pro
   filament:
     value: 1.75
-    display: 1.75 mm
-    confidence: needs-source
-    note: 1.75 mm expected; MatterHackers lists the nozzle line as "1.75mm x 0.4mm".
+    display: '1.75 mm'
+    unit: mm
+    confidence: sourced
+    sources:
+    - creality-e5pro-manual
+    - all3dp-e5pro
   extruder:
     value: Bowden, all-metal housing, Capricorn PTFE tubing
     confidence: sourced
@@ -91,8 +100,12 @@ specs:
     sources:
     - mh-e5pro
   footprint:
-    confidence: needs-source
-    note: not recorded
+    value: '552 × 485 × 510 mm'
+    confidence: sourced
+    sources:
+    - all3dp-e5pro
+    note: >-
+      All3DP calls this the frame dimensions.
 electronics:
   mainboard:
     confidence: disputed
@@ -128,8 +141,14 @@ electronics:
       - mh-e5pro
     note: Two different power ratings.
   display:
-    confidence: needs-source
-    note: not recorded
+    value: 'Monochrome graphic LCD with dial, set at 45°'
+    confidence: sourced
+    sources:
+    - store-e5pro
+    - creality-e5pro-manual
+    note: >-
+      Creality's store images show the screen and call it a 45° display. The manual shows the push-and-turn
+      dial. The size is not stated.
 workflow:
 - step: Slicer
   text: Any slicer.
@@ -159,3 +178,24 @@ sources:
   title: 'MatterHackers: Choosing the Best Creality 3D Printer, comparison guide'
   url: https://www.matterhackers.com/articles/Creality%20Comparison%20Guide
   kind: review
+- id: store-e5pro
+  title: 'Creality store: Ender-5 Pro 3D printer (archived 16 October 2019)'
+  url: https://web.archive.org/web/20191016015704/https://www.creality3dofficial.com/products/ender-5-pro-3d-printer
+  kind: manufacturer
+  date: '2019-10-16'
+  note: >-
+    The text is inside the product images. Read 2026-12-23.
+- id: creality-e5pro-manual
+  title: 'Creality: Ender-5 Pro guide book V.2.3 (PDF)'
+  url: https://cdn.creality.com/ow/official/6eff4ff3-aa77-4e9a-b5ff-12c5267864a1.pdf
+  kind: manufacturer
+  date: '2020-03-18'
+  note: >-
+    Linked from creality.com/download/ender-5-pro-3d-printer. The date is the PDF's own. Read 2026-12-23.
+- id: all3dp-e5pro
+  title: 'All3DP: Creality Ender 5 Pro, review the specs (archived 20 November 2019)'
+  url: https://web.archive.org/web/20191120044255/https://all3dp.com/1/creality-ender-5-pro-review-3d-printer-specs/
+  kind: review
+  date: '2019-11-13'
+  note: >-
+    A summary of the published specs, not a hands-on test. Read 2026-12-23.
